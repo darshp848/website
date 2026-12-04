@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home Linux server — Darsh Patel</title>
+    <meta name="description" content="Four Ubuntu machines share batch electromagnetic simulations for the robot joint-motor study. Docker Swarm schedules the work, NFS shares the files, and Tailscale connects the machines." />
+    <meta property="og:title" content="Home Linux server — Darsh Patel" />
+    <meta property="og:description" content="Four Ubuntu machines share batch electromagnetic simulations for the robot joint-motor study. Docker Swarm schedules the work, NFS shares the files, and Tailscale connects the machines." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/home-linux-server" />
+    <link rel="canonical" href="home-linux-server.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="home-linux-server.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="home-linux-server.html#overview">Overview</a></li>
+<li><a href="home-linux-server.html#project-images">Images</a></li>
+<li><a href="home-linux-server.html#machines">Machines</a></li>
+<li><a href="home-linux-server.html#batch-simulation">Batch simulation</a></li>
+<li><a href="home-linux-server.html#monitoring">Monitoring</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Home Linux server</h1>
+        <p class="meta">Personal · Ubuntu, Docker Swarm, Tailscale, Prometheus, Loki <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="home-linux-server.html#overview">Overview</a></li>
+<li><a href="home-linux-server.html#project-images">Images</a></li>
+<li><a href="home-linux-server.html#machines">Machines</a></li>
+<li><a href="home-linux-server.html#batch-simulation">Batch simulation</a></li>
+<li><a href="home-linux-server.html#monitoring">Monitoring</a></li>
+<li><a href="home-linux-server.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>Four Ubuntu machines share batch electromagnetic simulations for the robot joint-motor study. Docker Swarm schedules the work, NFS shares the files, and Tailscale connects the machines.</p>
+          <p>A Dell Inspiron 14 laptop leads the Swarm and hosts the shared folder. Dell OptiPlex 755 and 780 desktops are also managers, and an ASUS laptop is a worker. The diagram and machine list below show the setup.</p>
+        </div>
+        <p class="meta"><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/home-linux-server/01.png" width="1320" height="833" style="width: min(100%, 53.88rem)" alt="The four machines, their Swarm roles, what each one runs, and how they connect over Tailscale." loading="lazy" decoding="async" />
+          <figcaption>The four machines, their Swarm roles, what each one runs, and how they connect over Tailscale.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="machines" aria-labelledby="machines-heading">
+        <h2 class="sub" id="machines-heading">Machines</h2>
+        <div class="prose">
+          <p>The machines are old and uneven, so the work is split by speed. A Core 2 Duo takes about 4 to 5 times as long per FEMM solve as the Inspiron.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Machine</th><th>CPU</th><th>RAM</th><th>Swarm role</th><th>FEMM workers</th></tr></thead>
+            <tbody>
+            <tr><td>inspiron</td><td>i7-11390H, 4 cores / 8 threads</td><td>14 GB</td><td>leader, NFS server, monitoring</td><td>5</td></tr>
+            <tr><td>optiplex755</td><td>Core 2 Duo E4600, 2 cores</td><td>3 GB</td><td>manager</td><td>2</td></tr>
+            <tr><td>optiplex780</td><td>Core 2 Duo E7500, 2 cores</td><td>3 GB</td><td>manager</td><td>2</td></tr>
+            <tr><td>asus</td><td>i3-4030U, 2 cores / 4 threads</td><td>3 GB</td><td>worker</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="batch-simulation" aria-labelledby="batch-simulation-heading">
+        <h2 class="sub" id="batch-simulation-heading">Batch simulation</h2>
+        <div class="prose">
+          <p>FEMM 4.2 is a Windows program, so each node runs it under Wine inside a Docker container. Jobs sit in a queue on the shared NFS folder. A worker claims a job by creating its directory, which is atomic on NFS, so no scheduler service is needed. A claim left by a dead worker is picked up again after a timeout.</p>
+          <p>Before a node&#x27;s results count, each of its workers re-solves a reference design and has to match the Inspiron&#x27;s torque and flux to 1 part in 10,000. In November 2026 all three nodes matched exactly, and ten workers shared the axial-flux sweep of the motor study. Elmer runs the 3D solves on the Inspiron.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="monitoring" aria-labelledby="monitoring-heading">
+        <h2 class="sub" id="monitoring-heading">Monitoring</h2>
+        <div class="prose">
+          <p>node-exporter and cAdvisor report machine and container metrics to Prometheus. Grafana Alloy ships every container log and the system journal from all four nodes to Loki, which keeps 14 days. Batch workers push their progress (busy, units done, units failed, time of last success) to a Prometheus Pushgateway. Grafana shows all of it.</p>
+          <p>Alert rules cover a node going down, low disk or memory, a container restarting in a loop, a worker that is busy but has finished nothing for two hours, repeated job failures, and Wine crash storms in the logs. The alerts are not pushed to a phone. The AI agents that run the jobs read them with a small cluster-health command, which prints alerts, node load and worker progress and returns an exit code by severity.</p>
+          <p>Setting this up found three problems that had gone unnoticed. An old worker on the ASUS had been crashing in a loop under Wine for two days. The ASUS had moved to a new DHCP address, so Prometheus had silently stopped reading it; it now uses the fixed Tailscale addresses. And the ASUS had dropped out of the Swarm overlay network until Docker was restarted.</p>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a><p>Cluster used for the simulation sweeps</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="rocker-bogie-rover.html">← Rocker-bogie rover</a>
+          <a href="ftc-2dof-arm.html">2-DoF ping-pong arm →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="home-linux-server.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

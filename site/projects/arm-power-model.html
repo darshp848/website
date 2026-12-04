@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rover arm power model — Darsh Patel</title>
+    <meta name="description" content="The 26 kg cycle peaks at 155 W on the bus, and two of the six actuators do almost all the work. These are simulation results only, and a few 26 kg poses exceed the J3 motor&#x27;s rated torque." />
+    <meta property="og:title" content="Rover arm power model — Darsh Patel" />
+    <meta property="og:description" content="The 26 kg cycle peaks at 155 W on the bus, and two of the six actuators do almost all the work. These are simulation results only, and a few 26 kg poses exceed the J3 motor&#x27;s rated torque." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/arm-power-model" />
+    <link rel="canonical" href="arm-power-model.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="arm-power-model.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="arm-power-model.html#overview">Overview</a></li>
+<li><a href="arm-power-model.html#project-images">Images</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="rover-power-model.html">MIRAGE rover power model</a></li>
+<li><a href="mirage-joint-3.html">MIRAGE arm, joint 3</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Rover arm power model</h1>
+        <p class="meta"><a href="https://somtech.mx/urc">SOMTECH</a> · Rover arm team · this semester <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="arm-power-model.html#overview">Overview</a></li>
+<li><a href="arm-power-model.html#project-images">Images</a></li>
+<li><a href="arm-power-model.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>The 26 kg cycle peaks at 155 W on the bus, and two of the six actuators do almost all the work. These are simulation results only, and a few 26 kg poses exceed the J3 motor&#x27;s rated torque.</p>
+          <p>A Simscape Multibody model of the MIRAGE rover&#x27;s 6-DoF arm, built to size its power system. It runs pick-and-place cycles with payloads from 0 to 26 kg and logs power at each joint and on the bus.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/arm-power-model/01.png" width="1320" height="847" style="width: min(100%, 52.99rem)" alt="Arm poses through a pick-and-place cycle, and bus power over time for payloads from 0 to 26 kg." loading="lazy" decoding="async" />
+          <figcaption>Arm poses through a pick-and-place cycle, and bus power over time for payloads from 0 to 26 kg.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/arm-power-model/02.png" width="1320" height="759" style="width: min(100%, 59.13rem)" alt="Where the power goes in the 26 kg cycle: bus total, then the same run split by actuator." loading="lazy" decoding="async" />
+          <figcaption>Where the power goes in the 26 kg cycle: bus total, then the same run split by actuator.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/arm-power-model/03.png" width="1320" height="607" style="width: min(100%, 73.94rem)" alt="Stationary holding power across the reachable workspace with 15 kg and 26 kg payloads. ✕ marks where the J3 motor exceeds its rated torque." loading="lazy" decoding="async" />
+          <figcaption>Stationary holding power across the reachable workspace with 15 kg and 26 kg payloads. ✕ marks where the J3 motor exceeds its rated torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/arm-power-model/04.png" width="1320" height="468" style="width: min(100%, 95.90rem)" alt="Peak battery-side power for a 0.4 m vertical lift against tool speed, at three reaches." loading="lazy" decoding="async" />
+          <figcaption>Peak battery-side power for a 0.4 m vertical lift against tool speed, at three reaches.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/arm-power-model/05.png" width="1320" height="766" style="width: min(100%, 58.59rem)" alt="The model at zero joint angles, and reaching 0.68 m with a 15 kg payload." loading="lazy" decoding="async" />
+          <figcaption>The model at zero joint angles, and reaching 0.68 m with a 15 kg payload.</figcaption>
+        </figure>
+        </div>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="rover-power-model.html">MIRAGE rover power model</a><p>Whole-rover and arm power models for MIRAGE</p></li>
+<li><a href="mirage-joint-3.html">MIRAGE arm, joint 3</a><p>MIRAGE arm mechanics and power sizing</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="rover-power-model.html">← MIRAGE rover power model</a>
+          <a href="mirage-joint-3.html">MIRAGE arm, joint 3 →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="arm-power-model.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

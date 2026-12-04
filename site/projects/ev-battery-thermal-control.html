@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EV battery thermal management control — Darsh Patel</title>
+    <meta name="description" content="This class project built a Simulink model of an air-cooled EV battery pack and compared controllers for its cooling fan. The goal is to keep every cell core below 45 °C while using as little fan energy as possible. At the same overheating risk, a variable-speed fan with a corrected temperature estimate used about 16% less energy than an on/off thermostat. It came within 2 Wh of a controller that knows the exact core temperature." />
+    <meta property="og:title" content="EV battery thermal management control — Darsh Patel" />
+    <meta property="og:description" content="This class project built a Simulink model of an air-cooled EV battery pack and compared controllers for its cooling fan. The goal is to keep every cell core below 45 °C while using as little fan energy as possible. At the same overheating risk, a variable-speed fan with a corrected temperature estimate used about 16% less energy than an on/off thermostat. It came within 2 Wh of a controller that knows the exact core temperature." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/ev-battery-thermal-control" />
+    <link rel="canonical" href="ev-battery-thermal-control.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="ev-battery-thermal-control.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="ev-battery-thermal-control.html#overview">Overview</a></li>
+<li><a href="ev-battery-thermal-control.html#model">The pack model</a></li>
+<li><a href="ev-battery-thermal-control.html#estimators">Estimating the core temperature</a></li>
+<li><a href="ev-battery-thermal-control.html#results">Results</a></li></ul>
+        
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">EV battery thermal management control</h1>
+        <p class="meta">Course project · Fall 2026 · simulation only <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="ev-battery-thermal-control.html#overview">Overview</a></li>
+<li><a href="ev-battery-thermal-control.html#model">The pack model</a></li>
+<li><a href="ev-battery-thermal-control.html#estimators">Estimating the core temperature</a></li>
+<li><a href="ev-battery-thermal-control.html#results">Results</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This class project built a Simulink model of an air-cooled EV battery pack and compared controllers for its cooling fan. The goal is to keep every cell core below 45 °C while using as little fan energy as possible. At the same overheating risk, a variable-speed fan with a corrected temperature estimate used about 16% less energy than an on/off thermostat. It came within 2 Wh of a controller that knows the exact core temperature.</p>
+          <p>Everything is simulated. The cell is a real commercial size, but the cooling, airflow and fan parameters are assumptions, not measurements.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+
+        </div>
+
+        <section class="project-section" id="model" aria-labelledby="model-heading">
+        <h2 class="sub" id="model-heading">The pack model</h2>
+        <div class="prose">
+          <p>The pack is 96s24p: eight modules of 288 Molicel P42A-size 21700 cells, at 345.6 V and about 35 kWh, cooled by one shared fan. Every cell has a single-particle electrochemical model and a three-layer thermal model from core to surface, so the model tracks almost 30,000 states. Parallel cells share current unevenly, depending on their temperature and resistance, and the air warms row by row as it passes the cells.</p>
+          <p>The model checks itself on every run. It checks the charge and energy balance, the current sharing in each parallel row, and the heat that the air carries away. Halving the time step changed the peak core temperature by less than 0.01 °C.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ev-battery-thermal-control/01.png" width="1320" height="1128" style="width: min(100%, 39.79rem)" alt="The pack, with eight modules of 288 cells, the one shared fan (blue) and the warmed outlets (orange)." loading="lazy" decoding="async" />
+          <figcaption>The pack, with eight modules of 288 cells, the one shared fan (blue) and the warmed outlets (orange).</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ev-battery-thermal-control/02.png" width="1320" height="1103" style="width: min(100%, 40.69rem)" alt="The air supply to the eight modules, the airflow through one module, and the electrical connection of the parallel rows." loading="lazy" decoding="async" />
+          <figcaption>The air supply to the eight modules, the airflow through one module, and the electrical connection of the parallel rows.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ev-battery-thermal-control/03.png" width="1320" height="823" style="width: min(100%, 54.53rem)" alt="The standard drive with the fan off, with an on/off thermostat and with a variable-speed fan. The variable-speed fan used 56% less energy than the thermostat on this drive." loading="lazy" decoding="async" />
+          <figcaption>The standard drive with the fan off, with an on/off thermostat and with a variable-speed fan. The variable-speed fan used 56% less energy than the thermostat on this drive.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="estimators" aria-labelledby="estimators-heading">
+        <h2 class="sub" id="estimators-heading">Estimating the core temperature</h2>
+        <div class="prose">
+          <p>A real controller cannot measure the temperature inside a cell. It has only eight surface thermistors, the pack current, the inlet air temperature and the fan speed. The study compared five ways of estimating the hottest core: a two-temperature observer, the observer with a learned correction (linear, lookup table or a small neural network), a 60 or 120 s look-ahead forecast, an LSTM, and perfect knowledge as a benchmark. Each estimator was paired with each fan rule, which gave 20 controllers.</p>
+          <p>Comparing energy alone rewards the controller that runs the hottest. So each controller got one temperature offset, tuned on 129 drives so that all the controllers overheat equally rarely. Their fan energy was then compared on 258 different drives.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ev-battery-thermal-control/04.png" width="1320" height="524" style="width: min(100%, 85.65rem)" alt="The top level of the Simulink model, with the operating conditions, the pack plant and the battery controller." loading="lazy" decoding="async" />
+          <figcaption>The top level of the Simulink model, with the operating conditions, the pack plant and the battery controller.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ev-battery-thermal-control/05.png" width="1320" height="973" style="width: min(100%, 46.13rem)" alt="One held-out drive with every controller at zero offset. The plots show the hottest core, the blower command, and each estimate against the true core temperature." loading="lazy" decoding="async" />
+          <figcaption>One held-out drive with every controller at zero offset. The plots show the hottest core, the blower command, and each estimate against the true core temperature.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ev-battery-thermal-control/06.png" width="1320" height="848" style="width: min(100%, 52.92rem)" alt="The LSTM&#x27;s forecasts of the hottest core over the next 120 s, on a validation drive that it was not trained on." loading="lazy" decoding="async" />
+          <figcaption>The LSTM&#x27;s forecasts of the hottest core over the next 120 s, on a validation drive that it was not trained on.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="results" aria-labelledby="results-heading">
+        <h2 class="sub" id="results-heading">Results</h2>
+        <div class="prose">
+          <p>The fan rule matters most. With the same estimator, the thermostat used 507 Wh per drive and the variable-speed fan used 424 Wh. A learned correction on the observer saved about 10%. The lookup-table version came within 2 Wh of perfect knowledge, so a better estimate cannot save much more. The look-ahead and LSTM controllers used about the same energy, but they needed almost no offset to be safe.</p>
+          <p>The recommended controller is the variable-speed fan with the observer and the lookup-table correction. It is small enough for a microcontroller, and the C code that MATLAB Coder generates for it matches the MATLAB output.</p>
+        </div>
+        </section>
+
+
+        <nav class="pager" aria-label="More projects">
+          <a href="inverter48.html">← 48 V GaN inverter</a>
+          <a href="axial-flux-motor.html">Dual-rotor axial flux motor →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="ev-battery-thermal-control.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

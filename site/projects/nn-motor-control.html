@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neural-network motor control: PMSM and EESM — Darsh Patel</title>
+    <meta name="description" content="This pipeline learns motor flux maps from finite-element solves and uses them to generate current references for field-oriented control. A random forest performed best on independent off-grid points for the small IPM motor. For the electrically excited motor, the selected model depends on the sampling and tuning study; the comparisons are below." />
+    <meta property="og:title" content="Neural-network motor control: PMSM and EESM — Darsh Patel" />
+    <meta property="og:description" content="This pipeline learns motor flux maps from finite-element solves and uses them to generate current references for field-oriented control. A random forest performed best on independent off-grid points for the small IPM motor. For the electrically excited motor, the selected model depends on the sampling and tuning study; the comparisons are below." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/nn-motor-control" />
+    <link rel="canonical" href="nn-motor-control.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="nn-motor-control.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="nn-motor-control.html#overview">Overview</a></li>
+<li><a href="nn-motor-control.html#project-images">Images</a></li>
+<li><a href="nn-motor-control.html#flux-map-modelling-and-validation">Flux-map modelling and validation</a></li>
+<li><a href="nn-motor-control.html#fpga-implementation">FPGA implementation</a></li>
+<li><a href="nn-motor-control.html#extension-inter-turn-fault-detection">Extension: inter-turn fault detection</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a></li>
+<li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Neural-network motor control: PMSM and EESM</h1>
+        <p class="meta"><a href="https://empe.ece.tamu.edu/">EMPE Lab</a> · Summer 2026 · simulation and FEM only <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span><span class="ai-badge" title="Feasibility study">Feasibility study</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="nn-motor-control.html#overview">Overview</a></li>
+<li><a href="nn-motor-control.html#project-images">Images</a></li>
+<li><a href="nn-motor-control.html#flux-map-modelling-and-validation">Flux-map modelling and validation</a></li>
+<li><a href="nn-motor-control.html#fpga-implementation">FPGA implementation</a></li>
+<li><a href="nn-motor-control.html#extension-inter-turn-fault-detection">Extension: inter-turn fault detection</a></li>
+<li><a href="nn-motor-control.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This pipeline learns motor flux maps from finite-element solves and uses them to generate current references for field-oriented control. A random forest performed best on independent off-grid points for the small IPM motor. For the electrically excited motor, the selected model depends on the sampling and tuning study; the comparisons are below.</p>
+          <p>An IPM neural-network implementation also placed and routed on a Lattice ECP5 at 29 MHz. All control results are from FEM, fixed-point comparisons or Simulink. The controller has not run on a motor.</p>
+        </div>
+        <p class="meta"><a href="https://doi.org/10.5281/zenodo.23950791">EESM flux-map dataset ↗</a> · <a href="https://doi.org/10.5281/zenodo.23951008">IPM flux-map dataset ↗</a> · <a href="https://doi.org/10.5281/zenodo.23951061">PMSM fault dataset ↗</a> · <a href="https://github.com/darshp848/Motor_Control_NN_Pipeline">code ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/01.png" width="1156" height="599" style="width: min(100%, 65.62rem)" alt="What the model learns: currents in, d- and q-axis flux linkage out, and torque computed from those fluxes." loading="lazy" decoding="async" />
+          <figcaption>What the model learns: currents in, d- and q-axis flux linkage out, and torque computed from those fluxes.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/02.png" width="1096" height="866" style="width: min(100%, 43.03rem)" alt="FEMM field plot of the four-pole EESM, with stator slots around a wound rotor, coloured magnetic flux density and black flux contours." loading="lazy" decoding="async" />
+          <figcaption>The four-pole EESM in FEMM: a full 360° cross-section of the stator and wound rotor, at i_d = 0 A, i_q = −30 A and i_f = 2 A. Colour shows magnetic flux density |B| on a 0–2.5 T display scale; black contours trace the flux. This is a saved magnetostatic solve, not a hardware measurement.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/03.png" width="1320" height="660" style="width: min(100%, 68.00rem)" alt="IPM motor: twelve surrogates ranked on held-out grid points (circles) and on 20 independent off-grid FEM solves (squares). The in-grid winner, the Gaussian process, drops to fourth off-grid." loading="lazy" decoding="async" />
+          <figcaption>IPM motor: twelve surrogates ranked on held-out grid points (circles) and on 20 independent off-grid FEM solves (squares). The in-grid winner, the Gaussian process, drops to fourth off-grid.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/04.png" width="1320" height="489" style="width: min(100%, 91.78rem)" alt="The random forest against the 20 off-grid FEM solves. Points inside the training range fit closely; the large misses are at positive i_d, outside the training grid." loading="lazy" decoding="async" />
+          <figcaption>The random forest against the 20 off-grid FEM solves. Points inside the training range fit closely; the large misses are at positive i_d, outside the training grid.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/05.png" width="1251" height="1218" style="width: min(100%, 34.92rem)" alt="EESM torque from four learned maps at 7.5 A field current, with nearby FEMM solves as dots. The MLP and Gaussian process are smooth; the tree ensemble is blotchy and fails the torque-error gate." loading="lazy" decoding="async" />
+          <figcaption>EESM torque from four learned maps at 7.5 A field current, with nearby FEMM solves as dots. The MLP and Gaussian process are smooth; the tree ensemble is blotchy and fails the torque-error gate.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/06.png" width="1160" height="664" style="width: min(100%, 59.40rem)" alt="A cut at i_d = −40 A: the MLP and Gaussian process overlap and the trees stair-step. The dots are FEMM solves near the cut, not on it, so they scatter." loading="lazy" decoding="async" />
+          <figcaption>A cut at i_d = −40 A: the MLP and Gaussian process overlap and the trees stair-step. The dots are FEMM solves near the cut, not on it, so they scatter.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="flux-map-modelling-and-validation" aria-labelledby="flux-map-modelling-and-validation-heading">
+        <h2 class="sub" id="flux-map-modelling-and-validation-heading">Flux-map modelling and validation</h2>
+        <div class="prose">
+          <p>For a small IPM (permanent-magnet) motor, a Python script drives Ansys Maxwell 2D Student to solve a 40 × 40 grid of 1,600 operating points. At first every non-zero-current solve failed, because inherited mesh operations pushed the mesh past the Student element limit. The study then compared twelve surrogate models, from polynomials and a Gaussian process to four MLPs. The Gaussian process won on held-out grid points (0.000255 Wb RMSE) but fell to fourth on 20 independent off-grid FEM solves, where a random forest did best (0.0122 Wb). The off-grid winner feeds the MTPA and field-weakening search that builds the (speed, torque) → (i_d, i_q) reference table.</p>
+          <p>The electrically excited synchronous machine (EESM) adds the rotor field current as a third input. For a four-pole, 10 kW academic design, a 1,759-point FEMM campaign compared four model families across three sampling strategies and three training budgets, 36 combinations in all, each scored against a sealed set of 256 solves. The frozen ranking picked a Gaussian process trained on 256 Latin-hypercube points, at 0.37 N·m torque RMSE. In a later study with equal tuning for every family, the compact MLP had the lowest median error, 0.079 N·m, and 0.096 N·m on a separate 48-point boundary holdout. That study measured spread across training draws, so it didn&#x27;t replace the frozen pick.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="fpga-implementation" aria-labelledby="fpga-implementation-heading">
+        <h2 class="sub" id="fpga-implementation-heading">FPGA implementation</h2>
+        <div class="prose">
+          <p>The small IPM MLP was also ported to fixed-point Verilog. Across a 61 × 61 current grid its output stays within 0.29 mWb of the floating-point model, and it places and routes on a Lattice ECP5 at 29 MHz.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="extension-inter-turn-fault-detection" aria-labelledby="extension-inter-turn-fault-detection-heading">
+        <h2 class="sub" id="extension-inter-turn-fault-detection-heading">Extension: inter-turn fault detection</h2>
+        <div class="prose">
+          <p>This extension, started in September 2026, aims for an InstaSPIN-style detector: commission a motor it has never seen, learn that motor&#x27;s healthy baseline, then flag faults from the drive&#x27;s own currents and voltage commands, on a microcontroller&#x27;s NPU, with no extra sensors.</p>
+          <p>The project includes a fast fault simulator for PMSM, BLDC, SynRM and PM-assisted SynRM drives, with switched PWM, dead time, BLDC six-step and FEMM flux maps of faulted machines. Every dataset is split by motor, so the test motors are never seen in training. Stage 1 compares angle-synchronous harmonics of each window against the motor&#x27;s own commissioning statistics. Stage 2 is an 8,024-parameter int8 CNN that names the fault type; it reaches 79% balanced accuracy across eight classes, and it was compiled for the TI F28P55x NPU with TI&#x27;s toolchain and linked into C2000 firmware.</p>
+          <p>Inter-turn shorts are the current focus. With switched-inverter data and the threshold set for 1% false alarms, the detector catches 91% of shorts covering 10–21% of a phase and 71% at 5–10%, but few below 2%, where the fault looks like a healthy motor&#x27;s own asymmetry. On held-out motors false alarms run 3–5%, above the 1% target, and six-step BLDC drives are the weak case. These are simulated motors: the firmware hasn&#x27;t run on the LaunchPad and the detector hasn&#x27;t seen a real fault yet.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/07.png" width="1320" height="528" style="width: min(100%, 85.00rem)" alt="Inter-turn short detection on held-out simulated motors, by severity and by machine type." loading="lazy" decoding="async" />
+          <figcaption>Inter-turn short detection on held-out simulated motors, by severity and by machine type.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/08.png" width="946" height="866" style="width: min(100%, 37.14rem)" alt="FEMM cross-section of the fault-study BLDC motor, showing magnetic flux around the rotor and through the stator teeth." loading="lazy" decoding="async" />
+          <figcaption>BLDC model from the fault-study simulator, shown in FEMM at a healthy geometry-check operating point. Colour shows |B| on a 0–2.5 T display scale, with black flux contours. These checks show the saved models solve; they are not calibrated motor measurements.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/09.png" width="946" height="866" style="width: min(100%, 37.14rem)" alt="FEMM field plot of a synchronous reluctance motor with flux barriers in its rotor." loading="lazy" decoding="async" />
+          <figcaption>Synchronous reluctance motor (SynRM): the rotor&#x27;s flux barriers steer the field through its iron paths. A saved healthy geometry-check solve, on the same 0–2.5 T display scale.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/10.png" width="946" height="866" style="width: min(100%, 37.14rem)" alt="FEMM field plot of the fault-study permanent-magnet-assisted synchronous reluctance motor." loading="lazy" decoding="async" />
+          <figcaption>PM-assisted SynRM: permanent magnets added to the reluctance rotor. This is a separate fault-study model, shown at a healthy geometry-check point, rather than the small Maxwell IPM used above. Same 0–2.5 T display scale.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/nn-motor-control/11.png" width="946" height="866" style="width: min(100%, 37.14rem)" alt="FEMM field plot of the fault-study electrically excited synchronous motor with a 30-slot stator and wound rotor." loading="lazy" decoding="async" />
+          <figcaption>The fault-study EESM, with a 30-slot stator and rotor field winding. This is a separate geometry from the four-pole EESM used for the learned flux maps above. A saved healthy geometry-check solve, on the same 0–2.5 T display scale.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a><p>Motor models from finite-element solves</p></li>
+<li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a><p>Rotor estimation and motor control</p></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a><p>Motor-control models and controller hardware</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="axial-flux-coil-cad.html">← Axial-flux motor coil CAD</a>
+          <a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="nn-motor-control.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

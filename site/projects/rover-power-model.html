@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MIRAGE rover power model — Darsh Patel</title>
+    <meta name="description" content="The simulated MIRAGE rover uses about 430 Wh on its hardest delivery route, 41% of a 10S6P Samsung 50E pack. Peak pack current is 16.9 A against the 59 A cell limit. The motors hold commanded speed in every run, including a near-empty bus at 28.6 V." />
+    <meta property="og:title" content="MIRAGE rover power model — Darsh Patel" />
+    <meta property="og:description" content="The simulated MIRAGE rover uses about 430 Wh on its hardest delivery route, 41% of a 10S6P Samsung 50E pack. Peak pack current is 16.9 A against the 59 A cell limit. The motors hold commanded speed in every run, including a near-empty bus at 28.6 V." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/rover-power-model" />
+    <link rel="canonical" href="rover-power-model.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="rover-power-model.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="rover-power-model.html#overview">Overview</a></li>
+<li><a href="rover-power-model.html#project-images">Images</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="arm-power-model.html">Rover arm power model</a></li>
+<li><a href="rocker-bogie-rover.html">Rocker-bogie rover</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">MIRAGE rover power model</h1>
+        <p class="meta"><a href="https://somtech.mx/urc">SOMTECH</a> · Rover power · this semester <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="rover-power-model.html#overview">Overview</a></li>
+<li><a href="rover-power-model.html#project-images">Images</a></li>
+<li><a href="rover-power-model.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>The simulated MIRAGE rover uses about 430 Wh on its hardest delivery route, 41% of a 10S6P Samsung 50E pack. Peak pack current is 16.9 A against the 59 A cell limit. The motors hold commanded speed in every run, including a near-empty bus at 28.6 V.</p>
+          <p>Electronics account for 61 to 74% of mission energy. Near empty, the 24 V science-payload converter sets the limit. The pack feeds the motor controllers directly; compared with a 12S5P pack and 42 V converter, it uses 1 to 3% less energy. These results use assumed electronics loads and cell curves, with no measurements on the rover yet.</p>
+          <p>The MATLAB/Simulink model was built to size the pack and power system for the 2027 URC missions. Routes use a 1 m elevation map of the Mars Desert Research Station. The model includes tyres, drive and steering motors with MD80 controllers, the arm, SEAS science platform, electronics and battery. Each run is checked for validity and repeated at half the step size.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/rover-power-model/01.png" width="1320" height="651" style="width: min(100%, 68.94rem)" alt="Stacked bars of battery energy per mission split into electronics, SEAS, drive, steering and arm, from 95 Wh for equipment servicing to 223 Wh for autonomy then servicing." loading="lazy" decoding="async" />
+          <figcaption>Where each mission&#x27;s battery energy goes, nominal case. Electronics stay on for the whole mission, including the 15-minute powered setup, so they outweigh driving in every mission.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rover-power-model/02.png" width="1320" height="1306" style="width: min(100%, 34.36rem)" alt="Three stacked time plots of the delivery mission: battery power by load, motor-bus power, and state of charge falling from 100 to 85 percent with pack voltage." loading="lazy" decoding="async" />
+          <figcaption>The delivery mission minute by minute: battery power split by load (top), motor-bus power (middle), and state of charge and pack voltage (bottom). The thin red trace is the demanding case, which is slower by design and runs past the 60-minute window.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rover-power-model/03.png" width="1320" height="633" style="width: min(100%, 70.90rem)" alt="Grouped bars of battery energy per mission for the nominal, demanding and two slip-limited cases." loading="lazy" decoding="async" />
+          <figcaption>Battery energy to finish each mission under nominal and demanding assumptions (gravel, heavier loads, slower driving), with and without a slip-limiting traction controller. Demanding delivery is the largest; the slip limiter barely changes the totals.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rover-power-model/04.png" width="1320" height="534" style="width: min(100%, 84.04rem)" alt="Power-duration curves for each mission at the battery terminals and on the motor bus, for the nominal and demanding cases." loading="lazy" decoding="async" />
+          <figcaption>Highest average power over any window, from a single solver step to five minutes. Short windows size the fuses, seconds size the wiring and FETs, and minutes size the cells and converters.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rover-power-model/05.png" width="1320" height="671" style="width: min(100%, 66.89rem)" alt="Bar chart of battery current per mission, all under 17 A, with the 60 A BMS and 59 A cell limits drawn as dashed lines near the top." loading="lazy" decoding="async" />
+          <figcaption>Peak, 1 s and 60 s battery current in the demanding case, against the 60 A BMS rating and the 59 A continuous limit of six 50E cells in parallel. The worst mission, science, peaks at 16.9 A.</figcaption>
+        </figure>
+        </div>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="arm-power-model.html">Rover arm power model</a><p>Whole-rover and arm power models for MIRAGE</p></li>
+<li><a href="rocker-bogie-rover.html">Rocker-bogie rover</a><p>Rover power and drivetrain work</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="mirage-battery.html">← MIRAGE battery and power distribution</a>
+          <a href="arm-power-model.html">Rover arm power model →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="rover-power-model.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

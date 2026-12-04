@@ -1,0 +1,582 @@
+{
+  "study": "Per-joint MABEL motor Elmer no-load fields",
+  "date": "2026-11-06",
+  "repository_commit": "242fa70645800b4e38e3e4a99421dc8e51477108",
+  "conditions": "Permanent magnets only, zero winding current, picked stack length; full machine reconstructed from the solved sector.",
+  "colour_scale_tesla": [
+    0,
+    2.2
+  ],
+  "flux_amplitude_formula": "hypot((2*A-B-C)/3, (B-C)/sqrt(3))",
+  "femm_stack_scaling": "sweep.cal.psi_pm * picked_stack_mm / 8",
+  "scripts": [
+    {
+      "path": "viz3d/picks.py",
+      "sha256": "2b451941e03d03ffb8e19e50773d17158af0d8f7c4cc70cd62f12fd91263c1a7"
+    },
+    {
+      "path": "viz3d/common.py",
+      "sha256": "b1036b651c0ac4f393a1dee9c7cf5c057eb2b76f2799d178938156b8aa105b48"
+    },
+    {
+      "path": "viz3d/cutaway.py",
+      "sha256": "1a657a3e7b8ef9bbc0e3987824833152de7e7e9a2e2ac818a611f9a4b256f0f4"
+    },
+    {
+      "path": "viz3d/extras.py",
+      "sha256": "e7eaeecb8b23b6387d1ec630a8d107c24258488c05d1b2480ec1428c8b7a4268"
+    },
+    {
+      "path": "viz3d/fieldlines.py",
+      "sha256": "dc14dfc70cba3bdb2eb56dd909f4a281b758e2be48c55a864e46c7937c986d1a"
+    },
+    {
+      "path": "viz3d/leakage.py",
+      "sha256": "74c60f8b7709354f55eb70b2b58b376d7c2fa9daced7a393a41bad098ccb4d96"
+    },
+    {
+      "path": "elmer3d/run3d.py",
+      "sha256": "6149700f419eb70fb821a19b1b140a8a355f116d00efaa853fd828e3eaa0f002"
+    }
+  ],
+  "records": [
+    {
+      "key": "J1_ndfeb",
+      "set": "main_ndfeb",
+      "joint": "J1",
+      "technology": "ndfeb",
+      "motor": "PJ_NdFeB_R45.5_48s56p_hm1.5",
+      "stack_mm": 8.0,
+      "motor_diameter_mm": 91.0,
+      "slots": 48,
+      "poles": 56,
+      "actuator_mass_kg": 0.7774557339895631,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_NdFeB_R45.5_48s56p_hm1.5.json",
+        "sha256": "470ca6d065d72a30a934b7aa47e40c7800fae02241e1717fe2599e442c9c4b1d"
+      },
+      "slab_to_femm": 1.0009374811218255,
+      "finite_to_slab": 0.9768682376419019,
+      "equivalent_end_loss_mm": 0.18505409886478486,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R45.5_48s56p_hm1.5_L8_slab_e30/result.json",
+            "sha256": "e70e438b0758498f5c7477f4a799b9d4da6eb3091fd4c0c94e32d4a831d25b44"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R45.5_48s56p_hm1.5_L8_slab_e30/mesh/case_t0001.vtu",
+            "sha256": "d1ff9e2feabf07f6bd774dd0f49900525c61d6006c99f226b66ea5ed47f5a280"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.0003595322530893871,
+            "B": 9.066097140306143e-05,
+            "C": 0.0002556739958856379
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R45.5_48s56p_hm1.5_L8_finite_e30/result.json",
+            "sha256": "21f552ef45efa384a9222bf235d654fec8c93677e89fd10352d763e8268d46c6"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R45.5_48s56p_hm1.5_L8_finite_e30/mesh/case_t0001.vtu",
+            "sha256": "fcf2dd26c866b63c2a6b37a3ce1a660d6d726bfefd22f9937faccaf389a06de7"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.0003513454589065826,
+            "B": 8.871458464499219e-05,
+            "C": 0.0002495272741276677
+          }
+        }
+      }
+    },
+    {
+      "key": "J1_ferrite",
+      "set": "main_ferrite_lowcog",
+      "joint": "J1",
+      "technology": "ferrite",
+      "motor": "PJ_Spoke_R52.0_30p_t0.45_kd0.43",
+      "stack_mm": 10.0,
+      "motor_diameter_mm": 104.0,
+      "slots": 36,
+      "poles": 30,
+      "actuator_mass_kg": 1.1562238331550667,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_Spoke_R52.0_30p_t0.45_kd0.43.json",
+        "sha256": "6c1f38effe1ee3a078aa2281562f5c6287c2e6d51a9ce07dd6374eaa2d7f13f7"
+      },
+      "slab_to_femm": 0.9984031831388558,
+      "finite_to_slab": 0.8714908678794571,
+      "equivalent_end_loss_mm": 1.2850913212054293,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R52.0_30p_t0.45_kd0.43_L10_slab_e75/result.json",
+            "sha256": "02e21a1c2430bab292444f8280aa2a8752262e6d6a3f554d575367d5699960e5"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R52.0_30p_t0.45_kd0.43_L10_slab_e75/mesh/case_t0001.vtu",
+            "sha256": "746861f0fb2a1ad80d20085da0a0736fc324f4e26796bd8512933453d7989e4e"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 0.0002333811266249646,
+            "B": 0.00023053471137322564,
+            "C": -0.00045925132455822604
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R52.0_30p_t0.45_kd0.43_L10_finite_e75/result.json",
+            "sha256": "317742e7585d35e52015060394daedfd5687869bbbc4fc2c109c5b2900afff7d"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R52.0_30p_t0.45_kd0.43_L10_finite_e75/mesh/case_t0001.vtu",
+            "sha256": "704a3630b36aff435e86a4204eed155b3df3326cebd6e6d841c524fb2e84401e"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 0.00020348923021239844,
+            "B": 0.00019973344217447204,
+            "C": -0.00040076625672129867
+          }
+        }
+      }
+    },
+    {
+      "key": "J3_ndfeb",
+      "set": "main_ndfeb",
+      "joint": "J3",
+      "technology": "ndfeb",
+      "motor": "PJ_NdFeB_R40.0_48s56p_hm1.5",
+      "stack_mm": 6.0,
+      "motor_diameter_mm": 80.0,
+      "slots": 48,
+      "poles": 56,
+      "actuator_mass_kg": 0.546232635592526,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_NdFeB_R40.0_48s56p_hm1.5.json",
+        "sha256": "f4c222577624bb82ec4f3d877c845ede91b529ba6c854a113a5fba157b85ddb4"
+      },
+      "slab_to_femm": 0.9990815954018054,
+      "finite_to_slab": 0.9688551927148814,
+      "equivalent_end_loss_mm": 0.18686884371071155,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R40.0_48s56p_hm1.5_L6_slab_e30/result.json",
+            "sha256": "8657e71df16407be3c551bd33fbfb731d6a684a62251f1915593d6bf21a61f09"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R40.0_48s56p_hm1.5_L6_slab_e30/mesh/case_t0001.vtu",
+            "sha256": "1269c670986d314b02bbe6582f2a2a141ba031dcf18dc3b4456ecd58144f00cb"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.00022725601722257976,
+            "B": 5.791237801112545e-05,
+            "C": 0.0001617901017781358
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R40.0_48s56p_hm1.5_L6_finite_e30/result.json",
+            "sha256": "7c4f5dedf3a0ccd6824c83d0446e72c9751979f3db1b3c2e21d972b7140ffed1"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R40.0_48s56p_hm1.5_L6_finite_e30/mesh/case_t0001.vtu",
+            "sha256": "de00108f700387c3bd2a58750b841304f6ff5385b1d1d8c0a88d87f637a2a2e4"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.0002204251045693395,
+            "B": 5.619892159905757e-05,
+            "C": 0.00015637989227375586
+          }
+        }
+      }
+    },
+    {
+      "key": "J3_ferrite",
+      "set": "main_ferrite_lowcog",
+      "joint": "J3",
+      "technology": "ferrite",
+      "motor": "PJ_Spoke_R45.5_30p_t0.45_kd0.43",
+      "stack_mm": 8.0,
+      "motor_diameter_mm": 91.0,
+      "slots": 36,
+      "poles": 30,
+      "actuator_mass_kg": 0.7890399741787266,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_Spoke_R45.5_30p_t0.45_kd0.43.json",
+        "sha256": "3c571343464a95e9d2285fc0316e7f616a2a39facc5924063d9344380400b5a6"
+      },
+      "slab_to_femm": 0.9956180573435147,
+      "finite_to_slab": 0.8611500854564124,
+      "equivalent_end_loss_mm": 1.110799316348701,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R45.5_30p_t0.45_kd0.43_L8_slab_e75/result.json",
+            "sha256": "3088d9fc9b39caa1fe1d623a5a401a1d878133c42b8d61e4c27ce8a1add1309d"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R45.5_30p_t0.45_kd0.43_L8_slab_e75/mesh/case_t0001.vtu",
+            "sha256": "9cd76196956ed01c3404c86368bc4a7f8a05c317df2afd3aaaecd0a1904247de"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 0.0001471823795968158,
+            "B": 0.00014490719442695658,
+            "C": -0.00029292553601494476
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R45.5_30p_t0.45_kd0.43_L8_finite_e75/result.json",
+            "sha256": "a9a1fd33c39990c906384d21da0c258ed27460348463db41e8731545d2c672cf"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R45.5_30p_t0.45_kd0.43_L8_finite_e75/mesh/case_t0001.vtu",
+            "sha256": "8602275650a991ffef27e5d8f13274b51fd7c731944eb692c8652ea04191661d"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 0.00012753225359908886,
+            "B": 0.0001240905499112153,
+            "C": -0.000252199986736915
+          }
+        }
+      }
+    },
+    {
+      "key": "J5_ndfeb",
+      "set": "main_ndfeb",
+      "joint": "J5",
+      "technology": "ndfeb",
+      "motor": "PJ_NdFeB_R25.0_24s28p_hm1.5",
+      "stack_mm": 13.0,
+      "motor_diameter_mm": 50.0,
+      "slots": 24,
+      "poles": 28,
+      "actuator_mass_kg": 0.3496062670907466,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_NdFeB_R25.0_24s28p_hm1.5.json",
+        "sha256": "0b6755f08ca6ec11b502a1416c17cdc38841df5b5e07800230d5e8270773a4ea"
+      },
+      "slab_to_femm": 0.98996633144234,
+      "finite_to_slab": 0.9874504324345003,
+      "equivalent_end_loss_mm": 0.16314437835149664,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R25.0_24s28p_hm1.5_L13_slab_e30/result.json",
+            "sha256": "8a580a3143a49b7c25e334e30e6f804a5bd5f7e4716ed94f6638abb10c2e8231"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R25.0_24s28p_hm1.5_L13_slab_e30/mesh/case_t0001.vtu",
+            "sha256": "a6788a1e01feb398394e51f25e09d979a19597c5f7c1b45a25496362c7696c11"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.0003113315605499262,
+            "B": 7.643855398341315e-05,
+            "C": 0.00021517715910751405
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R25.0_24s28p_hm1.5_L13_finite_e30/result.json",
+            "sha256": "40a53a7403a23ff4cf62c8e550c0d5acaeb6fdde2b3ecf29c13aab7994c16118"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R25.0_24s28p_hm1.5_L13_finite_e30/mesh/case_t0001.vtu",
+            "sha256": "460ae7cb8bca536f7fc86cb298ae8829c57481e09ee7bb25940dc4f4dfd09abc"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.0003073434864340246,
+            "B": 7.522087859481036e-05,
+            "C": 0.000212684564413597
+          }
+        }
+      }
+    },
+    {
+      "key": "J5_ferrite",
+      "set": "main_ferrite_lowcog",
+      "joint": "J5",
+      "technology": "ferrite",
+      "motor": "PJ_Spoke_R35.0_30p_t0.45_kd0.30",
+      "stack_mm": 10.0,
+      "motor_diameter_mm": 70.0,
+      "slots": 36,
+      "poles": 30,
+      "actuator_mass_kg": 0.5186219805568553,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_Spoke_R35.0_30p_t0.45_kd0.30.json",
+        "sha256": "0369555e7c94599b4b08451d79da5d8242e3db32ca8edb44ba35b14213b851e9"
+      },
+      "slab_to_femm": 0.989966935719287,
+      "finite_to_slab": 0.9062831943841765,
+      "equivalent_end_loss_mm": 0.9371680561582352,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R35.0_30p_t0.45_kd0.30_L10_slab_e75/result.json",
+            "sha256": "983e081f8381777445ef42dbdb25cd1dc9381eed76134d197e3f9e91071f6f27"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R35.0_30p_t0.45_kd0.30_L10_slab_e75/mesh/case_t0001.vtu",
+            "sha256": "a37d9e37edd727ea79b66834405cde49415d54b1328af30eaf44f5e80f83c41f"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 0.0001006962005716954,
+            "B": 9.867391976631656e-05,
+            "C": -0.00020209414703507085
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R35.0_30p_t0.45_kd0.30_L10_finite_e75/result.json",
+            "sha256": "9ac75fce62e90f92cc7de88c7fb1fda9796358bf12dcfda6887cad24e78f2e1d"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R35.0_30p_t0.45_kd0.30_L10_finite_e75/mesh/case_t0001.vtu",
+            "sha256": "48987274663a88f7130c62e32c82393a527d401cd08c5ed23d02c802d2ad4553"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 9.168250888688472e-05,
+            "B": 8.962087520367517e-05,
+            "C": -0.00018284450973146037
+          }
+        }
+      }
+    },
+    {
+      "key": "Torso_ndfeb",
+      "set": "main_ndfeb",
+      "joint": "Torso",
+      "technology": "ndfeb",
+      "motor": "PJ_NdFeB_R52.0_48s56p_hm1.5",
+      "stack_mm": 11.0,
+      "motor_diameter_mm": 104.0,
+      "slots": 48,
+      "poles": 56,
+      "actuator_mass_kg": 1.1597876100770916,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_NdFeB_R52.0_48s56p_hm1.5.json",
+        "sha256": "97e261d3d08f010afdc24ea014e8fabdeecdce1c08d32ff03e1d15ba4d74e6ce"
+      },
+      "slab_to_femm": 1.0019534717089567,
+      "finite_to_slab": 0.9853426851657917,
+      "equivalent_end_loss_mm": 0.1612304631762912,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R52.0_48s56p_hm1.5_L11_slab_e30/result.json",
+            "sha256": "f40e9c7e92be428f04c46c6ebcc21ae72c6b34f5ba8eb8a04c43cbc38f40852c"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R52.0_48s56p_hm1.5_L11_slab_e30/mesh/case_t0001.vtu",
+            "sha256": "c6c7acfa25279d6d7ac2f4083dc0e0b63056df25276854251f2041ee0ba64b10"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.000585929042343199,
+            "B": 0.0001467947511764654,
+            "C": 0.00041455884878744526
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_NdFeB_R52.0_48s56p_hm1.5_L11_finite_e30/result.json",
+            "sha256": "87a340eaf332d32819af0cbca69bce60226c315db176723d0fee11117fafca8f"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_NdFeB_R52.0_48s56p_hm1.5_L11_finite_e30/mesh/case_t0001.vtu",
+            "sha256": "95f296e7e5400213f5ff40d92ebb60b03769a4e9c089615c9fec49da34f0dbef"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": -0.0005777236920425899,
+            "B": 0.00014449611142049995,
+            "C": 0.00040801322836413233
+          }
+        }
+      }
+    },
+    {
+      "key": "Torso_ferrite",
+      "set": "main_ferrite_lowcog",
+      "joint": "Torso",
+      "technology": "ferrite",
+      "motor": "PJ_Spoke_R60.0_30p_t0.45_kd0.30",
+      "stack_mm": 13.0,
+      "motor_diameter_mm": 120.0,
+      "slots": 36,
+      "poles": 30,
+      "actuator_mass_kg": 1.71471465008042,
+      "femm_reference": {
+        "path": "results/per_joint/sweep/PJ_Spoke_R60.0_30p_t0.45_kd0.30.json",
+        "sha256": "0591c9a609eb935ece99d16edcc646094fbf65cdf49138d38fd8e84c5ab0c30e"
+      },
+      "slab_to_femm": 0.9968172356105456,
+      "finite_to_slab": 0.8890970606074872,
+      "equivalent_end_loss_mm": 1.441738212102667,
+      "results": {
+        "slab": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R60.0_30p_t0.45_kd0.30_L13_slab_e75/result.json",
+            "sha256": "a3be1e1436880212ee9a4310073bd1e125defd012adbebda7e4917903d4a4f4b"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R60.0_30p_t0.45_kd0.30_L13_slab_e75/mesh/case_t0001.vtu",
+            "sha256": "4cd024e079cfbd19c1da00268c8b510bb831dc90ef0a764f4c3a09e56e1b0280"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 0.00033221083259556193,
+            "B": 0.00032880787976619677,
+            "C": -0.0006411802988816172
+          }
+        },
+        "finite": {
+          "summary": {
+            "path": "elmer3d/work/PJ_Spoke_R60.0_30p_t0.45_kd0.30_L13_finite_e75/result.json",
+            "sha256": "cc616dbb7f1adc612e07bdde41370ef6237197103bc8237061784a4a2275404e"
+          },
+          "field": {
+            "path": "elmer3d/work/PJ_Spoke_R60.0_30p_t0.45_kd0.30_L13_finite_e75/mesh/case_t0001.vtu",
+            "sha256": "a3de83f61f3706596b88c1b20d8347375e501d7ea37f0079d266b926fe42782f"
+          },
+          "phase_flux_linkage_per_turn": {
+            "A": 0.0002956244013533336,
+            "B": 0.0002902918153084754,
+            "C": -0.0005709599379187678
+          }
+        }
+      }
+    }
+  ],
+  "figures": [
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_J1_ndfeb_web.png",
+      "sha256": "17440e39a7e907bc7f0d50a4092120555ecbf88f299857036e58fe3267f6a701"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_J1_ndfeb_web.png",
+      "sha256": "8b008c6c77859405b1466d1ba366bc3b1e4c8c61cb755236c33360d79cc0cf3b"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_J1_ndfeb_web.png",
+      "sha256": "46f3f7119c097e46ea5f09a45bd4db43633b9b53142e2b540e0f1f5dc56c9b54"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_J1_ndfeb_web.png",
+      "sha256": "e54decbd70e7cacdd2b7d3559767f8cacffb714bb84460d81bda3e55dde906cd"
+    },
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_J1_ferrite_web.png",
+      "sha256": "225d14d75839ea2172a9d99eab1a75fbb001b1fa13602c4856e86d719ae87c1f"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_J1_ferrite_web.png",
+      "sha256": "e8e62e4e74f57494e01209a951f9c734fa2c5268f7664adaeda8c86a0c6f35f4"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_J1_ferrite_web.png",
+      "sha256": "de8c317b4477802c305c50f5373ad7c40edefd3ec3f1a715e3799bf0d8473cc2"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_J1_ferrite_web.png",
+      "sha256": "48d1bdfc26c11e828c1ff7b8cb09ded6e3b6af996960bea18605f4c84c592e86"
+    },
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_J3_ndfeb_web.png",
+      "sha256": "ef86df713f24e6545fdabd726a933dc7f35e2bdb1cb9da1c1c9c58a78a6f8dd9"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_J3_ndfeb_web.png",
+      "sha256": "738293c11794b958e13713246c96cbcbdae77eeaac902e388762a4c5117be839"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_J3_ndfeb_web.png",
+      "sha256": "610e4f03a53479388f9b0bd428c38e09bba7c478412ecdfb99791b01b96bce2e"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_J3_ndfeb_web.png",
+      "sha256": "b3471355b30c74fd3988b1969c627f67758f95dcf9839fdc61fc390d7d5ae3b3"
+    },
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_J3_ferrite_web.png",
+      "sha256": "8d47602733ea77081f50ea085be38d2933208b1452d2f02cfa223b7f3a3a982d"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_J3_ferrite_web.png",
+      "sha256": "e2d4a2f5f074e5888e9fbfd3903a227c7c7593cfa5edb28bee6cffbe1428b173"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_J3_ferrite_web.png",
+      "sha256": "18e13023e0f356c1486bdffc15a159df3541bf19702d5ecb5a3ea8bdf761049b"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_J3_ferrite_web.png",
+      "sha256": "ed9d2a9401f46ebd9e8df07bab9c66fefecf6673e467f3491c900e145562210e"
+    },
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_J5_ndfeb_web.png",
+      "sha256": "530f6850cb6f531bc244f909ee06a64271e506dd4aced51b84c1e543b62062dc"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_J5_ndfeb_web.png",
+      "sha256": "3a8cc61caa19ddc6f94cd3afc7a38da3e2934434d845725e1787bcba9a2a7466"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_J5_ndfeb_web.png",
+      "sha256": "187af80155a216094367c6297dbddd2c736f124642b79b83a6f41be294fb9d76"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_J5_ndfeb_web.png",
+      "sha256": "31df3e15d65c0174528ef60635f4dadbc6138bb11f16a03c341a3293b844a932"
+    },
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_J5_ferrite_web.png",
+      "sha256": "dd2135424be8d5f2006a3a169b3ad03cc12fc2801cae4403bcf9174b07ff5503"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_J5_ferrite_web.png",
+      "sha256": "fe6b0ac8ed84f7966fa4e992c806939089c559e45b9fd59980576bc878817bf0"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_J5_ferrite_web.png",
+      "sha256": "0925640ba3f511c82bf4ee00fae5889737273fb2a5f098aef60b9cbcd8e879aa"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_J5_ferrite_web.png",
+      "sha256": "18a7c57a51914332769ea92e626c03920fbc11983c7a0bcff18ca6776a35a7a3"
+    },
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_Torso_ndfeb_web.png",
+      "sha256": "1ce542d75033ec92debac64e834ffd824247d8c1d6f8d610372305c1e41944f6"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_Torso_ndfeb_web.png",
+      "sha256": "a837a0bd2e5bc4d59cb51cdd7aa8d89205a292ab88d892f4d8fb53c6d7d5d1b5"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_Torso_ndfeb_web.png",
+      "sha256": "e963bdc8ccf3a4d0c689e2ef4ce01a0edd86cbb32bc3f00651aef66c7a8fe7d9"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_Torso_ndfeb_web.png",
+      "sha256": "af596a3204decd5814474e7a5ced186ff26e24c2c4cf8ebcf52bcb1120502474"
+    },
+    {
+      "path": "viz3d/figures_picks/cutaway_painted_Torso_ferrite_web.png",
+      "sha256": "fdd8338db80da9ccb655601111d78d57fea1dfd006b9a0a056a9003c870c9a4d"
+    },
+    {
+      "path": "viz3d/figures_picks/full_painted_Torso_ferrite_web.png",
+      "sha256": "d3884caa35ae123965b393e4ffcd42b3a555e93b23e784d1b10a24a741b7645f"
+    },
+    {
+      "path": "viz3d/figures_picks/fieldlines_Torso_ferrite_web.png",
+      "sha256": "72965e36a21a8e85b80604bec50c500ae6eadb831faaa21f28107fd0b7d69cfe"
+    },
+    {
+      "path": "viz3d/figures_picks/slab_vs_finite_Torso_ferrite_web.png",
+      "sha256": "4f0cb26b84e401e02411dcf1e71c63b4c5e9cde2d46048757f78123e15fa720c"
+    }
+  ]
+}

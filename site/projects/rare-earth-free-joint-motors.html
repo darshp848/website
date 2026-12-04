@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rare-earth-free joint motors: feasibility study — Darsh Patel</title>
+    <meta name="description" content="This feasibility study asks whether a rare-earth-free joint motor can reach 70% of the NdFeB baseline&#x27;s continuous torque per active mass. None of the rare-earth-free designs meets that target. The best ferrite spoke rotor reaches 49% in 2D and 43% after the Elmer 3D end-leakage check. All results are simulated; no motor has been built." />
+    <meta property="og:title" content="Rare-earth-free joint motors: feasibility study — Darsh Patel" />
+    <meta property="og:description" content="This feasibility study asks whether a rare-earth-free joint motor can reach 70% of the NdFeB baseline&#x27;s continuous torque per active mass. None of the rare-earth-free designs meets that target. The best ferrite spoke rotor reaches 49% in 2D and 43% after the Elmer 3D end-leakage check. All results are simulated; no motor has been built." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/rare-earth-free-joint-motors" />
+    <link rel="canonical" href="rare-earth-free-joint-motors.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="rare-earth-free-joint-motors.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="rare-earth-free-joint-motors.html#overview">Overview</a></li>
+<li><a href="rare-earth-free-joint-motors.html#project-images">Images</a></li>
+<li><a href="rare-earth-free-joint-motors.html#results-across-all-designs">Results across all designs</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ndfeb-surface-magnet-outer-rotor-baseline">NdFeB surface-magnet outer rotor (baseline)</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ferrite-spoke-rotors">Ferrite spoke rotors</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ferrite-assisted-reluctance-rotor">Ferrite-assisted reluctance rotor</a></li>
+<li><a href="rare-earth-free-joint-motors.html#reluctance-rotor-no-magnets">Reluctance rotor, no magnets</a></li>
+<li><a href="rare-earth-free-joint-motors.html#hybrid-rotor">Hybrid rotor</a></li>
+<li><a href="rare-earth-free-joint-motors.html#3d-field-views">3D field views</a></li>
+<li><a href="rare-earth-free-joint-motors.html#axial-flux">Axial flux</a></li>
+<li><a href="rare-earth-free-joint-motors.html#method-and-checks">Method and checks</a></li>
+<li><a href="rare-earth-free-joint-motors.html#per-joint-actuators-on-mabel">Per-joint actuators on MABEL</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ferrite-to-ndfeb-mass-ratio-in-every-case">Ferrite to NdFeB mass ratio in every case</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-shoulder-j1">Machines for the shoulder J1</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-upper-arm-j3">Machines for the upper arm J3</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-wrist-j5">Machines for the wrist J5</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-torso-pitch">Machines for the torso pitch</a></li>
+<li><a href="rare-earth-free-joint-motors.html#material-cost-estimate">Material cost estimate</a></li>
+<li><a href="rare-earth-free-joint-motors.html#electronics-and-limits-of-the-per-joint-study">Electronics and limits of the per-joint study</a></li>
+<li><a href="rare-earth-free-joint-motors.html#joint-flux-overlays">Solved 3D flux overlays for the joint motors</a></li>
+<li><a href="rare-earth-free-joint-motors.html#shoulder-j1-solved-3d-fields">Shoulder J1: solved 3D fields</a></li>
+<li><a href="rare-earth-free-joint-motors.html#upper-arm-j3-solved-3d-fields">Upper arm J3: solved 3D fields</a></li>
+<li><a href="rare-earth-free-joint-motors.html#wrist-j5-solved-3d-fields">Wrist J5: solved 3D fields</a></li>
+<li><a href="rare-earth-free-joint-motors.html#torso-pitch-solved-3d-fields">Torso pitch: solved 3D fields</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="humanoid-upper-body.html">Humanoid upper body</a></li>
+<li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a></li>
+<li><a href="nn-motor-control.html">Neural-network motor control: PMSM and EESM</a></li>
+<li><a href="home-linux-server.html">Home Linux server</a></li>
+<li><a href="axial-flux-coil-cad.html">Axial-flux motor coil CAD</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Rare-earth-free joint motors: feasibility study</h1>
+        <p class="meta"><a href="https://empe.ece.tamu.edu/">EMPE Lab</a> · Feasibility study · FEMM 4.2 and Elmer · simulation only <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span><span class="ai-badge" title="Feasibility study">Feasibility study</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="rare-earth-free-joint-motors.html#overview">Overview</a></li>
+<li><a href="rare-earth-free-joint-motors.html#project-images">Images</a></li>
+<li><a href="rare-earth-free-joint-motors.html#results-across-all-designs">Results across all designs</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ndfeb-surface-magnet-outer-rotor-baseline">NdFeB surface-magnet outer rotor (baseline)</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ferrite-spoke-rotors">Ferrite spoke rotors</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ferrite-assisted-reluctance-rotor">Ferrite-assisted reluctance rotor</a></li>
+<li><a href="rare-earth-free-joint-motors.html#reluctance-rotor-no-magnets">Reluctance rotor, no magnets</a></li>
+<li><a href="rare-earth-free-joint-motors.html#hybrid-rotor">Hybrid rotor</a></li>
+<li><a href="rare-earth-free-joint-motors.html#3d-field-views">3D field views</a></li>
+<li><a href="rare-earth-free-joint-motors.html#axial-flux">Axial flux</a></li>
+<li><a href="rare-earth-free-joint-motors.html#method-and-checks">Method and checks</a></li>
+<li><a href="rare-earth-free-joint-motors.html#per-joint-actuators-on-mabel">Per-joint actuators on MABEL</a></li>
+<li><a href="rare-earth-free-joint-motors.html#ferrite-to-ndfeb-mass-ratio-in-every-case">Ferrite to NdFeB mass ratio in every case</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-shoulder-j1">Machines for the shoulder J1</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-upper-arm-j3">Machines for the upper arm J3</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-wrist-j5">Machines for the wrist J5</a></li>
+<li><a href="rare-earth-free-joint-motors.html#machines-for-the-torso-pitch">Machines for the torso pitch</a></li>
+<li><a href="rare-earth-free-joint-motors.html#material-cost-estimate">Material cost estimate</a></li>
+<li><a href="rare-earth-free-joint-motors.html#electronics-and-limits-of-the-per-joint-study">Electronics and limits of the per-joint study</a></li>
+<li><a href="rare-earth-free-joint-motors.html#joint-flux-overlays">Solved 3D flux overlays for the joint motors</a></li>
+<li><a href="rare-earth-free-joint-motors.html#shoulder-j1-solved-3d-fields">Shoulder J1: solved 3D fields</a></li>
+<li><a href="rare-earth-free-joint-motors.html#upper-arm-j3-solved-3d-fields">Upper arm J3: solved 3D fields</a></li>
+<li><a href="rare-earth-free-joint-motors.html#wrist-j5-solved-3d-fields">Wrist J5: solved 3D fields</a></li>
+<li><a href="rare-earth-free-joint-motors.html#torso-pitch-solved-3d-fields">Torso pitch: solved 3D fields</a></li>
+<li><a href="rare-earth-free-joint-motors.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This feasibility study asks whether a rare-earth-free joint motor can reach 70% of the NdFeB baseline&#x27;s continuous torque per active mass. None of the rare-earth-free designs meets that target. The best ferrite spoke rotor reaches 49% in 2D and 43% after the Elmer 3D end-leakage check. All results are simulated; no motor has been built.</p>
+          <p>The radial comparison holds the active envelope at 91 mm diameter, an 8 mm stack and 36 stator slots on a 48 V bus. Every design gets the same 17.8 W copper loss, set by the NdFeB baseline at an assumed 1.0 N·m continuous torque. The 70% target was chosen before the sweep.</p>
+          <p>The study also checked axial-flux layouts and sized complete actuators for MABEL&#x27;s arm and torso joints. The best axial ferrite design reaches 32% of the radial baseline, and axial NdFeB reaches 95%. In the main 64:1 actuator case, ferrite fails the mass criterion at all four joints. The sections below separate the fixed-envelope motor comparison, coupled actuator sizing and final per-joint 3D checks.</p>
+        </div>
+        <p class="meta"><a href="humanoid-upper-body.html">Humanoid upper body ↗</a> · <a href="https://github.com/darshp848/Motor_Control_NN_Pipeline">code ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/01.png" width="1320" height="1073" style="width: min(100%, 41.83rem)" alt="Six motor cross-sections in a grid: an NdFeB surface-magnet outer rotor, inner and outer ferrite spoke rotors, a ferrite-assisted reluctance rotor, a reluctance rotor and a hybrid rotor." loading="lazy" decoding="async" />
+          <figcaption>The six rotor designs in the same envelope: NdFeB in red, ferrite in blue, arrows for magnetisation direction.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/02.jpg" width="1320" height="710" style="width: min(100%, 63.21rem)" alt="Cutaway 3D renders of the six motors, showing laminations, coloured magnets, copper coils and shafts." loading="lazy" decoding="async" />
+          <figcaption>3D models built from the same geometry FEMM solves, with one quadrant cut away.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="results-across-all-designs" aria-labelledby="results-across-all-designs-heading">
+        <h2 class="sub" id="results-across-all-designs-heading">Results across all designs</h2>
+        <div class="prose">
+          <p>88 designs were swept, plus 219 hybrid pairings. The table gives the best design in each family at the same 17.8 W copper loss, with magnets at 20 °C. The verdict holds from −20 °C to 100 °C: the best spoke reaches 50% of the baseline when cold and 45% when hot.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Family</th><th>Continuous torque</th><th>Torque per active mass</th><th>vs NdFeB</th><th>Peak at 4× current</th></tr></thead>
+            <tbody>
+            <tr><td>NdFeB surface magnet (baseline)</td><td>1.00 N·m</td><td>4.86 N·m/kg</td><td>100%</td><td>3.92 N·m</td></tr>
+            <tr><td>Ferrite spoke, inner rotor</td><td>0.67 N·m</td><td>2.37 N·m/kg</td><td>49%</td><td>2.28 N·m</td></tr>
+            <tr><td>Ferrite spoke, outer rotor</td><td>0.39 N·m</td><td>1.97 N·m/kg</td><td>41%</td><td>1.62 N·m</td></tr>
+            <tr><td>Hybrid (ferrite spoke + reluctance)</td><td>0.49 N·m</td><td>1.65 N·m/kg</td><td>34%</td><td>1.71 N·m</td></tr>
+            <tr><td>Ferrite-assisted reluctance</td><td>0.18 N·m</td><td>0.51 N·m/kg</td><td>10%</td><td>1.01 N·m</td></tr>
+            <tr><td>Reluctance, no magnets</td><td>0.06 N·m</td><td>0.11 N·m/kg</td><td>2%</td><td>0.78 N·m</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/03.png" width="1320" height="686" style="width: min(100%, 65.42rem)" alt="Best design per family against the baseline, with the 70% line." loading="lazy" decoding="async" />
+          <figcaption>Best design per family against the baseline, with the 70% line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/04.png" width="1320" height="845" style="width: min(100%, 53.11rem)" alt="Every design in the sweep: continuous torque per active mass against peak torque." loading="lazy" decoding="async" />
+          <figcaption>Every design in the sweep: continuous torque per active mass against peak torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/05.png" width="1320" height="757" style="width: min(100%, 59.29rem)" alt="The five finalists on six metrics." loading="lazy" decoding="async" />
+          <figcaption>The five finalists on six metrics.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/06.png" width="1320" height="941" style="width: min(100%, 47.69rem)" alt="Flux density at rated torque for all five finalists, on one 0 to 2.2 T scale." loading="lazy" decoding="async" />
+          <figcaption>Flux density at rated torque for all five finalists, on one 0 to 2.2 T scale.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/07.png" width="1320" height="375" style="width: min(100%, 119.68rem)" alt="Torque ripple, back-EMF distortion and PWM current ripple for each finalist." loading="lazy" decoding="async" />
+          <figcaption>Torque ripple, back-EMF distortion and PWM current ripple for each finalist.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/08.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Rated torque against magnet temperature. Ferrite loses torque about 70% faster than NdFeB as it heats." loading="lazy" decoding="async" />
+          <figcaption>Rated torque against magnet temperature. Ferrite loses torque about 70% faster than NdFeB as it heats.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="ndfeb-surface-magnet-outer-rotor-baseline" aria-labelledby="ndfeb-surface-magnet-outer-rotor-baseline-heading">
+        <h2 class="sub" id="ndfeb-surface-magnet-outer-rotor-baseline-heading">NdFeB surface-magnet outer rotor (baseline)</h2>
+        <div class="prose">
+          <p>The baseline is a 42-pole outer rotor with 2 mm N42 arc magnets over a 36-slot tooth-coil stator, the usual layout for this class of joint motor. It makes 1.0 N·m at 17.8 W, with 26.9 g of magnet and 4.86 N·m/kg of active mass. At 4× current and 100 °C it keeps a 0.06 T margin above the demagnetisation knee.</p>
+          <p>It is the smoothest machine here: 1.4% torque ripple and 1.1% cogging. Its weak point is for the drive, not the motor. With only 8 turns per coil its inductance is about 65 µH, so PWM current ripple at 20 kHz is about 30% of rated current. About 60 kHz brings that under 10%.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/09.jpg" width="1320" height="710" style="width: min(100%, 63.21rem)" alt="3D model of the baseline: outer rotor can with NdFeB arc magnets (red) over the tooth-coil stator." loading="lazy" decoding="async" />
+          <figcaption>3D model of the baseline: outer rotor can with NdFeB arc magnets (red) over the tooth-coil stator.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/10.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Flux density at rated torque. The stator teeth carry about 1.2 to 1.5 T." loading="lazy" decoding="async" />
+          <figcaption>Flux density at rated torque. The stator teeth carry about 1.2 to 1.5 T.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/11.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Cogging torque over one cogging period: 11.3 mN·m peak to peak, 1.1% of rated torque." loading="lazy" decoding="async" />
+          <figcaption>Cogging torque over one cogging period: 11.3 mN·m peak to peak, 1.1% of rated torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/12.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torque against rotor position at rated current: 1.4% ripple, mostly the 12th electrical order from the 36 slots." loading="lazy" decoding="async" />
+          <figcaption>Torque against rotor position at rated current: 1.4% ripple, mostly the 12th electrical order from the 36 slots.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/13.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="No-load back-EMF and its harmonics. The phase distortion is almost all third harmonic, which cancels line to line." loading="lazy" decoding="async" />
+          <figcaption>No-load back-EMF and its harmonics. The phase distortion is almost all third harmonic, which cancels line to line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/14.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torque against current angle. Maximum torque per amp sits at zero angle, so all the torque comes from the magnets." loading="lazy" decoding="async" />
+          <figcaption>Torque against current angle. Maximum torque per amp sits at zero angle, so all the torque comes from the magnets.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/15.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="PWM current ripple against switching frequency at 48 V. The low inductance needs a fast switching drive." loading="lazy" decoding="async" />
+          <figcaption>PWM current ripple against switching frequency at 48 V. The low inductance needs a fast switching drive.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/16.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Rated torque against magnet temperature: about −0.12% per °C, so 91% of its 20 °C torque at 100 °C." loading="lazy" decoding="async" />
+          <figcaption>Rated torque against magnet temperature: about −0.12% per °C, so 91% of its 20 °C torque at 100 °C.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/17.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Elmer 3D no-load field of the baseline, 120° cut away, flux density on the cut faces. Peak 2.43 T." loading="lazy" decoding="async" />
+          <figcaption>Elmer 3D no-load field of the baseline, 120° cut away, flux density on the cut faces. Peak 2.43 T.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/18.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="The same cutaway with flux density painted on every surface." loading="lazy" decoding="async" />
+          <figcaption>The same cutaway with flux density painted on every surface.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/19.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="The complete baseline with flux density on its outside surfaces." loading="lazy" decoding="async" />
+          <figcaption>The complete baseline with flux density on its outside surfaces.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/20.jpg" width="1320" height="679" style="width: min(100%, 66.10rem)" alt="Baseline magnets alone and iron alone, painted with flux density." loading="lazy" decoding="async" />
+          <figcaption>Baseline magnets alone and iron alone, painted with flux density.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/21.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Baseline saturation map: coloured only where flux density is above 1.5 T. Only small spots at the tooth tips." loading="lazy" decoding="async" />
+          <figcaption>Baseline saturation map: coloured only where flux density is above 1.5 T. Only small spots at the tooth tips.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/22.jpg" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Baseline field lines through one pole pitch. Lines looping above and below the stack are end leakage." loading="lazy" decoding="async" />
+          <figcaption>Baseline field lines through one pole pitch. Lines looping above and below the stack are end leakage.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/23.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Baseline, 2D equivalent against the real 3D stack. The gap field matches at mid-stack and falls to 0.55 of it at the end face." loading="lazy" decoding="async" />
+          <figcaption>Baseline, 2D equivalent against the real 3D stack. The gap field matches at mid-stack and falls to 0.55 of it at the end face.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/24.gif" width="600" height="465" style="width: min(100%, 43.87rem)" alt="Animated orbit around a cutaway of the NdFeB outer-rotor motor with flux density painted on its surfaces." loading="lazy" decoding="async" />
+          <figcaption>Camera orbit around the painted baseline cutaway.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="ferrite-spoke-rotors" aria-labelledby="ferrite-spoke-rotors-heading">
+        <h2 class="sub" id="ferrite-spoke-rotors-heading">Ferrite spoke rotors</h2>
+        <div class="prose">
+          <p>A spoke rotor stands ferrite magnets on edge between iron pole pieces, so the flux of two magnet faces adds into each pole. This is the strongest way to use ferrite, whose remanence is 0.40 T against 1.30 T for NdFeB. The study swept 36 spoke designs, inner and outer rotor, from 8 to 42 poles. 24 to 30 poles works best: 8 poles collapses, and at 42 poles the narrow spokes leak too much flux.</p>
+          <p>The best design is a 30-pole inner rotor with 14 mm deep spokes. It makes 0.67 N·m and 2.37 N·m/kg, 49% of the baseline in 2D and 43% after the 3D end-leakage correction. It also has the lowest rotor inertia here, 77 against 131 kg·mm². Matching the baseline&#x27;s torque would need a stack of about 15.8 mm instead of 8 mm and 2.6 times the active mass.</p>
+          <p>Its real limit is demagnetisation. Ferrite is weakest cold. At −20 °C about 4% of the magnet area sits below the knee even with no current, at the spoke corners, and current-driven damage starts spreading between 2× and 2.5× rated. So its usable peak is about 2× rated, not 4×.</p>
+          <p>The outer spoke rotor drops into the baseline&#x27;s own stator. It reaches 41%, because the same stator carries only half the flux it does in the baseline.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/25.jpg" width="1320" height="674" style="width: min(100%, 66.59rem)" alt="3D model of the best design: 30-pole ferrite spoke inner rotor (blue magnets) inside the tooth-coil stator." loading="lazy" decoding="async" />
+          <figcaption>3D model of the best design: 30-pole ferrite spoke inner rotor (blue magnets) inside the tooth-coil stator.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/26.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Inner spoke rotor: flux density at rated torque." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke rotor: flux density at rated torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/27.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Spoke torque per active mass by pole count. 24 to 30 poles is the best range." loading="lazy" decoding="async" />
+          <figcaption>Spoke torque per active mass by pole count. 24 to 30 poles is the best range.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/28.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Inner spoke at −20 °C: overload torque and the share of magnet area below the knee. Damage spreads past about 2× rated." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke at −20 °C: overload torque and the share of magnet area below the knee. Damage spreads past about 2× rated.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/29.png" width="1320" height="778" style="width: min(100%, 57.69rem)" alt="Flux density along the magnetisation across the magnet area at 4× current, against the knee." loading="lazy" decoding="async" />
+          <figcaption>Flux density along the magnetisation across the magnet area at 4× current, against the knee.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/30.png" width="1320" height="549" style="width: min(100%, 81.75rem)" alt="Stack length and active mass the inner spoke needs to match the baseline, with the 3D end loss included: about 15.8 mm and 2.6 times the mass." loading="lazy" decoding="async" />
+          <figcaption>Stack length and active mass the inner spoke needs to match the baseline, with the 3D end loss included: about 15.8 mm and 2.6 times the mass.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/31.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Inner spoke cogging: 17.1 mN·m peak to peak, 2.6% of its rated torque. Grey: the baseline." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke cogging: 17.1 mN·m peak to peak, 2.6% of its rated torque. Grey: the baseline.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/32.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Inner spoke torque against rotor position at rated current: 3.4% ripple." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke torque against rotor position at rated current: 3.4% ripple.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/33.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Inner spoke no-load back-EMF and its harmonics: 1.2% phase distortion." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke no-load back-EMF and its harmonics: 1.2% phase distortion.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/34.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Inner spoke torque against current angle. Like the baseline, it is almost all magnet torque." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke torque against current angle. Like the baseline, it is almost all magnet torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/35.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Inner spoke PWM current ripple against switching frequency: about 10% of rated current at 20 kHz." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke PWM current ripple against switching frequency: about 10% of rated current at 20 kHz.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/36.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Inner spoke rated torque against magnet temperature: about −0.20% per °C, so 84% of its 20 °C torque at 100 °C." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke rated torque against magnet temperature: about −0.20% per °C, so 84% of its 20 °C torque at 100 °C.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/37.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Elmer 3D no-load field of the inner spoke, same cut and colour scale as the baseline. Peak 2.0 T." loading="lazy" decoding="async" />
+          <figcaption>Elmer 3D no-load field of the inner spoke, same cut and colour scale as the baseline. Peak 2.0 T.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/38.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="The same cutaway with flux density painted on every surface." loading="lazy" decoding="async" />
+          <figcaption>The same cutaway with flux density painted on every surface.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/39.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="The complete inner spoke with flux density on its outside surfaces." loading="lazy" decoding="async" />
+          <figcaption>The complete inner spoke with flux density on its outside surfaces.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/40.jpg" width="1320" height="679" style="width: min(100%, 66.10rem)" alt="Inner spoke magnets alone and iron alone, painted with flux density. The ferrite runs at well under 0.5 T." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke magnets alone and iron alone, painted with flux density. The ferrite runs at well under 0.5 T.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/41.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Inner spoke saturation map: almost nothing exceeds 1.5 T, only small spots at the rotor bridges and tooth tips." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke saturation map: almost nothing exceeds 1.5 T, only small spots at the rotor bridges and tooth tips.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/42.jpg" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Inner spoke field lines through one pole pitch. Lines that loop out above the rotor are end leakage." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke field lines through one pole pitch. Lines that loop out above the rotor are end leakage.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/43.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Inner spoke, 2D equivalent against the real 3D stack. The gap field is 0.80 of the 2D value all the way up the stack." loading="lazy" decoding="async" />
+          <figcaption>Inner spoke, 2D equivalent against the real 3D stack. The gap field is 0.80 of the 2D value all the way up the stack.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/44.gif" width="600" height="465" style="width: min(100%, 43.87rem)" alt="Animated orbit around a cutaway of the ferrite spoke inner-rotor motor with flux density painted on its surfaces." loading="lazy" decoding="async" />
+          <figcaption>Camera orbit around the painted inner spoke cutaway.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/45.jpg" width="1320" height="707" style="width: min(100%, 63.48rem)" alt="3D model of the outer spoke rotor on the baseline&#x27;s stator." loading="lazy" decoding="async" />
+          <figcaption>3D model of the outer spoke rotor on the baseline&#x27;s stator.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/46.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Outer spoke rotor: flux density at rated torque. The stator teeth run at about half the baseline&#x27;s flux." loading="lazy" decoding="async" />
+          <figcaption>Outer spoke rotor: flux density at rated torque. The stator teeth run at about half the baseline&#x27;s flux.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/47.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Outer spoke cogging: 8.0 mN·m peak to peak." loading="lazy" decoding="async" />
+          <figcaption>Outer spoke cogging: 8.0 mN·m peak to peak.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/48.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Outer spoke torque against rotor position at rated current: 3.0% ripple." loading="lazy" decoding="async" />
+          <figcaption>Outer spoke torque against rotor position at rated current: 3.0% ripple.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/49.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Outer spoke no-load back-EMF and its harmonics." loading="lazy" decoding="async" />
+          <figcaption>Outer spoke no-load back-EMF and its harmonics.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/50.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Outer spoke torque against current angle." loading="lazy" decoding="async" />
+          <figcaption>Outer spoke torque against current angle.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/51.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Outer spoke PWM current ripple against switching frequency." loading="lazy" decoding="async" />
+          <figcaption>Outer spoke PWM current ripple against switching frequency.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/52.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Outer spoke rated torque against magnet temperature." loading="lazy" decoding="async" />
+          <figcaption>Outer spoke rated torque against magnet temperature.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="ferrite-assisted-reluctance-rotor" aria-labelledby="ferrite-assisted-reluctance-rotor-heading">
+        <h2 class="sub" id="ferrite-assisted-reluctance-rotor-heading">Ferrite-assisted reluctance rotor</h2>
+        <div class="prose">
+          <p>This rotor uses flux barriers to make reluctance torque and puts ferrite in the barriers to add magnet torque. The best of 26 designs, a 24-pole rotor with tooth coils, reaches 0.18 N·m: 10% of the baseline. At this light loading the 0.4 mm ribs at the air gap saturate and take most of the reluctance torque with them, so at rated current all its torque comes from the magnets.</p>
+          <p>It needs a 20° current angle at rated, has a power factor of 0.64 and ripples 13% at rated and 41% at 4×.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/53.jpg" width="1320" height="674" style="width: min(100%, 66.59rem)" alt="3D model of the 24-pole ferrite-assisted reluctance rotor." loading="lazy" decoding="async" />
+          <figcaption>3D model of the 24-pole ferrite-assisted reluctance rotor.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/54.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Flux density at rated torque. The ribs at the air gap saturate at about 2 T while the rotor body carries little." loading="lazy" decoding="async" />
+          <figcaption>Flux density at rated torque. The ribs at the air gap saturate at about 2 T while the rotor body carries little.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/55.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torque against current angle. The best angle moves from 20° at rated to 32° at 4×." loading="lazy" decoding="async" />
+          <figcaption>Torque against current angle. The best angle moves from 20° at rated to 32° at 4×.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/56.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Cogging: 6.7 mN·m peak to peak, 3.7% of its rated torque." loading="lazy" decoding="async" />
+          <figcaption>Cogging: 6.7 mN·m peak to peak, 3.7% of its rated torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/57.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torque against rotor position at rated current: 13% ripple, mostly the 6th electrical order." loading="lazy" decoding="async" />
+          <figcaption>Torque against rotor position at rated current: 13% ripple, mostly the 6th electrical order.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/58.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="No-load back-EMF and its harmonics." loading="lazy" decoding="async" />
+          <figcaption>No-load back-EMF and its harmonics.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/59.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="PWM current ripple against switching frequency." loading="lazy" decoding="async" />
+          <figcaption>PWM current ripple against switching frequency.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/60.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Rated torque against magnet temperature: about −0.31% per °C." loading="lazy" decoding="async" />
+          <figcaption>Rated torque against magnet temperature: about −0.31% per °C.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="reluctance-rotor-no-magnets" aria-labelledby="reluctance-rotor-no-magnets-heading">
+        <h2 class="sub" id="reluctance-rotor-no-magnets-heading">Reluctance rotor, no magnets</h2>
+        <div class="prose">
+          <p>A synchronous reluctance rotor has no magnets at all. The best of 26 designs, a 6-pole rotor with two barriers per pole and a distributed winding, reaches 0.056 N·m: 2% of the baseline. Reluctance torque grows with the square of current, and 17.8 W on an 8 mm stack is a light loading. At 4× current it recovers to 0.78 N·m.</p>
+          <p>Low pole counts also need distributed windings, whose end turns make the mean turn 4 times longer than a tooth coil&#x27;s. Its power factor is 0.37 and it ripples 42% at rated without skew, so it does not suit a small joint motor.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/61.jpg" width="1320" height="748" style="width: min(100%, 60.00rem)" alt="3D model of the 6-pole reluctance rotor with its distributed winding." loading="lazy" decoding="async" />
+          <figcaption>3D model of the 6-pole reluctance rotor with its distributed winding.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/62.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Flux density at rated torque." loading="lazy" decoding="async" />
+          <figcaption>Flux density at rated torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/63.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torque against current angle. The best angle is 46° at rated and 54° at 4×." loading="lazy" decoding="async" />
+          <figcaption>Torque against current angle. The best angle is 46° at rated and 54° at 4×.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/64.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torque against rotor position at rated current: 42% ripple, mostly the 12th electrical order." loading="lazy" decoding="async" />
+          <figcaption>Torque against rotor position at rated current: 42% ripple, mostly the 12th electrical order.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/65.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="PWM current ripple against switching frequency. Its high inductance keeps ripple near 1% of rated current." loading="lazy" decoding="async" />
+          <figcaption>PWM current ripple against switching frequency. Its high inductance keeps ripple near 1% of rated current.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="hybrid-rotor" aria-labelledby="hybrid-rotor-heading">
+        <h2 class="sub" id="hybrid-rotor-heading">Hybrid rotor</h2>
+        <div class="prose">
+          <p>The hybrid stacks a ferrite spoke segment and a reluctance segment on one shaft, offset so their best current angles line up. Its torque per mass is a weighted mean of its two halves, so it can never beat the better one. The best of 219 pairings is 75% spoke and reaches 34% of the baseline; its 24-pole reluctance segment adds almost nothing. It does use less magnet and has less cogging.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/66.jpg" width="1320" height="674" style="width: min(100%, 66.59rem)" alt="3D model of the best hybrid: 75% ferrite spoke and 25% reluctance along the stack. The top is the reluctance segment, and the spokes show on the cut faces." loading="lazy" decoding="async" />
+          <figcaption>3D model of the best hybrid: 75% ferrite spoke and 25% reluctance along the stack. The top is the reluctance segment, and the spokes show on the cut faces.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/67.png" width="1320" height="778" style="width: min(100%, 57.69rem)" alt="Hybrid torque per active mass against the share of stack given to the spoke segment. The best is 1.65 N·m/kg at 75% spoke." loading="lazy" decoding="async" />
+          <figcaption>Hybrid torque per active mass against the share of stack given to the spoke segment. The best is 1.65 N·m/kg at 75% spoke.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="3d-field-views" aria-labelledby="3d-field-views-heading">
+        <h2 class="sub" id="3d-field-views-heading">3D field views</h2>
+        <div class="prose">
+          <p>These views come from the Elmer 3D no-load solves used for the end-leakage check. Each solve covers a 60° sector and half the stack, and the full machine is rebuilt from it using the sector&#x27;s anti-periodic symmetry and the mid-stack mirror. The field is from the magnets alone at one rotor position. Each machine&#x27;s own 3D views are in its section above.</p>
+          <p>The 3D model shows where the spoke loses its torque. Its magnets push a broad ring of flux out of the rotor ends, and its gap field is about 20% below the 2D model even at mid-stack. The baseline&#x27;s gap field matches the 2D model at mid-stack and only falls off near the end faces.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/68.png" width="1320" height="1171" style="width: min(100%, 38.33rem)" alt="Field 1 mm above the stack and on a side cut through one magnet, on one scale. The baseline leaks only at its magnet ring; the spoke leaks over the whole rotor. The 12% and 89% count flux leaving the end face, not lost flux linkage, which is 2.1% and 13.9%." loading="lazy" decoding="async" />
+          <figcaption>Field 1 mm above the stack and on a side cut through one magnet, on one scale. The baseline leaks only at its magnet ring; the spoke leaks over the whole rotor. The 12% and 89% count flux leaving the end face, not lost flux linkage, which is 2.1% and 13.9%.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/69.png" width="1320" height="1171" style="width: min(100%, 38.33rem)" alt="The same views, each divided by its own machine&#x27;s mid-stack gap field." loading="lazy" decoding="async" />
+          <figcaption>The same views, each divided by its own machine&#x27;s mid-stack gap field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/70.png" width="1320" height="1289" style="width: min(100%, 34.82rem)" alt="Radial, tangential and axial field components in the gap. The radial machines are mostly radial; the axial-flux machine is 96% axial." loading="lazy" decoding="async" />
+          <figcaption>Radial, tangential and axial field components in the gap. The radial machines are mostly radial; the axial-flux machine is 96% axial.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/71.png" width="1320" height="562" style="width: min(100%, 79.86rem)" alt="Direction of the gap flux as unit arrows for the two radial machines and the axial-flux machine." loading="lazy" decoding="async" />
+          <figcaption>Direction of the gap flux as unit arrows for the two radial machines and the axial-flux machine.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="axial-flux" aria-labelledby="axial-flux-heading">
+        <h2 class="sub" id="axial-flux-heading">Axial flux</h2>
+        <div class="prose">
+          <p>To see whether an axial-flux layout changes the verdict, the study swept 99 axial designs in the same package: 91 mm across, 11.4 mm long (the radial machine&#x27;s 8 mm stack plus its end turns) and the same 17.8 W of copper loss. The families were an NdFeB yokeless and segmented armature (YASA) double rotor, an NdFeB single-sided machine, ferrite surface-magnet and ferrite spoke double rotors, and a magnet-free reluctance rotor. Each design is solved as five FEMM slices at different radii, run on the home cluster, and the best designs were checked in Elmer 3D.</p>
+          <p>Axial flux makes ferrite worse here. The best axial ferrite design reaches 32% of the baseline&#x27;s torque per kilogram, against 43% for the radial spoke after its 3D correction. In an 11.4 mm package every millimetre of magnet comes out of the stator, so the thinnest magnets win and the torque stays near 0.27 N·m. The radial spoke&#x27;s deep magnets cost no stack length.</p>
+          <p>Axial NdFeB does not raise the bar either. The YASA reaches 95% of the radial baseline and the single-sided machine 88%, so the 70% line stays tied to the radial baseline. The axial machines lose little at their edges in 3D: 0.993 for the NdFeB YASA and 0.984 for the best ferrite design, against 0.861 for the radial spoke.</p>
+          <p>Axial pull becomes a design load. At peak current each NdFeB YASA rotor is pulled towards the stator with 558 N. A double rotor cancels that only when centred, and off centre it is pushed further with about 1.8 N per µm. A single-sided machine puts 711 N on its bearing. Ferrite pulls about 75 N. Widening the air gap from 0.5 mm to 0.75 mm costs 20% of the torque, so the gap has to be held tightly against that pull.</p>
+          <p>The 3D views below are the NdFeB YASA design with 36 slots and 42 poles used for the Elmer check, not the best YASA in the sweep. Its coils are not modelled, so none are drawn.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/72.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Best design per family, radial and axial, against the 70% line. Neither set has its 3D correction here." loading="lazy" decoding="async" />
+          <figcaption>Best design per family, radial and axial, against the 70% line. Neither set has its 3D correction here.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/73.png" width="1320" height="845" style="width: min(100%, 53.11rem)" alt="All 99 axial designs: peak torque against continuous torque per kilogram, with the two radial reference machines." loading="lazy" decoding="async" />
+          <figcaption>All 99 axial designs: peak torque against continuous torque per kilogram, with the two radial reference machines.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/74.png" width="1320" height="634" style="width: min(100%, 70.79rem)" alt="Axial pull on one rotor disc at peak current, best design per family." loading="lazy" decoding="async" />
+          <figcaption>Axial pull on one rotor disc at peak current, best design per family.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/75.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Axial-flux YASA, 120° cut away, flux density on the cut faces. Peak 2.19 T." loading="lazy" decoding="async" />
+          <figcaption>Axial-flux YASA, 120° cut away, flux density on the cut faces. Peak 2.19 T.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/76.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="The same cutaway with flux density painted on every surface." loading="lazy" decoding="async" />
+          <figcaption>The same cutaway with flux density painted on every surface.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/77.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="The complete axial-flux machine with flux density on its outside surfaces." loading="lazy" decoding="async" />
+          <figcaption>The complete axial-flux machine with flux density on its outside surfaces.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/78.jpg" width="1320" height="679" style="width: min(100%, 66.10rem)" alt="Axial-flux magnets alone and iron alone, painted with flux density." loading="lazy" decoding="async" />
+          <figcaption>Axial-flux magnets alone and iron alone, painted with flux density.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/79.jpg" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Axial-flux saturation map: the rotor back iron runs above 1.5 T between magnets." loading="lazy" decoding="async" />
+          <figcaption>Axial-flux saturation map: the rotor back iron runs above 1.5 T between magnets.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/80.jpg" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Axial-flux field lines through one pole pitch, crossing both gaps along the shaft." loading="lazy" decoding="async" />
+          <figcaption>Axial-flux field lines through one pole pitch, crossing both gaps along the shaft.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/81.gif" width="600" height="465" style="width: min(100%, 43.87rem)" alt="Animated orbit around a cutaway of the NdFeB axial-flux YASA motor with flux density painted on its surfaces." loading="lazy" decoding="async" />
+          <figcaption>Camera orbit around the painted axial-flux cutaway.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="method-and-checks" aria-labelledby="method-and-checks-heading">
+        <h2 class="sub" id="method-and-checks-heading">Method and checks</h2>
+        <div class="prose">
+          <p>Every model is the full 360° machine in FEMM 4.2, run headless on a home Linux server. Torque at each current comes from a search over current angle. Three torque methods agree within 0.3% on the baseline, and torque moves 0.02% between 100,000 and 500,000 mesh elements. For the 3D check, Elmer solves a 60° sector of the baseline and the best spoke. A 2D-equivalent version reproduces FEMM&#x27;s flux linkage within 0.6%. The finite 8 mm stack then gives the end-leakage factor: 0.979 for the baseline and 0.861 for the spoke. Laminations, the far boundary and a finer axial mesh each move it by 0.3% or less.</p>
+          <p>The stator and magnet dimensions are estimates of the WGG8108, not measurements. The 2D models leave out spoke bridges and iron losses, which would both lower the ferrite numbers further.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/82.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Three torque methods across four mesh sizes on the baseline." loading="lazy" decoding="async" />
+          <figcaption>Three torque methods across four mesh sizes on the baseline.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/83.png" width="1320" height="704" style="width: min(100%, 63.75rem)" alt="PWM current ripple against switching frequency for all finalists." loading="lazy" decoding="async" />
+          <figcaption>PWM current ripple against switching frequency for all finalists.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="per-joint-actuators-on-mabel" aria-labelledby="per-joint-actuators-on-mabel-heading">
+        <h2 class="sub" id="per-joint-actuators-on-mabel-heading">Per-joint actuators on MABEL</h2>
+        <div class="prose">
+          <p>The sections above use one stator size. This section asks the same question for the joints of the MABEL robot, with a separate actuator for each joint. Arm and torso actuators are sized per joint from a library of 145 FEMM motor designs: NdFeB surface-magnet outer rotors against ferrite spoke inner rotors. Each actuator is a motor, a gearbox, a housing and the custom 48 V board stack, chosen together. Each set is sized again with its own masses and gearbox inertia, so a heavier shoulder actuator raises the torso load. The study calls this coupled sizing. The main case limits the gearbox to a two-stage planetary of at most 64:1. The lift, head and hands are stock MABEL parts. The swerve drive in the base was not changed in any variant, because it was not in the design scope of this feasibility study.</p>
+          <p>Before any results, the pass line was set at ferrite weighing at most 1.43 times the NdFeB actuator, which is the same 70% of NdFeB torque per kilogram used above. It is a judgement line from the original brief, not a computed value. In the main case ferrite fails it at all four joints, with ratios of 1.44 to 1.49. One arm&#x27;s actuators weigh 3.68 kg with NdFeB and 5.38 kg with ferrite.</p>
+          <p>The break-even cutoff is the line at which a joint would flip, and for the main case it is 67% to 69%. The same picks pass at a 60% or 65% line and fail at 70%, 75% and 80%. The ratio depends on how much gearing is allowed, as the next section shows. The whole-robot MuJoCo check of these sets is on the humanoid upper body page.</p>
+          <p>What stock means. In the mass and size comparisons, stock is MABEL&#x27;s own DAMIAO actuators. In the MuJoCo and Simulink comparisons, stock is the GIM reference set (GIM8115-36, GIM8108-36 and GIM4310-40), because the electrical data of MABEL&#x27;s DAMIAO actuators is not modelled.</p>
+          <p>Cogging warning. The mass-only optimiser chose 36-slot, 24-pole ferrite spokes for most of the ferrite arm joints, including J1, J3 and J5 here. Those motors have a cogging torque of 20% to 38% of their continuous torque and a torque ripple of up to 45%, against 3.5% to 7.6% for 30-pole spokes. The library sweep did not compute cogging, so the optimiser could not see it. A low-cogging ferrite set with no 24-pole motors weighs about 1% more (5.45 kg instead of 5.38 kg for one arm in the main case) and gives the same verdict at every joint. The new 3D flux overlays at the end of this page use the low-cogging picks. The 24-pole ferrite plots here retain the original mass-only result; they are not the recommended design.</p>
+          <p>The per-pick Elmer 3D no-load solves are complete. Painted field views, field lines and the finite-stack end-leakage checks are at the end of this page. Torque against current angle, PWM ripple, temperature and cold demagnetisation are separate loaded-motor checks.</p>
+        </div>
+        <p class="meta"><a href="rare-earth-free-joint-motors.html#joint-flux-overlays">Jump to solved 3D flux overlays ↗</a></p>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Joint</th><th>NdFeB pick (mass, size)</th><th>Ferrite pick (mass, size)</th><th>Ferrite / NdFeB</th><th>Break-even cutoff</th></tr></thead>
+            <tbody>
+            <tr><td>Shoulder J1</td><td>0.78 kg, 97 × 36 mm</td><td>1.15 kg, 108 × 40 mm</td><td>1.49 fail</td><td>67%</td></tr>
+            <tr><td>Upper arm J3</td><td>0.55 kg, 86 × 32 mm</td><td>0.79 kg, 95 × 35 mm</td><td>1.44 fail</td><td>69%</td></tr>
+            <tr><td>Wrist J5</td><td>0.35 kg, 56 × 40 mm</td><td>0.51 kg, 64 × 41 mm</td><td>1.46 fail</td><td>69%</td></tr>
+            <tr><td>Torso pitch</td><td>1.16 kg, 110 × 42 mm</td><td>1.71 kg, 124 × 45 mm</td><td>1.48 fail</td><td>68%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Every pick above is a two-stage planetary at 64:1. J2 repeats J1 and J4 repeats J3. The picks for J6 and J7 differ slightly from J5. Sizes are the outer diameter and length of the whole actuator.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/84.jpg" width="1320" height="582" style="width: min(100%, 77.11rem)" alt="Rotor and stator only, main picks, to scale. NdFeB outer rotors in the top row, ferrite spoke inner rotors in the bottom row. Stator laminations are grey, windings copper, NdFeB magnets red and ferrite magnets blue." loading="lazy" decoding="async" />
+          <figcaption>Rotor and stator only, main picks, to scale. NdFeB outer rotors in the top row, ferrite spoke inner rotors in the bottom row. Stator laminations are grey, windings copper, NdFeB magnets red and ferrite magnets blue.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/85.jpg" width="1320" height="747" style="width: min(100%, 60.08rem)" alt="CAD cutaways of the main per-joint picks, with the stock MABEL actuators as plain outlines, all to one scale. Each cutaway shows the motor, gearbox and board stack inside its housing." loading="lazy" decoding="async" />
+          <figcaption>CAD cutaways of the main per-joint picks, with the stock MABEL actuators as plain outlines, all to one scale. Each cutaway shows the motor, gearbox and board stack inside its housing.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/86.png" width="1320" height="934" style="width: min(100%, 48.05rem)" alt="The 64:1 optimisation, from the coupled sizing: actuator mass per joint under four constraints, NdFeB against ferrite spoke, with the ferrite to NdFeB ratio above each pair. The lightest case with the gear ratio up to 64:1 is the headline, and ferrite fails the 1.43 line at all four joints there (1.49, 1.44, 1.46 and 1.48). Ferrite only gets near the line with more gearing, and it fails clearly once the ratio and reflected inertia are held to stock values or the drive is quasi-direct." loading="lazy" decoding="async" />
+          <figcaption>The 64:1 optimisation, from the coupled sizing: actuator mass per joint under four constraints, NdFeB against ferrite spoke, with the ferrite to NdFeB ratio above each pair. The lightest case with the gear ratio up to 64:1 is the headline, and ferrite fails the 1.43 line at all four joints there (1.49, 1.44, 1.46 and 1.48). Ferrite only gets near the line with more gearing, and it fails clearly once the ratio and reflected inertia are held to stock values or the drive is quasi-direct.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/87.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Ferrite to NdFeB mass ratio against the highest gear ratio allowed, with every gearbox type capped together, from the coupled sizing. At the 64:1 cap all four joints fail. Ferrite passes only with more gearing: at a 100:1 cap J3, J5 and the torso pass and J1 does not. This differs from the mass_100 row in the tables, where only the planetary gearbox is allowed up to 100:1." loading="lazy" decoding="async" />
+          <figcaption>Ferrite to NdFeB mass ratio against the highest gear ratio allowed, with every gearbox type capped together, from the coupled sizing. At the 64:1 cap all four joints fail. Ferrite passes only with more gearing: at a 100:1 cap J3, J5 and the torso pass and J1 does not. This differs from the mass_100 row in the tables, where only the planetary gearbox is allowed up to 100:1.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/88.png" width="1320" height="934" style="width: min(100%, 48.05rem)" alt="The lightest actuator that meets each limit on reflected inertia, with all gearboxes up to 64:1, from the coupled sizing. The stock actuator is marked. A lighter actuator costs reflected inertia, and the ferrite curve sits above and to the right of the NdFeB curve at every joint." loading="lazy" decoding="async" />
+          <figcaption>The lightest actuator that meets each limit on reflected inertia, with all gearboxes up to 64:1, from the coupled sizing. The stock actuator is marked. A lighter actuator costs reflected inertia, and the ferrite curve sits above and to the right of the NdFeB curve at every joint.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/89.png" width="1320" height="739" style="width: min(100%, 60.73rem)" alt="Torso duty cycle used to size the torso motor: a 60° bend and a return of 1 s each, with a brake hold in between and 3 kg per hand. The motor limits are 1.25 times the move peak (211 N·m) and 1.25 times the RMS over the 4 s cycle (96 N·m). The brake carries the static hold." loading="lazy" decoding="async" />
+          <figcaption>Torso duty cycle used to size the torso motor: a 60° bend and a return of 1 s each, with a brake hold in between and 3 kg per hand. The motor limits are 1.25 times the move peak (211 N·m) and 1.25 times the RMS over the 4 s cycle (96 N·m). The brake carries the static hold.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/90.png" width="1320" height="902" style="width: min(100%, 49.76rem)" alt="Every motor the per-joint study picked across the 18 coupled sets, to scale, by topology and stator diameter. Blank cells were not picked by any set." loading="lazy" decoding="async" />
+          <figcaption>Every motor the per-joint study picked across the 18 coupled sets, to scale, by topology and stator diameter. Blank cells were not picked by any set.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="ferrite-to-ndfeb-mass-ratio-in-every-case" aria-labelledby="ferrite-to-ndfeb-mass-ratio-in-every-case-heading">
+        <h2 class="sub" id="ferrite-to-ndfeb-mass-ratio-in-every-case-heading">Ferrite to NdFeB mass ratio in every case</h2>
+        <div class="prose">
+          <p>The ratios come from the coupled sizing, and a pass is 1.43 or less. The mass_100 case is the only one where ferrite passes at all four joints, but the whole-robot check on the humanoid page fails that ferrite set. The backdrive and QDD cases limit the gear ratio and the reflected inertia, which is where the ferrite actuators grow the most. In the mass_50 case the ferrite J3 and J5 picks switch to a 160:1 strain wave gearbox, so that comparison is a strain wave against a planetary. A torso entry reads ferrite infeasible when no ferrite actuator can meet that set&#x27;s own torso constraint.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Case</th><th>J1</th><th>J3</th><th>J5</th><th>Torso</th></tr></thead>
+            <tbody>
+            <tr><td>main (64:1)</td><td>1.49 fail</td><td>1.44 fail</td><td>1.46 fail</td><td>1.48 fail</td></tr>
+            <tr><td>mass_64</td><td>1.49 fail</td><td>1.44 fail</td><td>1.46 fail</td><td>1.48 fail</td></tr>
+            <tr><td>mass_50</td><td>1.52 fail</td><td>1.45 fail</td><td>1.36 pass</td><td>1.52 fail</td></tr>
+            <tr><td>mass_100</td><td>1.40 pass</td><td>1.42 pass</td><td>1.40 pass</td><td>1.36 pass</td></tr>
+            <tr><td>mass_64_reva66</td><td>1.48 fail</td><td>1.44 fail</td><td>1.35 pass</td><td>1.47 fail</td></tr>
+            <tr><td>size</td><td>1.51 fail</td><td>1.44 fail</td><td>1.50 fail</td><td>ferrite infeasible</td></tr>
+            <tr><td>backdrive</td><td>2.80 fail</td><td>2.42 fail</td><td>2.21 fail</td><td>ferrite infeasible</td></tr>
+            <tr><td>backdrive_modelref</td><td>2.66 fail</td><td>2.14 fail</td><td>2.21 fail</td><td>ferrite infeasible</td></tr>
+            <tr><td>qdd</td><td>1.84 fail</td><td>1.65 fail</td><td>1.64 fail</td><td>ferrite infeasible</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="machines-for-the-shoulder-j1" aria-labelledby="machines-for-the-shoulder-j1-heading">
+        <h2 class="sub" id="machines-for-the-shoulder-j1-heading">Machines for the shoulder J1</h2>
+        <div class="prose">
+          <p>J1, and J2 with the same pick. NdFeB: 91 mm motor with an 8 mm stack, 48 slots and 56 poles, in a 97 × 36 mm actuator of 0.78 kg. Ferrite: 104 mm motor with a 10 mm stack, 36 slots and 24 poles in a spoke inner rotor, in a 108 × 40 mm actuator of 1.15 kg. The ferrite spoke has a cogging torque of 37.7% of its continuous torque and a torque ripple of 44.6%, against 1.6% for both in the NdFeB motor. Iron loss is a stator estimate.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/91.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Shoulder J1, NdFeB: CAD cutaway of the pick, 97 × 36 mm, 0.78 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: CAD cutaway of the pick, 97 × 36 mm, 0.78 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/92.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Shoulder J1, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.63 T at 13.0 A/mm²." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.63 T at 13.0 A/mm².</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/93.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Shoulder J1, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 14.3 mN·m peak to peak at the motor, 1.6% of its continuous torque." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 14.3 mN·m peak to peak at the motor, 1.6% of its continuous torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/94.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Shoulder J1, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 1.6% peak to peak at continuous, 1.3% at peak." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 1.6% peak to peak at continuous, 1.3% at peak.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/95.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Shoulder J1, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 11.36 V peak per phase at 96 rad/s; THD 5.7% phase, 0.1% line to line." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 11.36 V peak per phase at 96 rad/s; THD 5.7% phase, 0.1% line to line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/96.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Shoulder J1, NdFeB: Output torque against phase current through the gearbox. Motor kt 0.178 N·m/A at low current; saturation bends the curve above that." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: Output torque against phase current through the gearbox. Motor kt 0.178 N·m/A at low current; saturation bends the curve above that.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/97.png" width="1320" height="733" style="width: min(100%, 61.23rem)" alt="Shoulder J1, NdFeB: Losses at the continuous duty point. Efficiency 75% including the stator iron-loss estimate (76% without it)." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: Losses at the continuous duty point. Efficiency 75% including the stator iron-loss estimate (76% without it).</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/98.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Shoulder J1, ferrite spoke: CAD cutaway of the pick, 108 × 40 mm, 1.15 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, ferrite spoke: CAD cutaway of the pick, 108 × 40 mm, 1.15 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/99.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Shoulder J1, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.42 T at 8.8 A/mm²." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.42 T at 8.8 A/mm².</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/100.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Shoulder J1, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 362.4 mN·m peak to peak at the motor, 37.7% of its continuous torque." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 362.4 mN·m peak to peak at the motor, 37.7% of its continuous torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/101.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Shoulder J1, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 44.6% peak to peak at continuous, 37.9% at peak." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 44.6% peak to peak at continuous, 37.9% at peak.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/102.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Shoulder J1, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 10.98 V peak per phase at 96 rad/s; THD 7.5% phase, 7.5% line to line." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 10.98 V peak per phase at 96 rad/s; THD 7.5% phase, 7.5% line to line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/103.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Shoulder J1, ferrite spoke: Output torque against phase current through the gearbox. Motor kt 0.171 N·m/A at low current; saturation bends the curve above that." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, ferrite spoke: Output torque against phase current through the gearbox. Motor kt 0.171 N·m/A at low current; saturation bends the curve above that.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/104.png" width="1320" height="733" style="width: min(100%, 61.23rem)" alt="Shoulder J1, ferrite spoke: Losses at the continuous duty point. Efficiency 74% including the stator iron-loss estimate (74% without it)." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, ferrite spoke: Losses at the continuous duty point. Efficiency 74% including the stator iron-loss estimate (74% without it).</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="machines-for-the-upper-arm-j3" aria-labelledby="machines-for-the-upper-arm-j3-heading">
+        <h2 class="sub" id="machines-for-the-upper-arm-j3-heading">Machines for the upper arm J3</h2>
+        <div class="prose">
+          <p>J3, and J4 with the same pick. NdFeB: 80 mm motor with a 6 mm stack, 48 slots and 56 poles, in an 86 × 32 mm actuator of 0.55 kg. Ferrite: 91 mm motor with an 8 mm stack, 36 slots and 24 poles, in a 95 × 35 mm actuator of 0.79 kg.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/105.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Upper arm J3, NdFeB: CAD cutaway of the pick, 86 × 32 mm, 0.55 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB: CAD cutaway of the pick, 86 × 32 mm, 0.55 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/106.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Upper arm J3, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.65 T at 15.0 A/mm²." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.65 T at 15.0 A/mm².</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/107.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Upper arm J3, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 4.8 mN·m peak to peak at the motor, 1.0% of its continuous torque." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 4.8 mN·m peak to peak at the motor, 1.0% of its continuous torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/108.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Upper arm J3, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 1.0% peak to peak at continuous, 0.7% at peak." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 1.0% peak to peak at continuous, 0.7% at peak.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/109.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Upper arm J3, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 10.76 V peak per phase at 96 rad/s; THD 5.0% phase, 0.1% line to line." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 10.76 V peak per phase at 96 rad/s; THD 5.0% phase, 0.1% line to line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/110.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Upper arm J3, NdFeB: Output torque against phase current through the gearbox. Motor kt 0.168 N·m/A at low current; saturation bends the curve above that." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB: Output torque against phase current through the gearbox. Motor kt 0.168 N·m/A at low current; saturation bends the curve above that.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/111.png" width="1320" height="733" style="width: min(100%, 61.23rem)" alt="Upper arm J3, NdFeB: Losses at the continuous duty point. Efficiency 71% including the stator iron-loss estimate (71% without it)." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB: Losses at the continuous duty point. Efficiency 71% including the stator iron-loss estimate (71% without it).</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/112.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Upper arm J3, ferrite spoke: CAD cutaway of the pick, 95 × 35 mm, 0.79 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, ferrite spoke: CAD cutaway of the pick, 95 × 35 mm, 0.79 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/113.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Upper arm J3, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.33 T at 10.0 A/mm²." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.33 T at 10.0 A/mm².</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/114.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Upper arm J3, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 177.1 mN·m peak to peak at the motor, 34.1% of its continuous torque." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 177.1 mN·m peak to peak at the motor, 34.1% of its continuous torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/115.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Upper arm J3, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 40.2% peak to peak at continuous, 33.0% at peak." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 40.2% peak to peak at continuous, 33.0% at peak.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/116.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Upper arm J3, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 10.17 V peak per phase at 96 rad/s; THD 7.1% phase, 7.1% line to line." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 10.17 V peak per phase at 96 rad/s; THD 7.1% phase, 7.1% line to line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/117.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Upper arm J3, ferrite spoke: Output torque against phase current through the gearbox. Motor kt 0.159 N·m/A at low current; saturation bends the curve above that." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, ferrite spoke: Output torque against phase current through the gearbox. Motor kt 0.159 N·m/A at low current; saturation bends the curve above that.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/118.png" width="1320" height="733" style="width: min(100%, 61.23rem)" alt="Upper arm J3, ferrite spoke: Losses at the continuous duty point. Efficiency 68% including the stator iron-loss estimate (69% without it)." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, ferrite spoke: Losses at the continuous duty point. Efficiency 68% including the stator iron-loss estimate (69% without it).</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="machines-for-the-wrist-j5" aria-labelledby="machines-for-the-wrist-j5-heading">
+        <h2 class="sub" id="machines-for-the-wrist-j5-heading">Machines for the wrist J5</h2>
+        <div class="prose">
+          <p>J5. NdFeB: 50 mm motor, 24 slots and 28 poles, in a 56 × 40 mm actuator of 0.35 kg with a 13 mm stack. Ferrite: 60 mm motor, 36 slots and 24 poles, in a 64 × 41 mm actuator of 0.51 kg with a 15 mm stack. These charts are for the motor cross-section at one stack length, 12 mm for NdFeB and 6 mm for ferrite, which differ from the stacks of the picks. The flux map, torque ripple and back-EMF shapes hardly depend on the stack. The cogging torque is scaled to the drawn stack. The torque-current and loss charts of the ferrite wrist motor are left out, because they were drawn for a different gearbox and stack than the pick.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/119.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Wrist J5, NdFeB: CAD cutaway of the pick, 56 × 40 mm, 0.35 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB: CAD cutaway of the pick, 56 × 40 mm, 0.35 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/120.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Wrist J5, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.59 T at 15.3 A/mm². Drawn at a 12 mm stack, the pick uses 13 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.59 T at 15.3 A/mm². Drawn at a 12 mm stack, the pick uses 13 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/121.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Wrist J5, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 1.7 mN·m peak to peak at the motor, 0.8% of its continuous torque. Drawn at a 12 mm stack, the pick uses 13 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 1.7 mN·m peak to peak at the motor, 0.8% of its continuous torque. Drawn at a 12 mm stack, the pick uses 13 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/122.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Wrist J5, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 0.8% peak to peak at continuous, 0.6% at peak. Drawn at a 12 mm stack, the pick uses 13 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 0.8% peak to peak at continuous, 0.6% at peak. Drawn at a 12 mm stack, the pick uses 13 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/123.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Wrist J5, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 10.48 V peak per phase at 96 rad/s; THD 7.7% phase, 0.2% line to line. Drawn at a 12 mm stack, the pick uses 13 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 10.48 V peak per phase at 96 rad/s; THD 7.7% phase, 0.2% line to line. Drawn at a 12 mm stack, the pick uses 13 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/124.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Wrist J5, NdFeB: Output torque against phase current through the gearbox. Motor kt 0.164 N·m/A at low current; saturation bends the curve above that. Drawn at a 12 mm stack, the pick uses 13 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB: Output torque against phase current through the gearbox. Motor kt 0.164 N·m/A at low current; saturation bends the curve above that. Drawn at a 12 mm stack, the pick uses 13 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/125.png" width="1320" height="733" style="width: min(100%, 61.23rem)" alt="Wrist J5, NdFeB: Losses at the continuous duty point. Efficiency 67% including the stator iron-loss estimate (67% without it). Drawn at a 12 mm stack, the pick uses 13 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB: Losses at the continuous duty point. Efficiency 67% including the stator iron-loss estimate (67% without it). Drawn at a 12 mm stack, the pick uses 13 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/126.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Wrist J5, ferrite spoke: CAD cutaway of the pick, 64 × 41 mm, 0.51 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, ferrite spoke: CAD cutaway of the pick, 64 × 41 mm, 0.51 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/127.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Wrist J5, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.05 T at 13.6 A/mm². Drawn at a 6 mm stack, the pick uses 15 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.05 T at 13.6 A/mm². Drawn at a 6 mm stack, the pick uses 15 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/128.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Wrist J5, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 23.8 mN·m peak to peak at the motor, 22.2% of its continuous torque. Drawn at a 6 mm stack, the pick uses 15 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 23.8 mN·m peak to peak at the motor, 22.2% of its continuous torque. Drawn at a 6 mm stack, the pick uses 15 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/129.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Wrist J5, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 25.9% peak to peak at continuous, 20.1% at peak. Drawn at a 6 mm stack, the pick uses 15 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 25.9% peak to peak at continuous, 20.1% at peak. Drawn at a 6 mm stack, the pick uses 15 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/130.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Wrist J5, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 9.69 V peak per phase at 240 rad/s; THD 4.8% phase, 4.8% line to line. Drawn at a 6 mm stack, the pick uses 15 mm." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 9.69 V peak per phase at 240 rad/s; THD 4.8% phase, 4.8% line to line. Drawn at a 6 mm stack, the pick uses 15 mm.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="machines-for-the-torso-pitch" aria-labelledby="machines-for-the-torso-pitch-heading">
+        <h2 class="sub" id="machines-for-the-torso-pitch-heading">Machines for the torso pitch</h2>
+        <div class="prose">
+          <p>Torso pitch. NdFeB: 104 mm motor with an 11 mm stack, 48 slots and 56 poles, in a 110 × 42 mm actuator of 1.16 kg. Ferrite: 120 mm motor with a 13 mm stack, 36 slots and 30 poles, in a 124 × 45 mm actuator of 1.71 kg. The torso holds its pose on a brake, so the motor is sized for motion only. The torque-current and loss charts of the NdFeB torso motor are left out, because they were drawn for a 36:1 gearbox and the pick is 64:1.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/131.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Torso pitch, NdFeB: CAD cutaway of the pick, 110 × 42 mm, 1.16 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB: CAD cutaway of the pick, 110 × 42 mm, 1.16 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/132.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Torso pitch, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.65 T at 11.4 A/mm²." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.65 T at 11.4 A/mm².</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/133.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torso pitch, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 31.3 mN·m peak to peak at the motor, 1.9% of its continuous torque." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB: Cogging torque over 120 electrical degrees, at the motor. Cogging 31.3 mN·m peak to peak at the motor, 1.9% of its continuous torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/134.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torso pitch, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 1.8% peak to peak at continuous, 0.9% at peak." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB: Torque ripple at the continuous and peak points. Torque ripple 1.8% peak to peak at continuous, 0.9% at peak.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/135.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Torso pitch, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 11.14 V peak per phase at 54 rad/s; THD 6.5% phase, 0.1% line to line." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB: No-load back-EMF waveform and its harmonics. Fundamental 11.14 V peak per phase at 54 rad/s; THD 6.5% phase, 0.1% line to line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/136.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Torso pitch, ferrite spoke: CAD cutaway of the pick, 124 × 45 mm, 1.71 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, ferrite spoke: CAD cutaway of the pick, 124 × 45 mm, 1.71 kg, with the two-stage 64:1 planetary and the board stack. First quadrant cut away.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/137.png" width="1320" height="1167" style="width: min(100%, 38.46rem)" alt="Torso pitch, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.32 T at 7.8 A/mm²." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, ferrite spoke: Flux density at the continuous operating point, solved in FEMM. 99.5th percentile |B| 1.32 T at 7.8 A/mm².</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/138.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torso pitch, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 73.3 mN·m peak to peak at the motor, 4.5% of its continuous torque." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, ferrite spoke: Cogging torque over 120 electrical degrees, at the motor. Cogging 73.3 mN·m peak to peak at the motor, 4.5% of its continuous torque.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/139.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Torso pitch, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 5.8% peak to peak at continuous, 3.9% at peak." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, ferrite spoke: Torque ripple at the continuous and peak points. Torque ripple 5.8% peak to peak at continuous, 3.9% at peak.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/140.png" width="1320" height="550" style="width: min(100%, 81.60rem)" alt="Torso pitch, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 8.17 V peak per phase at 64 rad/s; THD 3.8% phase, 1.0% line to line." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, ferrite spoke: No-load back-EMF waveform and its harmonics. Fundamental 8.17 V peak per phase at 64 rad/s; THD 3.8% phase, 1.0% line to line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/141.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Torso pitch, ferrite spoke: Output torque against phase current through the gearbox. Motor kt 0.191 N·m/A at low current; saturation bends the curve above that." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, ferrite spoke: Output torque against phase current through the gearbox. Motor kt 0.191 N·m/A at low current; saturation bends the curve above that.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/142.png" width="1320" height="733" style="width: min(100%, 61.23rem)" alt="Torso pitch, ferrite spoke: Losses at the continuous duty point. Efficiency 72% including the stator iron-loss estimate (73% without it)." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, ferrite spoke: Losses at the continuous duty point. Efficiency 72% including the stator iron-loss estimate (73% without it).</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="material-cost-estimate" aria-labelledby="material-cost-estimate-heading">
+        <h2 class="sub" id="material-cost-estimate-heading">Material cost estimate</h2>
+        <div class="prose">
+          <p>A rough bill of materials for the 15 motors of one robot (seven joints in each arm and the torso). These are estimates for materials only, not quotes. A built motor costs far more than its materials at low volume, and manufacturing drives that cost, not the magnets. The assumed prices are NdFeB N42 at $60 to $120/kg, ferrite at $3 to $10/kg, magnet wire at $12 to $18/kg, M-19 steel at $2 to $4/kg and 1010 steel at $1 to $2/kg.</p>
+          <p>In the main case ferrite needs more than twice the active material and three times the magnet mass, but its magnets are far cheaper, so the total materials cost about the same. In the backdrivable and quasi-direct-drive sets the ferrite motors grow so much that their materials cost more.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Item (15 motors)</th><th>NdFeB</th><th>Ferrite spoke</th></tr></thead>
+            <tbody>
+            <tr><td>Active material, main set</td><td>2.0 kg</td><td>4.5 kg</td></tr>
+            <tr><td>Magnet mass, main set</td><td>0.27 kg</td><td>0.83 kg</td></tr>
+            <tr><td>Magnet cost, main set</td><td>$16 to $33</td><td>$2 to $8</td></tr>
+            <tr><td>Total material, main set</td><td>$23 to $44</td><td>$19 to $36</td></tr>
+            <tr><td>Total material, backdrivable set</td><td>$36 to $67</td><td>$64 to $119</td></tr>
+            <tr><td>Total material, quasi-direct-drive set</td><td>$67 to $125</td><td>$74 to $141</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="electronics-and-limits-of-the-per-joint-study" aria-labelledby="electronics-and-limits-of-the-per-joint-study-heading">
+        <h2 class="sub" id="electronics-and-limits-of-the-per-joint-study-heading">Electronics and limits of the per-joint study</h2>
+        <div class="prose">
+          <p>Both optimised variants use a custom electronics architecture: 48 V DRV8363 gate drivers with a 100 V FET stage, an STM32G474 on the logic board, and the support and brake boards. Only the REVA power stage is laid out in KiCad. The other boards are simulated, not laid out, so a pick that needs a different board outline is a simulated board.</p>
+          <p>Iron loss is only a stator estimate. Cogging torque is not in the backdrive torque. There is no thermal FEM: the temperature limit uses one heat-transfer coefficient calibrated on stock actuators. Gearbox flex is one stiffness number. The MuJoCo check welds the base. These are screening results, not qualification. All of this is simulation, and nothing has been built.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="joint-flux-overlays" aria-labelledby="joint-flux-overlays-heading">
+        <h2 class="sub" id="joint-flux-overlays-heading">Solved 3D flux overlays for the joint motors</h2>
+        <div class="prose">
+          <p>All 16 Elmer solves are complete: a 2D-equivalent slab and a finite-stack model for each of eight motors, at its picked stack length. The slab flux linkage agrees with FEMM to about 1%. The table gives finite-stack flux linkage divided by slab flux linkage. Equivalent end loss is the stack length multiplied by the fraction lost.</p>
+          <p>These new views compare the main NdFeB picks with the low-cogging ferrite picks, which all have 30 poles. That ferrite set weighs 5.45 kg per arm against 3.68 kg for NdFeB and still fails the 70% mass criterion at every joint. The earlier 24-pole arm plots above document the original mass-only optimisation, whose cogging was too high.</p>
+          <p>The colours are the solved magnetic flux density mapped onto the motor surfaces and cut faces. Each full machine is reconstructed from its solved sector and the mid-stack mirror. These are no-load fields from the permanent magnets, with zero winding current, at one rotor position. They show end leakage; loaded torque, heating and demagnetisation need their own checks. The gearbox, housing and controller boards are outside these field models.</p>
+          <p>NdFeB retains 96.9% to 98.7% of its slab flux; ferrite retains 86.1% to 90.6%. Ferrite&#x27;s equivalent end loss grows to 1.44 mm at the torso, compared with the 1.11 mm assumed in sizing. This is a check on that assumption, not a new coupled optimisation with the measured losses substituted.</p>
+        </div>
+        <p class="meta"><a href="../assets/work/rare-earth-free-joint-motors/joint-fields-provenance.json">Field-image provenance and solve checks (JSON) ↗</a></p>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Joint and motor</th><th>Motor diameter × stack</th><th>Slots / poles</th><th>Flux retained</th><th>Equivalent end loss</th></tr></thead>
+            <tbody>
+            <tr><td>Shoulder J1, NdFeB</td><td>91 × 8 mm</td><td>48 / 56</td><td>97.7%</td><td>0.19 mm</td></tr>
+            <tr><td>Shoulder J1, low-cogging ferrite</td><td>104 × 10 mm</td><td>36 / 30</td><td>87.1%</td><td>1.29 mm</td></tr>
+            <tr><td>Upper arm J3, NdFeB</td><td>80 × 6 mm</td><td>48 / 56</td><td>96.9%</td><td>0.19 mm</td></tr>
+            <tr><td>Upper arm J3, low-cogging ferrite</td><td>91 × 8 mm</td><td>36 / 30</td><td>86.1%</td><td>1.11 mm</td></tr>
+            <tr><td>Wrist J5, NdFeB</td><td>50 × 13 mm</td><td>24 / 28</td><td>98.7%</td><td>0.16 mm</td></tr>
+            <tr><td>Wrist J5, low-cogging ferrite</td><td>70 × 10 mm</td><td>36 / 30</td><td>90.6%</td><td>0.94 mm</td></tr>
+            <tr><td>Torso pitch, NdFeB</td><td>104 × 11 mm</td><td>48 / 56</td><td>98.5%</td><td>0.16 mm</td></tr>
+            <tr><td>Torso pitch, low-cogging ferrite</td><td>120 × 13 mm</td><td>36 / 30</td><td>88.9%</td><td>1.44 mm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="shoulder-j1-solved-3d-fields" aria-labelledby="shoulder-j1-solved-3d-fields-heading">
+        <h2 class="sub" id="shoulder-j1-solved-3d-fields-heading">Shoulder J1: solved 3D fields</h2>
+        <div class="prose">
+
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/143.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/144.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/145.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/146.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB, 91 mm motor, 8 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/147.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/148.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/149.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/150.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, low-cogging ferrite, 104 mm motor, 10 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="upper-arm-j3-solved-3d-fields" aria-labelledby="upper-arm-j3-solved-3d-fields-heading">
+        <h2 class="sub" id="upper-arm-j3-solved-3d-fields-heading">Upper arm J3: solved 3D fields</h2>
+        <div class="prose">
+
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/151.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/152.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/153.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/154.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, NdFeB, 80 mm motor, 6 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/155.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/156.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/157.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/158.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Upper arm J3, low-cogging ferrite, 91 mm motor, 8 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="wrist-j5-solved-3d-fields" aria-labelledby="wrist-j5-solved-3d-fields-heading">
+        <h2 class="sub" id="wrist-j5-solved-3d-fields-heading">Wrist J5: solved 3D fields</h2>
+        <div class="prose">
+
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/159.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Wrist J5, NdFeB, 50 mm motor, 13 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB, 50 mm motor, 13 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/160.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Wrist J5, NdFeB, 50 mm motor, 13 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB, 50 mm motor, 13 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/161.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Wrist J5, NdFeB, 50 mm motor, 13 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB, 50 mm motor, 13 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/162.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Wrist J5, NdFeB, 50 mm motor, 13 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, NdFeB, 50 mm motor, 13 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/163.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/164.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/165.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/166.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Wrist J5, low-cogging ferrite, 70 mm motor, 10 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="torso-pitch-solved-3d-fields" aria-labelledby="torso-pitch-solved-3d-fields-heading">
+        <h2 class="sub" id="torso-pitch-solved-3d-fields-heading">Torso pitch: solved 3D fields</h2>
+        <div class="prose">
+
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/167.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Torso pitch, NdFeB, 104 mm motor, 11 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB, 104 mm motor, 11 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/168.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Torso pitch, NdFeB, 104 mm motor, 11 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB, 104 mm motor, 11 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/169.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Torso pitch, NdFeB, 104 mm motor, 11 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB, 104 mm motor, 11 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/170.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Torso pitch, NdFeB, 104 mm motor, 11 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, NdFeB, 104 mm motor, 11 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/171.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. Cutaway and close-up, with flux density painted on the surfaces and cut faces. All painted views use the same 0 to 2.2 T scale; peaks above it are stated in the image.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/172.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. Complete motor with flux density painted on its outside surfaces, at the same no-load operating point.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/173.png" width="1320" height="1031" style="width: min(100%, 43.53rem)" alt="Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. Field lines through one pole pitch, seeded at the middle of the air gap, from the saved no-load field.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rare-earth-free-joint-motors/174.png" width="1320" height="908" style="width: min(100%, 49.43rem)" alt="Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack." loading="lazy" decoding="async" />
+          <figcaption>Torso pitch, low-cogging ferrite, 120 mm motor, 13 mm stack. 2D-equivalent slab against the finite stack: field through a magnet and radial air-gap flux density along the stack.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="humanoid-upper-body.html">Humanoid upper body</a><p>Motor sizing for the MABEL platform</p></li>
+<li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a><p>Sensor concept for the motor study</p></li>
+<li><a href="nn-motor-control.html">Neural-network motor control: PMSM and EESM</a><p>Motor models from finite-element solves</p></li>
+<li><a href="home-linux-server.html">Home Linux server</a><p>Cluster used for the simulation sweeps</p></li>
+<li><a href="axial-flux-coil-cad.html">Axial-flux motor coil CAD</a><p>Axial-flux geometry and simulation</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="humanoid-upper-body.html">← Humanoid upper body</a>
+          <a href="ecen442-test-point-pcb.html">ECEN 442 test-point PCB →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="rare-earth-free-joint-motors.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

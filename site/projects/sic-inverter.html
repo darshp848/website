@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3-phase SiC inverter + gate drive — Darsh Patel</title>
+    <meta name="description" content="I designed a three-phase SiC inverter in Altium for over 5 kW at 250 V, with a separate isolated gate-drive board. A discharge circuit drains the DC bus after disconnect." />
+    <meta property="og:title" content="3-phase SiC inverter + gate drive — Darsh Patel" />
+    <meta property="og:description" content="I designed a three-phase SiC inverter in Altium for over 5 kW at 250 V, with a separate isolated gate-drive board. A discharge circuit drains the DC bus after disconnect." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/sic-inverter" />
+    <link rel="canonical" href="sic-inverter.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="sic-inverter.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="sic-inverter.html#overview">Overview</a></li>
+<li><a href="sic-inverter.html#project-images">Images</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="isolated-gate-driver.html">Isolated gate drive board</a></li>
+<li><a href="inverter48.html">48 V GaN inverter</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">3-phase SiC inverter + gate drive</h1>
+        <p class="meta">Personal · Altium</p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="sic-inverter.html#overview">Overview</a></li>
+<li><a href="sic-inverter.html#project-images">Images</a></li>
+<li><a href="sic-inverter.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>I designed a three-phase SiC inverter in Altium for over 5 kW at 250 V, with a separate isolated gate-drive board. A discharge circuit drains the DC bus after disconnect.</p>
+          <p>The gate-drive board also works with other high-power inverters. It isolates each gate with isolated driver ICs and isolated DC-DC modules that step 5 V up to 15 V.</p>
+          <p>Planned work includes PDN analysis in Altium&#x27;s Power Analyzer and an ESP32-S3 on the gate-drive board for control tests and telemetry.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/sic-inverter/01.jpg" width="1320" height="538" style="width: min(100%, 83.42rem)" alt="3D view of the Rev B switching stage: the three SiC half-bridges on heatsinks, with the U, V and W outputs along the bottom." loading="lazy" decoding="async" />
+          <figcaption>3D view of the Rev B switching stage: the three SiC half-bridges on heatsinks, with the U, V and W outputs along the bottom.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/sic-inverter/02.png" width="1320" height="557" style="width: min(100%, 80.57rem)" alt="Switching-stage layout, with wide copper pours carrying the high-voltage DC bus to each phase leg." loading="lazy" decoding="async" />
+          <figcaption>Switching-stage layout, with wide copper pours carrying the high-voltage DC bus to each phase leg.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/sic-inverter/03.png" width="1320" height="838" style="width: min(100%, 53.56rem)" alt="Inverter schematic: three SiC half-bridges, their gate-drive connectors, and the resistor string that discharges the bus." loading="lazy" decoding="async" />
+          <figcaption>Inverter schematic: three SiC half-bridges, their gate-drive connectors, and the resistor string that discharges the bus.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/sic-inverter/04.jpg" width="1320" height="617" style="width: min(100%, 72.74rem)" alt="3D view of the gate-drive board: six isolated channels, a high side and a low side for each of the U, V and W phases." loading="lazy" decoding="async" />
+          <figcaption>3D view of the gate-drive board: six isolated channels, a high side and a low side for each of the U, V and W phases.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/sic-inverter/05.png" width="1320" height="611" style="width: min(100%, 73.45rem)" alt="Gate-drive board layout. Each channel has its own isolated DC-DC module and driver IC, split into separate isolated zones." loading="lazy" decoding="async" />
+          <figcaption>Gate-drive board layout. Each channel has its own isolated DC-DC module and driver IC, split into separate isolated zones.</figcaption>
+        </figure>
+        </div>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="isolated-gate-driver.html">Isolated gate drive board</a><p>Isolated gate-drive work</p></li>
+<li><a href="inverter48.html">48 V GaN inverter</a><p>Three-phase inverter designs</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="dab-1kw.html">← 1 kW dual active bridge</a>
+          <a href="rocker-bogie-rover.html">Rocker-bogie rover →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="sic-inverter.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

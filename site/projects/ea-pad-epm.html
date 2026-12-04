@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Electroadhesive pad and electropermanent magnet for satellite capture — Darsh Patel</title>
+    <meta name="description" content="This was the feasibility study for a startup idea: a capture head that grabs another spacecraft in orbit. The head has two holding mechanisms. An electroadhesive (EA) pad holds almost any surface, including insulating blankets, by pulling it in with a ±3 kV fringing field. An electropermanent magnet (EPM) holds a steel docking plate with about 350 N and needs power only for a 4 ms pulse to switch it on or off. Both were modelled with field solvers, circuit simulators and FEM. The study also sized the high-voltage supply, the EPM pulse driver, the release circuits and the contact sensing, and drew the capture head in CAD." />
+    <meta property="og:title" content="Electroadhesive pad and electropermanent magnet for satellite capture — Darsh Patel" />
+    <meta property="og:description" content="This was the feasibility study for a startup idea: a capture head that grabs another spacecraft in orbit. The head has two holding mechanisms. An electroadhesive (EA) pad holds almost any surface, including insulating blankets, by pulling it in with a ±3 kV fringing field. An electropermanent magnet (EPM) holds a steel docking plate with about 350 N and needs power only for a 4 ms pulse to switch it on or off. Both were modelled with field solvers, circuit simulators and FEM. The study also sized the high-voltage supply, the EPM pulse driver, the release circuits and the contact sensing, and drew the capture head in CAD." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/ea-pad-epm" />
+    <link rel="canonical" href="ea-pad-epm.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="ea-pad-epm.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="ea-pad-epm.html#overview">Overview</a></li>
+<li><a href="ea-pad-epm.html#how-the-two-mechanisms-split-the-job">How the two mechanisms split the job</a></li>
+<li><a href="ea-pad-epm.html#capture-head-cad">Capture head CAD</a></li>
+<li><a href="ea-pad-epm.html#electroadhesive-pad-field-solver">Electroadhesive pad: field solver</a></li>
+<li><a href="ea-pad-epm.html#electroadhesive-pad-trapped-charge-and-release">Electroadhesive pad: trapped charge and release</a></li>
+<li><a href="ea-pad-epm.html#electroadhesive-pad-field-stress-paschen-and-plasma">Electroadhesive pad: field stress, Paschen and plasma</a></li>
+<li><a href="ea-pad-epm.html#pad-high-voltage-supply">Pad high-voltage supply</a></li>
+<li><a href="ea-pad-epm.html#faults-contact-esd-and-sensing">Faults, contact ESD and sensing</a></li>
+<li><a href="ea-pad-epm.html#electropermanent-magnet-design-and-fem">Electropermanent magnet: design and FEM</a></li>
+<li><a href="ea-pad-epm.html#electropermanent-magnet-switching-and-the-pulse-driver">Electropermanent magnet: switching and the pulse driver</a></li>
+<li><a href="ea-pad-epm.html#electropermanent-magnet-capture-sequences-and-tolerances">Electropermanent magnet: capture sequences and tolerances</a></li>
+<li><a href="ea-pad-epm.html#integration-grounding-and-the-epm-turn-off-edge">Integration: grounding and the EPM turn-off edge</a></li>
+<li><a href="ea-pad-epm.html#pad-power-electronics-the-four-zone-board-design">Pad power electronics: the four-zone board design</a></li>
+<li><a href="ea-pad-epm.html#pad-power-electronics-second-simulator-cross-check-in-plecs">Pad power electronics: second-simulator cross-check in PLECS</a></li>
+<li><a href="ea-pad-epm.html#epm-driver-h-bridge-design-and-turn-off-edge">EPM driver: H-bridge design and turn-off edge</a></li>
+<li><a href="ea-pad-epm.html#bench-unit-one-pad-zone-one-small-epm-and-two-boards">Bench unit: one pad zone, one small EPM and two boards</a></li>
+<li><a href="ea-pad-epm.html#bench-unit-review-findings-and-where-it-stopped">Bench unit: review findings and where it stopped</a></li>
+<li><a href="ea-pad-epm.html#open-questions-when-the-study-concluded">Open questions when the study concluded</a></li></ul>
+        
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Electroadhesive pad and electropermanent magnet for satellite capture</h1>
+        <p class="meta">Startup feasibility study · Oct to Nov 2026 · concluded; simulation, CAD and first prototype boards, nothing measured <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span><span class="ai-badge" title="Feasibility study">Feasibility study</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="ea-pad-epm.html#overview">Overview</a></li>
+<li><a href="ea-pad-epm.html#how-the-two-mechanisms-split-the-job">How the two mechanisms split the job</a></li>
+<li><a href="ea-pad-epm.html#capture-head-cad">Capture head CAD</a></li>
+<li><a href="ea-pad-epm.html#electroadhesive-pad-field-solver">Electroadhesive pad: field solver</a></li>
+<li><a href="ea-pad-epm.html#electroadhesive-pad-trapped-charge-and-release">Electroadhesive pad: trapped charge and release</a></li>
+<li><a href="ea-pad-epm.html#electroadhesive-pad-field-stress-paschen-and-plasma">Electroadhesive pad: field stress, Paschen and plasma</a></li>
+<li><a href="ea-pad-epm.html#pad-high-voltage-supply">Pad high-voltage supply</a></li>
+<li><a href="ea-pad-epm.html#faults-contact-esd-and-sensing">Faults, contact ESD and sensing</a></li>
+<li><a href="ea-pad-epm.html#electropermanent-magnet-design-and-fem">Electropermanent magnet: design and FEM</a></li>
+<li><a href="ea-pad-epm.html#electropermanent-magnet-switching-and-the-pulse-driver">Electropermanent magnet: switching and the pulse driver</a></li>
+<li><a href="ea-pad-epm.html#electropermanent-magnet-capture-sequences-and-tolerances">Electropermanent magnet: capture sequences and tolerances</a></li>
+<li><a href="ea-pad-epm.html#integration-grounding-and-the-epm-turn-off-edge">Integration: grounding and the EPM turn-off edge</a></li>
+<li><a href="ea-pad-epm.html#pad-power-electronics-the-four-zone-board-design">Pad power electronics: the four-zone board design</a></li>
+<li><a href="ea-pad-epm.html#pad-power-electronics-second-simulator-cross-check-in-plecs">Pad power electronics: second-simulator cross-check in PLECS</a></li>
+<li><a href="ea-pad-epm.html#epm-driver-h-bridge-design-and-turn-off-edge">EPM driver: H-bridge design and turn-off edge</a></li>
+<li><a href="ea-pad-epm.html#bench-unit-one-pad-zone-one-small-epm-and-two-boards">Bench unit: one pad zone, one small EPM and two boards</a></li>
+<li><a href="ea-pad-epm.html#bench-unit-review-findings-and-where-it-stopped">Bench unit: review findings and where it stopped</a></li>
+<li><a href="ea-pad-epm.html#open-questions-when-the-study-concluded">Open questions when the study concluded</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This was the feasibility study for a startup idea: a capture head that grabs another spacecraft in orbit. The head has two holding mechanisms. An electroadhesive (EA) pad holds almost any surface, including insulating blankets, by pulling it in with a ±3 kV fringing field. An electropermanent magnet (EPM) holds a steel docking plate with about 350 N and needs power only for a 4 ms pulse to switch it on or off. Both were modelled with field solvers, circuit simulators and FEM. The study also sized the high-voltage supply, the EPM pulse driver, the release circuits and the contact sensing, and drew the capture head in CAD.</p>
+          <p>Every number on this page comes from simulation, CAD or datasheets. Nothing was measured. The first two prototype boards were laid out and reviewed for fabrication in November 2026, but they were not ordered. The work ran in rounds, and each round was reviewed and partly rerun. Several early results turned out to be simulation artefacts or the effect of a solver bug. The page notes these where they changed a design value.</p>
+          <p>The study ended at that point. Other companies are already pursuing the same idea, and the team did not have anything distinct to contribute. The biggest open questions are the surface resistivity of the Kapton cover in vacuum, which decides how the pad must be driven, and whether the electrode edges survive ±3 kV in the long term. Both need a vacuum test.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+
+        </div>
+
+        <section class="project-section" id="how-the-two-mechanisms-split-the-job" aria-labelledby="how-the-two-mechanisms-split-the-job-heading">
+        <h2 class="sub" id="how-the-two-mechanisms-split-the-job-heading">How the two mechanisms split the job</h2>
+        <div class="prose">
+          <p>An EA pad is a flexible circuit with interdigitated electrodes under a thin insulating cover. Alternate fingers sit at +3 kV and −3 kV. The fringing field reaches through the cover into the target and pulls it in. On bare aluminium the pad produces about 20 kPa, which is 196 N on a 10 × 10 cm zone. On multilayer insulation (MLI) it produces about 13 kPa, and on beta cloth with a gap behind it only about 2.4 kPa. The pad draws almost no current while it holds. But the force depends strongly on the surface, and charge trapped in the cover can keep the pad attached after release.</p>
+          <p>An EPM pairs a fixed NdFeB magnet with an AlNiCo magnet. AlNiCo has a low coercivity, so a short current pulse in a coil around it flips its magnetisation. When the two magnets point the same way the flux goes through the docking plate and the EPM holds. When they oppose, the flux closes inside the EPM and the face has almost no pull. The EPM needs no power to stay in either state, but it works only on a steel plate.</p>
+          <p>The baseline pad is 16 zones of 10 × 10 cm on 1 mm of foam over an aluminium panel. The EPM is 60 mm across and 32 mm tall. The worst-case pad target is bare aluminium at a 10 µm contact gap, because that gives the highest field in the gap.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Design value</th><th>Adopted</th></tr></thead>
+            <tbody>
+            <tr><td>Pad drive</td><td>±3 kV from a 28 V bus, polarity reversed every 5 s during a hold</td></tr>
+            <tr><td>Pad stack</td><td>75 µm Kapton HN cover, 18 µm Cu electrodes, 0.25 mm width and gap, 50 µm backing, 1 mm foam</td></tr>
+            <tr><td>Zone capacitance, per rail</td><td>0.77 nF in free space, 1.34 nF on aluminium at 10 µm</td></tr>
+            <tr><td>Per zone, per rail</td><td>10 MΩ fuse resistor, 10 GΩ bleeder, 100 kΩ crowbar held ≥ 200 ms</td></tr>
+            <tr><td>HV supply</td><td>50 kHz DCM flyback, n = 15, two 4-stage Cockcroft-Walton ladders, 0.5 mA per rail limit</td></tr>
+            <tr><td>EPM coil and bank</td><td>40 turns, 68 mF at a regulated 28 V, 4 ms pulse, 242 A peak, 16.1 J per switch</td></tr>
+            <tr><td>EPM holding force</td><td>364 N nominal on 5 mm steel at 0.25 mm; plan on about 260 N (5th percentile)</td></tr>
+            <tr><td>HV interlock</td><td>HV enabled only below 1e-3 Pa</td></tr>
+            <tr><td>Power and mass</td><td>About 2.0 W holding, 5 W peak while charging, 3.5 kg (4.2 kg with margin)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/01.png" width="1200" height="700" style="width: min(100%, 58.29rem)" alt="Cross-section of the electroadhesive pad stack-up, from the target down to the grounded aluminium structure" loading="lazy" decoding="async" />
+          <figcaption>Cross-section of the pad as the field solver models it. The + (red) and − (blue) electrodes alternate every 0.5 mm. Above them is the 75 µm Kapton cover and a 10 µm vacuum gap to the target; below them is the 50 µm backing, 1 mm of foam for compliance and the grounded aluminium structure. Layer heights are not to scale.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/02.png" width="1200" height="600" style="width: min(100%, 68.00rem)" alt="CAD plan of the 16-zone pad and a close-up of the interdigitated copper comb" loading="lazy" decoding="async" />
+          <figcaption>Pad CAD, cover side, with the cover hidden. Left: the 16 zones, each with two feed holes; zone Z1 shows its full electrode comb. Right: true-scale copper at the end of Z1&#x27;s comb, where the fingers meet the bus bar.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="capture-head-cad" aria-labelledby="capture-head-cad-heading">
+        <h2 class="sub" id="capture-head-cad-heading">Capture head CAD</h2>
+        <div class="prose">
+          <p>CadQuery scripts generate the head geometry, so every simulation assumption has a matching solid. The concept head is 440 × 440 mm and 63 mm deep, about 4.7 kg. The 428 mm pad sits on a 12 mm aluminium honeycomb panel whose front skin is the grounded aluminium that every pad simulation assumed. The EPM sits in a notch at the centre. The eddy-brake magnet is behind zones Z1, Z2, Z5 and Z6, and the electronics box (HV supply, zone switches and the 68 mF EPM bank) is behind Z11, Z12, Z15 and Z16. All dimensions are proposals, not a released design.</p>
+          <p>Three ways to fit the EPM were compared. Option A puts one 60 mm EPM in a centre notch. It gives 351 to 364 N on a 5 mm plate, the head weighs 4.71 kg, and 2.36% of the pad area is lost. Option B puts the same EPM behind the pad, which adds 1.15 to 1.4 mm of gap and drops the force to 93 to 152 N. Option C uses four half-scale 30 mm EPMs in notches. It gives 255 to 262 N, the head weighs 4.41 kg, and 3.02% of the pad area is lost. Every option clears the 8 N hold requirement with a safety factor of 4, and the Elmer and static solvers agree within 2 to 4%. Both A and C pass interference checks across the 25 bodies, with no zone shorts and no copper in the EPM keep-out. The study ended before a choice was made between A and C.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/03.png" width="1200" height="600" style="width: min(100%, 68.00rem)" alt="Front view and centre section of the 440 mm capture-head concept" loading="lazy" decoding="async" />
+          <figcaption>Capture-head concept envelope, seen from the target, and a section through the centre sliced from the concept solids. The 16 pad zones surround the EPM notch; dotted outlines show the electronics box and eddy-brake magnet behind the panel, and the green ring is the stage interface plate.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/04.png" width="1200" height="666" style="width: min(100%, 61.26rem)" alt="Head option A, one 60 mm EPM in the centre notch. Left: front view with copper from the CAD and the 32 HV feeds in black. Top right: true-copper detail of the notch, where the bus bars arc around the EPM keep-out. Bottom right: section through the EPM row." loading="lazy" decoding="async" />
+          <figcaption>Head option A, one 60 mm EPM in the centre notch. Left: front view with copper from the CAD and the 32 HV feeds in black. Top right: true-copper detail of the notch, where the bus bars arc around the EPM keep-out. Bottom right: section through the EPM row.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/05.png" width="1200" height="666" style="width: min(100%, 61.26rem)" alt="Head option C, four 30 mm EPMs in notches, with the same checks." loading="lazy" decoding="async" />
+          <figcaption>Head option C, four 30 mm EPMs in notches, with the same checks.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/06.png" width="1200" height="776" style="width: min(100%, 52.58rem)" alt="Drawing USM-HEAD-A for option A: front view, section B-B, notch detail, parts list, HV feed table and notes. Marked as a sketch, not for fabrication." loading="lazy" decoding="async" />
+          <figcaption>Drawing USM-HEAD-A for option A: front view, section B-B, notch detail, parts list, HV feed table and notes. Marked as a sketch, not for fabrication.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/07.png" width="1200" height="448" style="width: min(100%, 91.07rem)" alt="Holding force for each EPM mounting option on a 5 mm steel plate, from the Elmer model at 20 °C and at the cold corner and from the static FEM (left), and the force plateau against pulse strength for the behind-pad and half-scale magnets (right). The red line is the 8 N hold need." loading="lazy" decoding="async" />
+          <figcaption>Holding force for each EPM mounting option on a 5 mm steel plate, from the Elmer model at 20 °C and at the cold corner and from the static FEM (left), and the force plateau against pulse strength for the behind-pad and half-scale magnets (right). The red line is the 8 N hold need.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="electroadhesive-pad-field-solver" aria-labelledby="electroadhesive-pad-field-solver-heading">
+        <h2 class="sub" id="electroadhesive-pad-field-solver-heading">Electroadhesive pad: field solver</h2>
+        <div class="prose">
+          <p>The pad is a periodic structure, so one period of the electrode pattern is solved in 2D: a finite-volume Laplace solve with the electrodes as fixed potentials, layered dielectrics, and the target as either a grounded conductor or dielectric layers over metal. The holding pressure is the Maxwell stress on a plane in the middle of the contact gap. The solver also returns the stored energy, so it gives each rail&#x27;s capacitance (C = W/V²), the common-mode capacitance and the voltage across the gas gap.</p>
+          <p>On wide electrodes it matches the parallel-plate result within 0.2% on pressure and 3% on capacitance; the difference is fringing. A cover sweep gave 34.8 kPa at 50 µm, 19.8 kPa at 75 µm and 12.3 kPa at 100 µm. The 75 µm cover was kept as the compromise between holding force and the field that the cover must withstand. A finer 0.1 mm pitch raises the capacitance to 2.8 nF and the edge field to 117 V/µm, so 0.25 mm stayed the baseline.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Target, at a 10 µm gap</th><th>Rail capacitance per zone</th><th>Pressure</th></tr></thead>
+            <tbody>
+            <tr><td>Bare aluminium</td><td>1.34 nF</td><td>19.8 kPa</td></tr>
+            <tr><td>MLI (25 µm Kapton on VDA)</td><td>1.21 nF</td><td>13.0 kPa</td></tr>
+            <tr><td>Beta cloth, 100 µm gap, VDA</td><td>0.91 nF</td><td>2.37 kPa</td></tr>
+            <tr><td>Free space</td><td>0.77 nF</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/08.png" width="1200" height="522" style="width: min(100%, 78.16rem)" alt="The unit cell for the field solver. One period is two electrodes and two gaps, periodic in x. The pressure is the Maxwell stress on the mid-gap plane. The target is a grounded conductor, dielectric layers on grounded metal, or open vacuum." loading="lazy" decoding="async" />
+          <figcaption>The unit cell for the field solver. One period is two electrodes and two gaps, periodic in x. The pressure is the Maxwell stress on the mid-gap plane. The target is a grounded conductor, dielectric layers on grounded metal, or open vacuum.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="electroadhesive-pad-trapped-charge-and-release" aria-labelledby="electroadhesive-pad-trapped-charge-and-release-heading">
+        <h2 class="sub" id="electroadhesive-pad-trapped-charge-and-release-heading">Electroadhesive pad: trapped charge and release</h2>
+        <div class="prose">
+          <p>Release is a harder problem than holding. At circuit level the pad lets go quickly: a 100 kΩ crowbar on each rail drops a zone below 1% of its holding pressure in 2.4 ms, and dielectric absorption in the Kapton leaves only about 13 V of rebound. That model includes an absorption ladder fitted to DuPont&#x27;s loss tangent for HN film. Bleeders alone are slow: 3.3 s with 1 GΩ and 31 s with 10 GΩ.</p>
+          <p>The real problem is charge that moves inside the insulators while the pad holds. This is the same problem as dechucking an electrostatic wafer chuck. A 2D leaky-dielectric time-domain model of the same cell tracks it. It includes bulk Kapton conduction (Arrhenius, with field-enhanced hopping), slow polarisation from 1 ms to 1e5 s, conduction along the cover surface, leakage at asperity contacts, and Fowler-Nordheim emission from a metal target. At t = 0 it gives 19.6 kPa on aluminium, against 19.8 kPa from the field solver.</p>
+          <p>Surface conduction on the cover dominates. Charge drifts across the cover from above the + strips to above the − strips and shields the target. The holding force fades during the hold, and that shielding charge becomes residual force when the crowbar fires. With plain DC drive, the cover&#x27;s surface resistivity has to be above about 1e19 Ω/sq for the pad to hold for a day and still let go. That value has never been measured for Kapton in vacuum.</p>
+          <p>The fix is to reverse the polarity during the hold. With a reversal every 5 s, the pad keeps at least 98% of its force for any surface resistivity of 1e16 Ω/sq or more, and the residual from conduction is at most 1.2 Pa. Each reversal of one zone costs 53 mJ from the rails, about 0.2 W for all 16 zones. Both electrode sets of a zone must switch together: switching them 60 ms apart kicks a floating client to 184 V. Reversal does not remove charge from field emission off a rough metal target or from contact electrification, so those cases need a lower gap field or a measurement.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Cover surface resistivity (DC drive, Al target)</th><th>Force kept after 10 min / 1 h / 1 day</th><th>Residual 1 s after release, 1 h hold</th></tr></thead>
+            <tbody>
+            <tr><td>1e16 Ω/sq</td><td>3% / 0 / 0</td><td>19.6 kPa (all of it)</td></tr>
+            <tr><td>1e17 Ω/sq</td><td>71% / 13% / 0</td><td>8.2 kPa</td></tr>
+            <tr><td>1e18 Ω/sq</td><td>98% / 82% / 1%</td><td>0.21 kPa</td></tr>
+            <tr><td>1e19 Ω/sq</td><td>101% / 100% / 62%</td><td>1.4 Pa</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/09.png" width="1320" height="896" style="width: min(100%, 50.09rem)" alt="Trapped-charge model on an aluminium target. Top left: residual pressure 1 s after the crowbar, against hold time, for each cover surface resistivity. Top right: the holding pressure fades as surface charge shields the target. Bottom left: single reverse dechuck pulses only trim the residual after a 1-day DC hold. Bottom right: DC drive against polarity flipping with 10 s and 30 s periods; flipping keeps the force and cuts the residual by orders of magnitude." loading="lazy" decoding="async" />
+          <figcaption>Trapped-charge model on an aluminium target. Top left: residual pressure 1 s after the crowbar, against hold time, for each cover surface resistivity. Top right: the holding pressure fades as surface charge shields the target. Bottom left: single reverse dechuck pulses only trim the residual after a 1-day DC hold. Bottom right: DC drive against polarity flipping with 10 s and 30 s periods; flipping keeps the force and cuts the residual by orders of magnitude.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="electroadhesive-pad-field-stress-paschen-and-plasma" aria-labelledby="electroadhesive-pad-field-stress-paschen-and-plasma-heading">
+        <h2 class="sub" id="electroadhesive-pad-field-stress-paschen-and-plasma-heading">Electroadhesive pad: field stress, Paschen and plasma</h2>
+        <div class="prose">
+          <p>The field at the electrode edges sets the voltage limit. The edge was meshed in 2D with P2 elements, with the side planes held at 0 V by antisymmetry, and fields were compared on a contour a fixed distance from the copper. A square 18 µm edge reaches at least 198 V/µm, right at Kapton&#x27;s 205 V/µm short-term strength. A fully rounded edge (radius = half the thickness) brings the peak to 91 V/µm. Thin 5 µm films cannot be rounded enough and stay near 160 V/µm. So the pad uses 18 µm copper with full-round edges. Even that is above the derated long-term limit of 51 V/µm, so operation at ±3 kV depends on passing a partial-discharge life test.</p>
+          <p>Air is the other limit. At 1 atm the 10 to 200 µm contact gap carries 0.9 to 2.5 kV and crosses the Paschen curve, so micro-discharges would deposit charge on the cover. Bench tests in air are limited to about ±0.7 kV, which gives roughly 5% of the flight holding pressure. Every internal gap also passes through its Paschen minimum during pump-down, so the high voltage stays off until the chamber is below 1e-3 Pa.</p>
+          <p>In low Earth orbit an exposed +3 kV conductor collects plasma electrons. A single 1 cm² exposed lug in daylight would draw about 1.9 mA, four times the supply&#x27;s per-rail limit. With the limit in place the body potential stays within −87 V, but the + rail collapses to about 200 V and the pad loses its grip. So all HV is fully encapsulated and the pad is energised only after contact.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/10.png" width="1320" height="495" style="width: min(100%, 90.67rem)" alt="Peak field against distance from the electrode surface at ±3 kV, for square, 2 µm-round and fully round edges. Left: 18 µm copper, where full rounding brings the surface peak from 198 to 91 V/µm. Right: 5 µm film, where rounding barely helps. The red lines are Kapton&#x27;s 205 V/µm short-term strength and a derated 51 V/µm long-term limit." loading="lazy" decoding="async" />
+          <figcaption>Peak field against distance from the electrode surface at ±3 kV, for square, 2 µm-round and fully round edges. Left: 18 µm copper, where full rounding brings the surface peak from 198 to 91 V/µm. Right: 5 µm film, where rounding barely helps. The red lines are Kapton&#x27;s 205 V/µm short-term strength and a derated 51 V/µm long-term limit.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/11.png" width="1320" height="660" style="width: min(100%, 68.00rem)" alt="Bench against flight. Paschen curves in air for a 20 µm contact gap and 1 mm, 10 mm and 500 mm internal gaps. In air the contact gap breaks down above about ±0.75 kV drive, so bench tests run at ±0.7 kV. Every internal gap crosses its breakdown window during pump-down, so ±3 kV is allowed only below the 1e-3 Pa interlock." loading="lazy" decoding="async" />
+          <figcaption>Bench against flight. Paschen curves in air for a 20 µm contact gap and 1 mm, 10 mm and 500 mm internal gaps. In air the contact gap breaks down above about ±0.75 kV drive, so bench tests run at ±0.7 kV. Every internal gap crosses its breakdown window during pump-down, so ±3 kV is allowed only below the 1e-3 Pa interlock.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="pad-high-voltage-supply" aria-labelledby="pad-high-voltage-supply-heading">
+        <h2 class="sub" id="pad-high-voltage-supply-heading">Pad high-voltage supply</h2>
+        <div class="prose">
+          <p>The ±3 kV comes from a 50 kHz discontinuous-mode flyback (n = 15, Lp = 20 µH) feeding two 4-stage Cockcroft-Walton ladders with 4.7 nF stages, one per polarity. Each rail is current-limited to 0.5 mA. The supply was simulated as a switching model in both LTspice and ngspice. The first round reported 91% efficiency. That figure was an artefact: the output was resampled at 1 µs, which missed the 0.7 to 1.6 µs primary pulses. Recalculated on every solver point, the power stage is 78% efficient at 0.45 mA per rail (3.33 W in, 2.61 W out) and the turn-on current spike is 9.9 A, not 25 A.</p>
+          <p>The voltage loop needed the most rework. With Kp = 2 and an ideal divider the loop looked fine, but the real 3 GΩ divider has a 6.4 kHz pole, and projecting the injection data through it left only 34° of phase margin. Dropping Kp to 0.5 gives a crossover below 1.5 kHz, at least 80° of phase margin and at least 26 dB of gain margin, checked directly in the switching model. The cost is a 3.3% startup overshoot, about 70 mW more at hold and a 20 ms recovery from a short.</p>
+          <p>For the four-zone vacuum prototype, a peak-current-mode controller tripped on the 7 to 8 A turn-on spike, which comes from the multiplier capacitance seen through the transformer and lasts as long as the on-time. The prototype therefore uses voltage mode from an STM32G474 timer with a firmware PI loop and a fault-only peak trip. It reaches 3.01 kV with 1.6 to 2.6% overshoot from a 22 to 36 V input and holds a shorted rail at 0.51 mA. The transformer is an RM8 core in N87 with a 9:135 winding and 3.1× flux margin.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>HV supply case (rerun, Kp 0.5)</th><th>Result</th></tr></thead>
+            <tbody>
+            <tr><td>Startup, 5 ms soft start</td><td>95% of 3 kV in 5.6 ms at hold, 14 ms at 0.45 mA per rail; 2.6 to 3.3% overshoot</td></tr>
+            <tr><td>Power stage efficiency</td><td>78.3% at 0.45 mA per rail, 72% at 0.1 mA, 19% at hold (0.18 W in)</td></tr>
+            <tr><td>All 16 zones switched on at once</td><td>Bus dips to 424 V; zones reach 95% in 124 ms (current-limited)</td></tr>
+            <tr><td>Hard short on the bus</td><td>43.7 A peak against 44.5 A analytic; recovery in 20 to 22 ms</td></tr>
+            <tr><td>Rail balance at hold</td><td>+2977 V / −2999 V</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/12.png" width="1320" height="762" style="width: min(100%, 58.90rem)" alt="Voltage-loop gain and phase at 0.45 mA and 0.1 mA per rail. Blue dots are injection measurements from the switching model at Kp 2. Squares project them through the 6.4 kHz divider pole. Green triangles are the switching model run directly at Kp 0.5 with the pole. The lines are two averaged models; the old ladder model (pink) misses badly." loading="lazy" decoding="async" />
+          <figcaption>Voltage-loop gain and phase at 0.45 mA and 0.1 mA per rail. Blue dots are injection measurements from the switching model at Kp 2. Squares project them through the 6.4 kHz divider pole. Green triangles are the switching model run directly at Kp 0.5 with the pole. The lines are two averaged models; the old ladder model (pink) misses badly.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="faults-contact-esd-and-sensing" aria-labelledby="faults-contact-esd-and-sensing-heading">
+        <h2 class="sub" id="faults-contact-esd-and-sensing-heading">Faults, contact ESD and sensing</h2>
+        <div class="prose">
+          <p>Each zone has its own 10 MΩ fuse resistor on each rail. That value is the knee: below it, one zone breaking down pulls more than the supply&#x27;s 0.5 mA limit and the whole bus collapses; above it, charging slows. With 10 MΩ a breakdown sags the other zones by 0.66%. The resistor cannot limit the 5.5 mJ that the zone itself stores, which goes into the arc. Smaller zones or resistive electrodes would reduce that energy.</p>
+          <p>When the two spacecraft touch, their potentials can differ by kilovolts. With a 270 pF client at 10 kV, direct metal contact gives a 99 A spike. A 100 MΩ bleed probe limits the bulk energy rate but not the first spike, which is the client&#x27;s path inductance ringing into the capacitance on the probe tip, mostly from coupling to nearby wiring. So the probe gets a resistive tip and its own return strap, and inputs near the contact point get TVS clamps.</p>
+          <p>The pad also senses contact. Each zone is excited at 125 kHz through a 1 nF, 6 kV coupling capacitor and read by lock-in. A floating client cuts the single-ended contrast on aluminium by two thirds, so the design drives + and − in antiphase. Differential excitation reads the same for floating and grounded clients and is the only mode that sees a floating dielectric with nothing behind it.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/13.png" width="1320" height="487" style="width: min(100%, 92.16rem)" alt="Demodulated sense current against contact gap. Left: single-ended excitation loses most of the contrast when the client floats (dashed). Right: differential excitation gives the same reading for floating and grounded clients, about 437 µA at contact against 325 µA at 1 mm on aluminium." loading="lazy" decoding="async" />
+          <figcaption>Demodulated sense current against contact gap. Left: single-ended excitation loses most of the contrast when the client floats (dashed). Right: differential excitation gives the same reading for floating and grounded clients, about 437 µA at contact against 325 µA at 1 mm on aluminium.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="electropermanent-magnet-design-and-fem" aria-labelledby="electropermanent-magnet-design-and-fem-heading">
+        <h2 class="sub" id="electropermanent-magnet-design-and-fem-heading">Electropermanent magnet: design and FEM</h2>
+        <div class="prose">
+          <p>The EPM is 60 mm across and 32 mm tall: a 20 × 20 mm AlNiCo 5 core inside a 40-turn coil, an NdFeB ring from r = 14 to 17.5 mm, and a steel pole, back iron and skirt. It was modelled as a nonlinear axisymmetric FEM in scikit-fem with gmsh and Newton-Raphson, using FEMM&#x27;s cold-rolled steel B-H curve and Arnold&#x27;s AlNiCo 5 data. Against a linear thick-plate case solved with the image method in magpylib, the FEM is within 4%, and it moves by 1.3% over a 6× change in element count.</p>
+          <p>On a 5 mm low-carbon steel plate at a 0.25 mm gap it holds 364 N ON and 1.8 N OFF, an ON/OFF ratio of about 150 to 200. Plate thickness matters: the force reaches 90% of its thick-plate value at 3.6 mm, and a 1 mm plate gives only 117 N. Tilt matters too: lifting one edge of the face by 1 mm costs about 35%. So the docking plate must be at least 3 mm of low-carbon steel, and the contact gap and flatness need a specification.</p>
+          <p>Temperature moves the force through the NdFeB: 392 N at −40 °C, 364 N at 20 °C and 334 N at 85 °C. During the ON pulse the NdFeB ring sees fields down to −201 kA/m, so it needs N42SH or better at 85 °C. A Hall sensor in the slot between pole and skirt reads 4 mT OFF and 41 mT ON, which gives a direct state readout.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/14.png" width="1200" height="650" style="width: min(100%, 62.77rem)" alt="Section of the EPM sliced from the CAD solids: steel pole, back iron and skirt (grey), AlNiCo core (blue), NdFeB ring (orange), the 40-turn rectangular-wire coil in three layers (yellow), a 15-turn sense coil and a Hall sensor placeholder (green). The docking plate below is a reference part." loading="lazy" decoding="async" />
+          <figcaption>Section of the EPM sliced from the CAD solids: steel pole, back iron and skirt (grey), AlNiCo core (blue), NdFeB ring (orange), the 40-turn rectangular-wire coil in three layers (yellow), a 15-turn sense coil and a Hall sensor placeholder (green). The docking plate below is a reference part.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/15.png" width="1320" height="528" style="width: min(100%, 85.00rem)" alt="Static FEM holding force. Left: ON and OFF force against air gap for plates from 0.5 to 8 mm. A 3 mm plate gives 327 N at 0.25 mm and 5 mm or more gives 360 N; the OFF residual is at most 3 N. Right: lifting one edge of the 60 mm face costs about 35% at 1 mm." loading="lazy" decoding="async" />
+          <figcaption>Static FEM holding force. Left: ON and OFF force against air gap for plates from 0.5 to 8 mm. A 3 mm plate gives 327 N at 0.25 mm and 5 mm or more gives 360 N; the OFF residual is at most 3 N. Right: lifting one edge of the 60 mm face costs about 35% at 1 mm.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="electropermanent-magnet-switching-and-the-pulse-driver" aria-labelledby="electropermanent-magnet-switching-and-the-pulse-driver-heading">
+        <h2 class="sub" id="electropermanent-magnet-switching-and-the-pulse-driver-heading">Electropermanent magnet: switching and the pulse driver</h2>
+        <div class="prose">
+          <p>Static FEM gives the holding force but not how big a pulse is needed to switch the AlNiCo, because that depends on hysteresis, recoil and eddy currents. Answering that needed an Elmer 26.2 axisymmetric magnetodynamic transient model coupled to the drive circuit (bank, H-bridge, ESR, wiring and a body-diode freewheel), with AlNiCo as a Zirka hysteresis material and eddy currents in all the steel and magnets.</p>
+          <p>The first Elmer results gave only 170 to 198 N after an ON pulse. That turned out to be a bug: in axisymmetric runs stock Elmer drove the Zirka hysteresis history with the Cartesian B, so every pulse wiped the AlNiCo&#x27;s remanence. The fix was patched locally, checked on a uniform-field test rig, and submitted upstream (ElmerCSC/elmerfem pull request 981). With the patch the relaxed ON force is 352 N against the static 364 N.</p>
+          <p>The patched model puts the ON threshold at about 5.2 kA·t of peak ampere-turns for a 4 ms pulse and the OFF threshold at about 4.3 kA·t. The threshold depends on how fast the model AlNiCo saturates, and it could be 25 to 50% optimistic, so the design target is 6.5 kA·t (1.25 × threshold) at the worst corner and 8 kA·t nominal. Pulse width matters: 4 ms reaches the plateau, 2 ms leaves about 250 to 280 N and 1 ms only 102 N.</p>
+          <p>The corner cases decided the bank size. A 33 mF bank, the first round&#x27;s choice, fails hot and cold. The adopted design is 40 turns of 0.94 mm² copper (56 mΩ) on a 68 mF bank, charged by a current-limited charger regulated to 28 V. It gives 9.7 / 8.5 / 7.1 kA·t at nominal, 85 °C and −40 °C with a weak, high-ESR bank: 1.48×, 1.30× and 1.10× the design value. The pulse peaks at 242 A and takes 16.1 J. Without a regulated charger, a hot bank on a 22 V bus drops to 0.95×, so the charger is what makes the hot corner pass.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/16.png" width="1320" height="528" style="width: min(100%, 85.00rem)" alt="The Elmer AlNiCo hysteresis fix. Left: the full drive history on a uniform-field test rig. Right: recoil into the second quadrant after a +400 kA/m pulse. Stock Elmer (blue) loses the remanence; the patched version (orange) keeps 1.22 T and follows the static AlNiCo 5 curve within 2 to 6%." loading="lazy" decoding="async" />
+          <figcaption>The Elmer AlNiCo hysteresis fix. Left: the full drive history on a uniform-field test rig. Right: recoil into the second quadrant after a +400 kA/m pulse. Stock Elmer (blue) loses the remanence; the patched version (orange) keeps 1.22 T and follows the static AlNiCo 5 curve within 2 to 6%.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/17.png" width="1320" height="528" style="width: min(100%, 85.00rem)" alt="Holding force (left) and AlNiCo flux density (right) 60 ms after an ON pulse, against the pulse&#x27;s peak ampere-turns, from the patched Elmer model. The force plateaus near 352 N above about 5.2 kA·t. The adopted 40-turn, 68 mF design (green diamond) gives 9.7 kA·t. The plot subtitle quotes a 6.8 kA·t worst-corner requirement from an earlier draft; the adopted design value is 6.5 kA·t, the red line." loading="lazy" decoding="async" />
+          <figcaption>Holding force (left) and AlNiCo flux density (right) 60 ms after an ON pulse, against the pulse&#x27;s peak ampere-turns, from the patched Elmer model. The force plateaus near 352 N above about 5.2 kA·t. The adopted 40-turn, 68 mF design (green diamond) gives 9.7 kA·t. The plot subtitle quotes a 6.8 kA·t worst-corner requirement from an earlier draft; the adopted design value is 6.5 kA·t, the red line.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/18.png" width="1320" height="600" style="width: min(100%, 74.80rem)" alt="Peak pulse ampere-turns for each coil and bank choice at 20 °C, 85 °C, −40 °C with a weak bank, and on an unregulated 22 V bus. The adopted 40-turn, 68 mF bank stays above the 6.5 kA·t design line at every regulated corner; the 33 mF options do not." loading="lazy" decoding="async" />
+          <figcaption>Peak pulse ampere-turns for each coil and bank choice at 20 °C, 85 °C, −40 °C with a weak bank, and on an unregulated 22 V bus. The adopted 40-turn, 68 mF bank stays above the 6.5 kA·t design line at every regulated corner; the 33 mF options do not.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/19.png" width="1320" height="770" style="width: min(100%, 58.29rem)" alt="The adopted ON pulse: coil current peaks at 242 A and the bank sags 10.4 V over 4 ms. The drive coil&#x27;s flux change per turn is 1.05 mWb for a real OFF to ON switch but only 0.38 mWb for a pulse into a magnet that is already ON, so the pulse&#x27;s own volt-seconds show whether it switched." loading="lazy" decoding="async" />
+          <figcaption>The adopted ON pulse: coil current peaks at 242 A and the bank sags 10.4 V over 4 ms. The drive coil&#x27;s flux change per turn is 1.05 mWb for a real OFF to ON switch but only 0.38 mWb for a pulse into a magnet that is already ON, so the pulse&#x27;s own volt-seconds show whether it switched.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="electropermanent-magnet-capture-sequences-and-tolerances" aria-labelledby="electropermanent-magnet-capture-sequences-and-tolerances-heading">
+        <h2 class="sub" id="electropermanent-magnet-capture-sequences-and-tolerances-heading">Electropermanent magnet: capture sequences and tolerances</h2>
+        <div class="prose">
+          <p>Running whole capture sequences through the Elmer model gave the operating rules. OFF and ON cycles at contact repeat cleanly at 345 N ON and 3 N OFF. Pulling the plate away while the EPM is ON partly demagnetises the AlNiCo, and re-contact without a pulse gives only 89 N. An ON pulse with no plate present is wasted the same way (95 N at contact). One more ON pulse at contact restores about 347 N. So the rule is to pulse ON only at contact, switch OFF before separating, and re-pulse after any re-contact.</p>
+          <p>To find the spread of the force across parts and conditions, a 2,300-sample Monte Carlo of the static FEM was run on a laptop and three old desktops. Each sample drew temperature from −40 to 85 °C, NdFeB and AlNiCo grade tolerances, a contact gap from 0.10 to 0.50 mm and a 3 to 6 mm plate, 20% of them 416 stainless. The median is 328 N and the 5th percentile 261 N, against 364 N nominal; the worst sample is 228 N. The contact gap explains 85% of the spread and temperature 9%; all the magnet grade tolerances together explain under 1%. So the force requirement should be written against a gap specification: with the gap held to 0.3 mm or less, the 5th percentile is at least 310 N. Every option is far above the 8 N that the capture needs, with a safety factor of 4.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/20.png" width="1320" height="707" style="width: min(100%, 63.48rem)" alt="Capture sequences in the Elmer model. Bars show the force on the plate and the AlNiCo flux density at the end of each step; orange bars are with drive current flowing. Left: repeated OFF and ON cycles at contact, plus separating while ON. Right: an ON pulse with no plate, then contact, then a re-pulse." loading="lazy" decoding="async" />
+          <figcaption>Capture sequences in the Elmer model. Bars show the force on the plate and the AlNiCo flux density at the end of each step; orange bars are with drive current flowing. Left: repeated OFF and ON cycles at contact, plus separating while ON. Right: an ON pulse with no plate, then contact, then a re-pulse.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/21.png" width="1320" height="370" style="width: min(100%, 121.30rem)" alt="Monte Carlo of the ON force over 2,300 samples. Left: the distribution, with a 5th percentile of 261 N against 364 N nominal. Middle: force against contact gap, coloured by temperature. Right: Spearman rank correlation of each input with the force; the gap dominates." loading="lazy" decoding="async" />
+          <figcaption>Monte Carlo of the ON force over 2,300 samples. Left: the distribution, with a 5th percentile of 261 N against 364 N nominal. Middle: force against contact gap, coloured by temperature. Right: Spearman rank correlation of each input with the force; the gap dominates.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="integration-grounding-and-the-epm-turn-off-edge" aria-labelledby="integration-grounding-and-the-epm-turn-off-edge-heading">
+        <h2 class="sub" id="integration-grounding-and-the-epm-turn-off-edge-heading">Integration: grounding and the EPM turn-off edge</h2>
+        <div class="prose">
+          <p>Every earlier netlist returned to an ideal ground node, so the integration round modelled the module ground as a network of plane segments, straps and harness (0.5 mΩ and 20 nH per segment, all assumed) and coupled the subsystems together in ngspice, 66 runs in all.</p>
+          <p>The EPM&#x27;s turn-off edge is the worst event in the system. When the H-bridge turns off with 242 A in the coil, the current moves to the body diodes and reverses its path in about 60 ns, roughly 8 A/ns. Without a capacitor at the bridge that reversal happens in the bank leads and the ground return, giving hundreds of volts of ground bounce and +27 to +73 V on gates referenced to avionics ground. A local 100 µF low-ESR DC-link capacitor at the bridge keeps the reversal local: ground bounce drops to 5 V or less and the FET drain to 34 V in any layout. Gates must still be driven with Kelvin or isolated drivers, because even 5 nH of shared return puts 27 to 30 V on an avionics-referenced gate.</p>
+          <p>The same round checked the eddy-current brake magnet that detumbles the target. Its stray field raises the EPM&#x27;s OFF residual from 1.8 N to 19.5 N at 20 mT, so the brake magnet must sit at least 20 cm from the EPM.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="pad-power-electronics-the-four-zone-board-design" aria-labelledby="pad-power-electronics-the-four-zone-board-design-heading">
+        <h2 class="sub" id="pad-power-electronics-the-four-zone-board-design-heading">Pad power electronics: the four-zone board design</h2>
+        <div class="prose">
+          <p>The Stage-1 vacuum prototype was specified as a four-zone board: 10 × 10 cm zones with two electrode sets each, ±0.1 to 3.3 kV rails set together from an STM32G474, 0.5 mA per rail, charge of all four zones in under 150 ms, indefinite short-circuit survival, polarity reversal every 10 s or less with at least 1 ms break-before-make, and release below 30 V within 5 ms. Every number in the requirement and architecture documents carries a tag for where it came from: a datasheet, a simulation round, a calculation, or an assumption still to be confirmed.</p>
+          <p>The zone switch was the first thing to change. The topology trade had picked a stack of five 800 V MOSFETs per switch, each driven by a VOM1271 photovoltaic driver. Its datasheet gives a 707 V peak working isolation; the 3,750 V RMS figure is only a one-minute withstand test. In a high-side stack every driver floats at the stack potential, which is up to 3 kV for on/off and 6 kV for reversal, 4 to 8.5 times the rating. The behavioural model had never checked isolation. The board therefore uses 10 kV vacuum reed relays (17 kV contact to coil): two normally-open per electrode set to pick +HV or −HV, and one normally-closed crowbar per set and per bus, energised to open so that they close on loss of power or interlock. That is 16 SPNO and 10 SPNC relays for four zones, about 1.8 W of coil power with a 6 V PWM hold. The contacts switch into the 10 MΩ fuse, so at most 0.6 mA: dry switching rated for 10⁹ operations against 4,320 reversals in a 6 h hold. Release takes about 4 ms: 3 ms for the crowbar to close and about 0.75 ms to discharge through 100 kΩ to 30 V. An isolation-correct silicon stack with a transformer-coupled gate drive was left as the flight candidate.</p>
+          <p>The flyback transformer is a TDK RM8 N87 core (AL 250 nH) wound 9:135 for 20.25 µH, with 0.123 T peak flux against 0.39 T saturation at 100 °C. Two build risks were flagged: about 25 pF of secondary self-capacitance, which reflects to 5.7 nF at the primary and costs about 0.35 W, and up to 296 V between secondary layers, close to the ~327 V Paschen minimum in air. Both call for a sectioned secondary, two tape wraps between layers and vacuum impregnation. The MCU sets the duty directly, clamped by input feed-forward so the peak current stays at 3 A from 22 to 36 V. The 20 mΩ sense resistor only trips above 15 A, for a shorted winding or a saturated core, because every normal cycle starts with a 7.6 to 13.1 A spike that no blanking time can hide.</p>
+          <p>The first loop runs showed the duty jumping erratically during the current-limited charge-up: 9% sample-to-sample jitter at 22 V and up to 62% at 36 V. In discontinuous mode the output current goes as (Vin·D)², so the current-loop gain rises as the duty falls; at 36 V it is about three times higher and its crossover gets close to the 5 kHz Nyquist limit of 10 kHz firmware sampling. The average current stayed at 0.495 mA, so charge time was unaffected, but the loop was close to unstable. Three fixes were compared on one jitter metric across 22, 28 and 36 V. Halving the current-limit gains is what removes the jitter. The adopted design also updates the duty every 50 kHz PWM cycle, because only that combination had been run across ±10% primary inductance and checked at a finer time step. The lower gains had no visible cost: a shorted rail is still held at 0.49 to 0.50 mA and recovers in 19.7 to 23.5 ms.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Current-limit fix (ngspice switching model)</th><th>Duty jitter at 22 / 28 / 36 V</th><th>36 V, Lp −10 / +10%</th></tr></thead>
+            <tbody>
+            <tr><td>None (10 kHz update, round-3 gains)</td><td>12 / 22 / 58%</td><td></td></tr>
+            <tr><td>Per-cycle update only (50 kHz)</td><td>2.5 / 5.1 / 15.2%</td><td>21.6 / 20.1%</td></tr>
+            <tr><td>Halved current-limit gains only (10 kHz)</td><td>1.4 / 1.9 / 6.5%</td><td>not run</td></tr>
+            <tr><td>Both (adopted)</td><td>0.3 / 1.1 / 4.6%</td><td>6.6 / 5.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>With the adopted settings, 27 runs of 80 ms (22, 28 and 36 V input, primary inductance −10, 0 and +10%) all reach 3.01 kV with at most 2.5% overshoot and at most 86 V on the 150 V drain. Connecting four zones at 3 kV dips the output by about 1 kV and recovers to 99% in 27 to 33 ms. The jitter numbers themselves moved from 4.6 to 2.6% when the time step was halved, so they only rank the fixes; everything else in the table moved by 1.1% or less.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/22.png" width="1320" height="616" style="width: min(100%, 72.86rem)" alt="The flyback transformer: the winding build in one half of the RM8 window to scale (left), and the primary current and secondary voltage over one 20 µs period at 22 and 36 V input (right). The duty clamp holds the 2.76 A peak at both ends of the input range." loading="lazy" decoding="async" />
+          <figcaption>The flyback transformer: the winding build in one half of the RM8 window to scale (left), and the primary current and secondary voltage over one 20 µs period at 22 and 36 V input (right). The duty clamp holds the 2.76 A peak at both ends of the input range.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/23.png" width="1320" height="744" style="width: min(100%, 60.32rem)" alt="Firmware duty jitter during charge-up for each current-loop fix at three input voltages, on a log scale. Halving the current-limit gains removes most of the jitter; the adopted combination is shaded. The 36 V value drops from 4.6 to 2.6% at half the time step, so the numbers only rank the fixes." loading="lazy" decoding="async" />
+          <figcaption>Firmware duty jitter during charge-up for each current-loop fix at three input voltages, on a log scale. Halving the current-limit gains removes most of the jitter; the adopted combination is shaded. The 36 V value drops from 4.6 to 2.6% at half the time step, so the numbers only rank the fixes.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="pad-power-electronics-second-simulator-cross-check-in-plecs" aria-labelledby="pad-power-electronics-second-simulator-cross-check-in-plecs-heading">
+        <h2 class="sub" id="pad-power-electronics-second-simulator-cross-check-in-plecs-heading">Pad power electronics: second-simulator cross-check in PLECS</h2>
+        <div class="prose">
+          <p>Until 14 November the ±3 kV supply had been simulated in only one ngspice model. It was rebuilt in PLECS from the HV-S schematic, with the same transformer, MOSFET and clamp, two 4-stage ladders with STTH112 diodes, the same firmware loop sampled at 50 kHz, and all capacitors and integrators starting at zero the way the firmware starts. Each device model was first tested on its own against its datasheet. That showed the ngspice diode at 31 V forward drop at 1 A (30 Ω series resistance) against 1.9 V on the datasheet, and a MOSFET at 55.6 mΩ against 20 mΩ.</p>
+          <p>Given the same devices and initial state, the two simulators agree within 1% on every startup and stress number: rail at 5 and 20 ms, time to 95%, final rails, overshoot, drain peak, primary peak, diode and capacitor stress. Where the committed ngspice results differed, each difference was traced to one artefact by switching it off: the current-limit integrator wound up by ngspice&#x27;s DC operating point (startup about 14% too fast early on), a soft integrator clamp (overshoot 2.2% instead of 0.9%), and the unfitted diode charge storage. The corrected drain peak is 92.5 V at 36 V, 11% above the BOM&#x27;s 83 V and still 62% of the 150 V rating.</p>
+          <p>The cross-check also found a board error. HV-S had an SMAJ5.0CA TVS across each 1 kΩ ladder-ground sense resistor to protect the ADC. That 1 kΩ is what limits the ladder&#x27;s charging pulse on each turn-on; clamped at 6.4 V, the pulse grows to 32 A and the drain peaks at 167 V at 28 V input (162 V in ngspice) and 219 V at 36 V, so the MOSFET would avalanche on every cycle, the current sense reads six times high and the rails never reach 3 kV. The fix is to remove the TVS, move the ADC clamp after the 100 kΩ series resistor, and use a pulse-rated 2512 or MELF part for the sense resistor, which sees 300 to 410 V pulses.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Quantity, 3 kV, 28 V / 36 V input</th><th>PLECS</th><th>ngspice (committed)</th><th>Verdict</th></tr></thead>
+            <tbody>
+            <tr><td>Final rail</td><td>3012 / 3013 V</td><td>3011 / 3010 V</td><td>agree</td></tr>
+            <tr><td>CW diode reverse voltage (1200 V part)</td><td>788 / 792 V</td><td>803 / 806 V</td><td>agree</td></tr>
+            <tr><td>Primary current peak</td><td>10.1 / 13.1 A</td><td>9.85 / 12.9 A</td><td>agree</td></tr>
+            <tr><td>Time to 95%</td><td>37.9 / 37.3 ms</td><td>36.8 / 36.1 ms</td><td>agree</td></tr>
+            <tr><td>Rail at 5 ms</td><td>872 / 875 V</td><td>1021 / 1019 V</td><td>ngspice integrator artefact</td></tr>
+            <tr><td>Drain peak at startup</td><td>71.5 / 91.9 V</td><td>64.3 / 83.0 V</td><td>PLECS; corrected ngspice 70.9 / 92.7 V</td></tr>
+            <tr><td>Input power at hold</td><td>0.72 / 0.62 W</td><td>0.78 / 0.78 W</td><td>bracket only (diode recovery)</td></tr>
+            <tr><td>Voltage-loop margins, 28 V</td><td>188 Hz, 102°, 25 dB</td><td>374 Hz, 103°, 29.5 dB</td><td>stable in both</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/24.png" width="1320" height="511" style="width: min(100%, 87.83rem)" alt="HV-S startup in PLECS (blue) and the committed ngspice model (red), same circuit and loop: rail voltage (top) and firmware duty (bottom) for 3 kV at 28 and 36 V, 0.6 kV in air, and the real board load. Final voltages agree; ngspice rises faster early on because of its wound-up integrator." loading="lazy" decoding="async" />
+          <figcaption>HV-S startup in PLECS (blue) and the committed ngspice model (red), same circuit and loop: rail voltage (top) and firmware duty (bottom) for 3 kV at 28 and 36 V, 0.6 kV in air, and the real board load. Final voltages agree; ngspice rises faster early on because of its wound-up integrator.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="epm-driver-h-bridge-design-and-turn-off-edge" aria-labelledby="epm-driver-h-bridge-design-and-turn-off-edge-heading">
+        <h2 class="sub" id="epm-driver-h-bridge-design-and-turn-off-edge-heading">EPM driver: H-bridge design and turn-off edge</h2>
+        <div class="prose">
+          <p>The full-size EPM driver delivers one 4 ms pulse per switch in either direction from the 68 mF bank, regulated to 28 V by an LM5176 four-switch buck-boost charger with a 2 A limit (about 0.35 s to recharge). The bridge is four IPT012N08N5 MOSFETs (80 V, 1.2 mΩ, 1,600 A pulsed) driven by UCC21520 isolated drivers, so no gate is referenced to avionics ground, with isolated 12 V supplies for the high side because a bootstrap capacitor would start empty and droop up to 10 V over 4 ms. A local DC link of 2 × 47 µF polymer and 10 × 2.2 µF ceramics sits at the bridge with an SMDJ33A TVS. A 0.25 mΩ four-terminal shunt feeds an INA240 for logging and a comparator that trips the drivers at 350 A through a latch.</p>
+          <p>The ngspice model uses a VDMOS fitted to the MOSFET datasheet and checked one parameter at a time, and a series R–L coil whose inductance is fitted to reproduce each Elmer peak current. Every pulse run agrees with an independent R–L–C solve within 0.22% and balances energy within 0.21%. The worst-case pulse (rectangular wire, hot FETs) peaks at 280 A, draws 14.3 J and puts 0.31 J into each FET, at most 30 K of junction heating.</p>
+          <p>The turn-off edge sets the gate resistor. When the bridge turns off, 280 A moves from the conducting FETs to the opposite body diodes inside the DC-link loop. With a fast 2.2 Ω drive that takes a few nanoseconds, and 2 nH of loop is enough to drive the 80 V FETs into avalanche on every pulse. A 47 Ω gate slows the edge so that even a 5 nH layout stays at 39 V, for 1 mJ more switching loss per FET. Because the coil current builds over milliseconds, the slower turn-on costs nothing.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Turn-off gate R</th><th>Peak Vds at 2 nH (279 A / 450 A)</th><th>Peak Vds at 5 nH (279 A / 450 A)</th></tr></thead>
+            <tbody>
+            <tr><td>2.2 Ω</td><td>84 V, avalanche</td><td>84 V, avalanche</td></tr>
+            <tr><td>10 Ω</td><td>45 / 54 V</td><td>81 / 84 V</td></tr>
+            <tr><td>22 Ω</td><td>30 / 34 V</td><td>51 / 62 V</td></tr>
+            <tr><td>47 Ω (adopted)</td><td>22 / 26 V</td><td>34 / 39 V</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>A short across the coil terminals with the 47 Ω drive and a 350 A trip is caught 9.9 µs after the short, peaks at 478 A and 41 V and puts 3.6 mJ into each FET, far inside the 817 mJ avalanche rating. The layout rules that follow are a commutation loop of 5 nH or less (target 2 nH) with the ceramics within 10 mm of the FETs, a star ground with the bank connected through its lead to the local link, driver returns run as separate traces to each FET source, and a Kelvin-routed shunt. Three things are not validated: the equivalent-inductance coil stands in for the nonlinear one, the thermal bound uses the steady-state RθJC, and the driver and amplifier models are behavioural.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/25.png" width="1320" height="924" style="width: min(100%, 48.57rem)" alt="H-bridge turn-off edge in ngspice. Top: FET voltage for 2.2, 10, 22 and 47 Ω turn-off gate resistors at 279 A and 2 nH. Bottom: peak FET voltage against gate resistor and loop inductance at the normal peak and at the 450 A trip level. With 47 Ω the only bump is the slow swing of the bank lead." loading="lazy" decoding="async" />
+          <figcaption>H-bridge turn-off edge in ngspice. Top: FET voltage for 2.2, 10, 22 and 47 Ω turn-off gate resistors at 279 A and 2 nH. Bottom: peak FET voltage against gate resistor and loop inductance at the normal peak and at the 450 A trip level. With 47 Ω the only bump is the slow swing of the bank lead.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="bench-unit-one-pad-zone-one-small-epm-and-two-boards" aria-labelledby="bench-unit-one-pad-zone-one-small-epm-and-two-boards-heading">
+        <h2 class="sub" id="bench-unit-one-pad-zone-one-small-epm-and-two-boards-heading">Bench unit: one pad zone, one small EPM and two boards</h2>
+        <div class="prose">
+          <p>On 13 November the next step was cut down to a bench unit that could be ordered from online vendors within the budget (under $1,200) and before the Thanksgiving break: one 100 × 100 mm pad zone (PAD-S), one half-size EPM (EPM-S), an HV supply for that one zone (HV-S), an EPM driver (DRV-S) and a Nucleo-G474RE running both. It would be tested in air at up to ±0.6 kV first, with every HV part rated for the later ±3 kV vacuum phase, and it was meant to fly on a drone from a separate 7S LiPo payload pack (24.5 to 29.4 V) so that an HV or EPM fault could not brown out the flight controller.</p>
+          <p>PAD-S is a single-layer polyimide flex with 200 interdigitated fingers at 0.25 mm line and gap, generated by a script in KiCad and DRC-clean. The design&#x27;s 75 µm adhesiveless cover is not a stock option at the flex vendors, so the two stock covers were rerun in the field solver. The 25 µm polyimide plus 25 µm adhesive cover raises the air limit to ±0.61 kV (the solver reproduces ±0.74 kV for the design cover against the earlier ±0.75 kV), so air tests run at ±0.5 kV, and a 25 µm Kapton film brings it back to 75 µm for vacuum.</p>
+          <p>EPM-S is option C at half size, Ø30 × 15.5 mm and 59 g, built only from stock magnets: a 3/8 inch AlNiCo 5 rod inside a printed holder carrying eleven 1/8 × 3/8 inch NdFeB cylinders, in place of a custom NdFeB ring with a 2 to 4 week overseas lead time. The only stock ring had about 50% more magnet area than the AlNiCo could cancel and would have kept 5.6 N of grip when off. A 76-turn coil runs from 28 V at about 57 A. The design was checked three ways: the axisymmetric static FEM (with the cylinders smeared into a ring), Ansys Maxwell 3D on a 1/22 wedge with real cylinders, and the patched Elmer transient with the bank and H-bridge circuit.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>EPM-S, 11 cylinders, 5 mm steel plate</th><th>Static FEM</th><th>Maxwell 3D</th><th>Elmer transient</th></tr></thead>
+            <tbody>
+            <tr><td>ON at 0.25 mm</td><td>52.7 N</td><td>53.2 N</td><td>53.4 N</td></tr>
+            <tr><td>ON at 1.4 mm</td><td>10.1 N</td><td>10.2 N</td><td>7.6 N</td></tr>
+            <tr><td>OFF residual at 0.25 mm</td><td>0.67 N</td><td>0.72 N</td><td>1.22 N</td></tr>
+            <tr><td>Pulse margin over the switching threshold</td><td></td><td></td><td>2.7× nominal, 2.1× at 24 V with a hot coil</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>The off residual is higher in Elmer because the AlNiCo does not reach the fully reversed state the static model assumes. Leaving one pocket empty drops it to 0.53 N for 10% less holding force, so the holder keeps all eleven pockets and the choice is left to assembly.</p>
+          <p>HV-S carries one zone&#x27;s worth of the four-zone design: the flyback, both Cockcroft-Walton ladders, dividers, a 10 MΩ fuse and 27.2 MΩ bleeder per set, an interlock loop that powers the gate driver and every relay coil, and a hardware over-voltage trip at about 0.76 kV, changed to 3.3 kV by two resistors for vacuum. A 10 kV reed relay costs $55 to $130, so in air two HV wire links fix set A on +HV and set B on −HV, and the reversal and crowbar relays go on a separate module for the vacuum phase. Six 60 mm reeds and their coil feeds crossing the HV area would otherwise have needed a 185 × 140 mm board. HV-S is 170 × 125 mm on two layers, routed by hand, with clearances generated per net pair to IPC-2221B coated values, so the board has to be conformally coated before running above ±0.7 kV. DRV-S is 100 × 100 mm with 2 oz copper, scaling the H-bridge down to about 57 A from a 20 mF snap-in bank charged through a 22 Ω resistor. Both boards were schematic-checked against an expected-nets table (319 pins on HV-S) and DRC-clean.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/26.jpg" width="1102" height="1400" style="width: min(100%, 26.76rem)" alt="PAD-S: one 100 × 100 mm zone as a single-layer flex, with 200 interdigitated fingers at 0.25 mm line and gap and a tail carrying the two HV feed pads." loading="lazy" decoding="async" />
+          <figcaption>PAD-S: one 100 × 100 mm zone as a single-layer flex, with 200 interdigitated fingers at 0.25 mm line and gap and a tail carrying the two HV feed pads.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/27.png" width="1320" height="502" style="width: min(100%, 89.40rem)" alt="The two stock flex covers against the 75 µm design cover. Left: the highest drive in air before the contact gap breaks down. Right: the peak cover field at ±3 kV against the 91 V/µm partial-discharge limit. The 50 µm cover (green) was chosen, with an added Kapton film for vacuum." loading="lazy" decoding="async" />
+          <figcaption>The two stock flex covers against the 75 µm design cover. Left: the highest drive in air before the contact gap breaks down. Right: the peak cover field at ±3 kV against the 91 V/µm partial-discharge limit. The 50 µm cover (green) was chosen, with an added Kapton film for vacuum.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/28.png" width="1320" height="575" style="width: min(100%, 78.05rem)" alt="EPM-S rev B from the CAD: exploded view, a cut across the magnets showing the eleven stock NdFeB cylinders around the coil and AlNiCo rod, and a side cut against the 5 mm steel test plate. Ø30 × 15.5 mm, about 59 g." loading="lazy" decoding="async" />
+          <figcaption>EPM-S rev B from the CAD: exploded view, a cut across the magnets showing the eleven stock NdFeB cylinders around the coil and AlNiCo rod, and a side cut against the 5 mm steel test plate. Ø30 × 15.5 mm, about 59 g.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/29.jpg" width="1320" height="981" style="width: min(100%, 45.75rem)" alt="HV-S, the one-zone ±3 kV supply (170 × 125 mm, 2 layers). Low-voltage input, MCU header and flyback on the left; the two 8-diode Cockcroft-Walton ladders in the middle; output resistors, wire links and the per-set fuse and bleeder strings on the right." loading="lazy" decoding="async" />
+          <figcaption>HV-S, the one-zone ±3 kV supply (170 × 125 mm, 2 layers). Low-voltage input, MCU header and flyback on the left; the two 8-diode Cockcroft-Walton ladders in the middle; output resistors, wire links and the per-set fuse and bleeder strings on the right.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/ea-pad-epm/30.jpg" width="1320" height="1236" style="width: min(100%, 36.31rem)" alt="DRV-S, the EPM-S driver (100 × 100 mm, 2 oz copper): four H-bridge FETs across the top, the gate-driver controller in the middle and the two snap-in bank capacitors at the bottom." loading="lazy" decoding="async" />
+          <figcaption>DRV-S, the EPM-S driver (100 × 100 mm, 2 oz copper): four H-bridge FETs across the top, the gate-driver controller in the middle and the two snap-in bank capacitors at the bottom.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="bench-unit-review-findings-and-where-it-stopped" aria-labelledby="bench-unit-review-findings-and-where-it-stopped-heading">
+        <h2 class="sub" id="bench-unit-review-findings-and-where-it-stopped-heading">Bench unit: review findings and where it stopped</h2>
+        <div class="prose">
+          <p>Both boards come from Python generator scripts that write the KiCad schematic and layout, so ERC, the netlist check, DRC and the Gerber, BOM and placement export all rerun from scratch. Before the JLCPCB order an independent review re-ran all of those gates (0 ERC and DRC errors on both) and added PLECS, ngspice and LTspice checks. It cleared both boards to order once a list of fixes was made.</p>
+          <p>The review found problems on both boards. The HV-S TVS diodes described above would have overstressed the flyback MOSFET. The soft-start switch added for battery hot-plug turned fully on at plug-in (89 A in the simulation) until a gate-source capacitor was added. On DRV-S, a stuck-on command would put 36 W into the 5 W charge resistor with nothing to stop it, so each input gets a hardware one-shot. The bank capacitors, the transformer and the HV resistors need adhesive or strapping for flight, and the EPM pulse falls to about 51 A on a part-charged pack, so the force needed rechecking at 24.5 V.</p>
+          <p>The priced budget came to $1,147 against the $1,200 cap, with the reversal and crowbar relays left out. Open items before ordering included a comparator with no stock anywhere, an RM8 core out of stock until January 2027, and X7R parts where the HV ladders call for C0G. The study was concluded before the order was placed, so none of the four bench parts was built or measured.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="open-questions-when-the-study-concluded" aria-labelledby="open-questions-when-the-study-concluded-heading">
+        <h2 class="sub" id="open-questions-when-the-study-concluded-heading">Open questions when the study concluded</h2>
+        <div class="prose">
+          <p>The simulations narrowed the design, but four things could be settled only by measurement. First, the Kapton cover&#x27;s surface resistivity in vacuum, which decides whether DC drive is viable and how often to reverse. Second, the residual force after holds of 1 minute, 1 hour and 1 day, with DC and with 5 s reversals, on smooth and on rough machined aluminium; residual that grows with reversal points to field emission. Third, a partial-discharge life test of the electrode edges at ±3 kV. Fourth, the remanence of an AlNiCo coupon against pulse field, which would pin down the EPM switching threshold.</p>
+          <p>The first bench stage was planned in air at ±0.7 kV on 50 × 50 mm flex coupons, with pitch and cover-thickness variants, against aluminium, CFRP, MLI, cover glass and beta cloth. It would have measured shear against V², peel at several angles, release time and capacitance against gap. A vacuum stage would have followed with a four-zone ±3 kV prototype and the same supply topology as flight.</p>
+          <p>A possible future direction is a smaller version of the same pad and EPM combination for robot grippers. AI tools helped throughout: they ran and checked many of the simulation rounds, wrote the plotting and CAD scripts, and gave independent reviews that caught the resampling artefacts, the withdrawn loop margins and the Elmer remanence bug.</p>
+        </div>
+        </section>
+
+
+        <nav class="pager" aria-label="More projects">
+          <a href="axial-flux-motor.html">← Dual-rotor axial flux motor</a>
+          <a href="dab-1kw.html">1 kW dual active bridge →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="ea-pad-epm.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

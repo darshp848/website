@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MIRAGE Backplane 3.0 — Darsh Patel</title>
+    <meta name="description" content="Backplane 3.0 is the power distribution PCB for SOMTECH&#x27;s MIRAGE rover. It takes the battery bus after the main contactor and splits it into branches for the drive modules, arm, science payload, compute and sensors. Each branch is fused, monitored and switchable, and buck converters supply the lower-voltage rails." />
+    <meta property="og:title" content="MIRAGE Backplane 3.0 — Darsh Patel" />
+    <meta property="og:description" content="Backplane 3.0 is the power distribution PCB for SOMTECH&#x27;s MIRAGE rover. It takes the battery bus after the main contactor and splits it into branches for the drive modules, arm, science payload, compute and sensors. Each branch is fused, monitored and switchable, and buck converters supply the lower-voltage rails." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/backplane-3" />
+    <link rel="canonical" href="backplane-3.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="backplane-3.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="backplane-3.html#overview">Overview</a></li>
+<li><a href="backplane-3.html#project-images">Images</a></li></ul>
+        
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">MIRAGE Backplane 3.0</h1>
+        <p class="meta"><a href="https://somtech.mx/urc">SOMTECH</a> · Rover power · Altium · 6-layer · routed, not built</p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="backplane-3.html#overview">Overview</a></li>
+<li><a href="backplane-3.html#project-images">Images</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>Backplane 3.0 is the power distribution PCB for SOMTECH&#x27;s MIRAGE rover. It takes the battery bus after the main contactor and splits it into branches for the drive modules, arm, science payload, compute and sensors. Each branch is fused, monitored and switchable, and buck converters supply the lower-voltage rails.</p>
+          <p>Each branch has its own current and voltage monitor, which an STM32 reads over I²C, and a relay that can switch the branch off. Overcurrent and bus-voltage faults are detected in hardware and latched, so the branches open without waiting for firmware. The E-stop, breaker, contactor and precharge stay on a separate, isolated board.</p>
+          <p>The work so far covers the connection map for every rover load, the monitoring and fault-detection design, the copper and busbar sizing for the high-current paths, the status indicators and the layout. The six-layer, 200 × 115 mm board is now fully routed and passes Altium&#x27;s design rule check. It has not been built yet.</p>
+        </div>
+        <p class="meta"><a href="mirage-battery.html">MIRAGE battery and PDS ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/backplane-3/01.jpg" width="1320" height="863" style="width: min(100%, 52.00rem)" alt="The routed board from the front, rendered from Altium&#x27;s STEP export. The branch relays and fuse holders line the top and bottom edges, with the XT90 battery input in the middle and screw terminals on the right." loading="lazy" decoding="async" />
+          <figcaption>The routed board from the front, rendered from Altium&#x27;s STEP export. The branch relays and fuse holders line the top and bottom edges, with the XT90 battery input in the middle and screw terminals on the right.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/backplane-3/02.jpg" width="1320" height="849" style="width: min(100%, 52.86rem)" alt="The back of the board, with the STM32, the per-branch current monitors, the gate drivers and their passives." loading="lazy" decoding="async" />
+          <figcaption>The back of the board, with the STM32, the per-branch current monitors, the gate drivers and their passives.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/backplane-3/03.jpg" width="1320" height="805" style="width: min(100%, 55.75rem)" alt="The top side in Altium&#x27;s 3D view, with copper and silkscreen." loading="lazy" decoding="async" />
+          <figcaption>The top side in Altium&#x27;s 3D view, with copper and silkscreen.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/backplane-3/04.jpg" width="1320" height="805" style="width: min(100%, 55.75rem)" alt="The bottom side in Altium&#x27;s 3D view." loading="lazy" decoding="async" />
+          <figcaption>The bottom side in Altium&#x27;s 3D view.</figcaption>
+        </figure>
+        </div>
+
+
+        <nav class="pager" aria-label="More projects">
+          <a href="breadboard-4sbb.html">← Breadboard four-switch buck-boost converter</a>
+          <a href="bldc-controller-60v.html">60 V BLDC motor controller →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="backplane-3.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

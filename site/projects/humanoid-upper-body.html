@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Humanoid upper body — Darsh Patel</title>
+    <meta name="description" content="This project designs the motor-controller and power PCBs for a mobile humanoid based on MABEL. Every actuator-control PCB design is unfinished and unvalidated. The custom boards have not been fabricated, assembled or tested on hardware. The renders, KiCad checks, calculations and simulations document design work in progress." />
+    <meta property="og:title" content="Humanoid upper body — Darsh Patel" />
+    <meta property="og:description" content="This project designs the motor-controller and power PCBs for a mobile humanoid based on MABEL. Every actuator-control PCB design is unfinished and unvalidated. The custom boards have not been fabricated, assembled or tested on hardware. The renders, KiCad checks, calculations and simulations document design work in progress." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/humanoid-upper-body" />
+    <link rel="canonical" href="humanoid-upper-body.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="humanoid-upper-body.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="humanoid-upper-body.html#overview">Overview</a></li>
+<li><a href="humanoid-upper-body.html#project-images">Images</a></li>
+<li><a href="humanoid-upper-body.html#what-still-needs-to-be-finished">What still needs to be finished</a></li>
+<li><a href="humanoid-upper-body.html#base-design-mabel">Base design: MABEL</a></li>
+<li><a href="humanoid-upper-body.html#optimised-actuators-vs-stock-on-mabel">Optimised actuators vs stock on MABEL</a></li>
+<li><a href="humanoid-upper-body.html#logic-board">Logic board</a></li>
+<li><a href="humanoid-upper-body.html#power-stage-boards-wgg-and-p96">Power-stage boards (WGG and P96)</a></li>
+<li><a href="humanoid-upper-body.html#support-board">Support board</a></li>
+<li><a href="humanoid-upper-body.html#brake-resistor-board">Brake resistor board</a></li>
+<li><a href="humanoid-upper-body.html#stack-connector-breakout-boards">Stack-connector breakout boards</a></li>
+<li><a href="humanoid-upper-body.html#solved-flux-overlays-for-the-optimised-motors">Solved flux overlays for the optimised motors</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a></li>
+<li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a></li>
+<li><a href="cntr-humanoid-arm.html">CNTR humanoid arm</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Humanoid upper body</h1>
+        <p class="meta"><a href="https://empe.ece.tamu.edu/">EMPE Lab</a> · MABEL base design · Unvalidated research designs <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span><span class="ai-badge" title="Feasibility study">Feasibility study</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="humanoid-upper-body.html#overview">Overview</a></li>
+<li><a href="humanoid-upper-body.html#project-images">Images</a></li>
+<li><a href="humanoid-upper-body.html#what-still-needs-to-be-finished">What still needs to be finished</a></li>
+<li><a href="humanoid-upper-body.html#base-design-mabel">Base design: MABEL</a></li>
+<li><a href="humanoid-upper-body.html#optimised-actuators-vs-stock-on-mabel">Optimised actuators vs stock on MABEL</a></li>
+<li><a href="humanoid-upper-body.html#logic-board">Logic board</a></li>
+<li><a href="humanoid-upper-body.html#power-stage-boards-wgg-and-p96">Power-stage boards (WGG and P96)</a></li>
+<li><a href="humanoid-upper-body.html#support-board">Support board</a></li>
+<li><a href="humanoid-upper-body.html#brake-resistor-board">Brake resistor board</a></li>
+<li><a href="humanoid-upper-body.html#stack-connector-breakout-boards">Stack-connector breakout boards</a></li>
+<li><a href="humanoid-upper-body.html#solved-flux-overlays-for-the-optimised-motors">Solved flux overlays for the optimised motors</a></li>
+<li><a href="humanoid-upper-body.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This project designs the motor-controller and power PCBs for a mobile humanoid based on MABEL. Every actuator-control PCB design is unfinished and unvalidated. The custom boards have not been fabricated, assembled or tested on hardware. The renders, KiCad checks, calculations and simulations document design work in progress.</p>
+          <p>The mechanical design is MABEL, an open mobile bimanual robot by Qilong Cheng, Rooholla Khorrambakht, Mohamed Yassine Kabouri, Quang Nam Nguyen, Luca Macesanu, Haoran Zhou, Yipeng Wang and Ludovic Righetti (arXiv 2611.04083). It has two 7-DOF arms derived from OpenArm 2.0, a lift, a torso pitch joint and a swerve drive base.</p>
+          <p>The joint actuators are bought; custom round power-stage boards replace their controllers, with a logic board stacked above each one. A support board powers each arm. The electronics target a 20 to 54 V input for this robot. The operating range still needs hardware testing. The motor-sizing study and inductive position-sensor concept are linked below.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/open-actuator-drive">Actuator PCB source, fabrication files and simulations (GitHub) ↗</a> · <a href="https://arxiv.org/abs/2611.04083">MABEL by Cheng et al. (paper) ↗</a> · <a href="https://robotmabel.github.io/website/">MABEL project page ↗</a> · <a href="https://github.com/robotmabel/open_mabel">MABEL source and CAD (open_mabel) ↗</a> · <a href="https://openarm.dev/">OpenArm by Enactic ↗</a> · <a href="rare-earth-free-joint-motors.html">Rotor study: joint motors without rare-earth magnets ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/01.png" width="1320" height="627" style="width: min(100%, 71.58rem)" alt="Three renders of the MABEL mobile bimanual robot: upright, with its lift raised, and bent forward at the torso" loading="lazy" decoding="async" />
+          <figcaption>MABEL, the base design, rendered from the MABEL team&#x27;s open MuJoCo model: upright, lift raised and torso bent. Model by Cheng et al., github.com/robotmabel/open_mabel, CERN-OHL-S-2.0.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="what-still-needs-to-be-finished" aria-labelledby="what-still-needs-to-be-finished-heading">
+        <h2 class="sub" id="what-still-needs-to-be-finished-heading">What still needs to be finished</h2>
+        <div class="prose">
+          <p>The common logic board and the WGG and P96 power boards still need routing, review of the remaining KiCad findings, and mechanical fit checks. The support board, brake resistor strip, external capacitor bank and both DF40 breakouts are routed. Their fabrication files are available for review. Fabricator checks, parts fit, assembly and first-article inspection are still open for all boards.</p>
+          <p>Hardware bring-up and validation are still ahead. Check the DF40 mating orientation and continuity, the controller firmware and interfaces, the DC bus and protection circuits, and the brake chopper and thermostat. Measure current, temperature and regeneration under the intended motor loads and duty cycles. The board-level simulations still need comparison against measurements.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/open-actuator-drive#work-still-open">Board-by-board status and remaining checks ↗</a></p>
+        </section>
+
+        <section class="project-section" id="base-design-mabel" aria-labelledby="base-design-mabel-heading">
+        <h2 class="sub" id="base-design-mabel-heading">Base design: MABEL</h2>
+        <div class="prose">
+          <p>MABEL has a desk-column lift, a torso pitch joint and a swerve drive base under two OpenArm-derived 7-DOF arms, so it can raise its arms, bend over and move around. The MABEL team published the CAD and a full MuJoCo model under CERN-OHL-S-2.0 and Apache-2.0, which is what makes it usable as a base design. All of the analysis below runs on their unmodified model.</p>
+          <p>The torso pitch joint is the new demanding joint. Holding a 60° forward bend takes 59 N·m with empty hands and 104 N·m with 3 kg in each hand. That matches the 100 N·m rating of MABEL&#x27;s own torso motor and its 3.5 kg-per-arm static limit. The lift, base and hands stay as MABEL designed them.</p>
+          <p>This version replaces the joint drives with custom 48 V controller boards. As a first check, the MuJoCo model swaps the torso and arm actuators for GIM geared motors driven at 48 V, with a current loop, voltage limit and gearbox friction. One GIM8115-36 makes the 60° torso bend in 1 s with 3 kg per hand at 67% of its current limit. Speed runs out before torque: bends shorter than about 0.7 s hit the back-EMF limit. Holding a loaded bend costs about 60 W in the windings, so the torso needs a brake or counterbalance. The NdFeB-optimised and rare-earth-free-optimised versions of each joint come from the rotor study. Their results are in the next section.</p>
+          <p>These are simulations with the base locked in place. Gearbox friction and rotor inertia are assumed, not measured.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/02.png" width="1320" height="619" style="width: min(100%, 72.50rem)" alt="Static holding torque at the torso pitch across MABEL&#x27;s −15° to 60° range, for the worst arm pose and with the arms mid-range." loading="lazy" decoding="async" />
+          <figcaption>Static holding torque at the torso pitch across MABEL&#x27;s −15° to 60° range, for the worst arm pose and with the arms mid-range.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/03.png" width="1320" height="784" style="width: min(100%, 57.24rem)" alt="Hardest case: a 60° bend in 1 s with 3 kg per hand, one GIM8115-36 at 48 V. The stock MABEL servo is shown for tracking error only, since its model has no electrical side." loading="lazy" decoding="async" />
+          <figcaption>Hardest case: a 60° bend in 1 s with 3 kg per hand, one GIM8115-36 at 48 V. The stock MABEL servo is shown for tracking error only, since its model has no electrical side.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/04.png" width="1320" height="561" style="width: min(100%, 80.00rem)" alt="Shortening the bend: the torque needed against what the 48 V motor envelope can give at that speed, and the resulting tracking error." loading="lazy" decoding="async" />
+          <figcaption>Shortening the bend: the torque needed against what the 48 V motor envelope can give at that speed, and the resulting tracking error.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/05.jpg" width="561" height="1051" style="width: min(100%, 18.15rem)" alt="Render of the OpenArm 2.0 bimanual arm on its pillar stand" loading="lazy" decoding="async" />
+          <figcaption>MABEL&#x27;s arms are derived from OpenArm 2.0, an open-source bimanual arm from Enactic, Inc. Render of the public OpenArm 2.0 CAD model (CERN-OHL-S-2.0).</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="optimised-actuators-vs-stock-on-mabel" aria-labelledby="optimised-actuators-vs-stock-on-mabel-heading">
+        <h2 class="sub" id="optimised-actuators-vs-stock-on-mabel-heading">Optimised actuators vs stock on MABEL</h2>
+        <div class="prose">
+          <p>The rotor study sizes an actuator for each arm joint and for the torso pitch joint of MABEL. Each actuator is a motor from a library of 145 FEMM designs, a gearbox, a housing and the custom 48 V board stack, chosen together to be as light as possible. There are two optimised variants of the arms and torso: one with NdFeB magnets and one with ferrite spoke rotors. Each variant is sized again with its own masses and gearbox inertia, because heavier actuators at the shoulder add load to the torso. The study calls this coupled sizing. The lift, head and hands are stock MABEL parts. The swerve drive in the base was not changed in any variant, because it was not in the design scope of this feasibility study.</p>
+          <p>MABEL is by Qilong Cheng, Rooholla Khorrambakht, Mohamed Yassine Kabouri, Quang Nam Nguyen, Luca Macesanu, Haoran Zhou, Yipeng Wang and Ludovic Righetti (arXiv 2611.04083, robotmabel.github.io/website). Every variant below is a change to their open model.</p>
+          <p>Both optimised variants use a custom electronics architecture: 48 V DRV8363 gate drivers with a 100 V FET stage, an STM32G474 on the logic board, and the support and brake boards from this page. The WGG and P96 layouts are partly routed in KiCad. The plots in this section are numerical results for the actuator variants.</p>
+          <p>Mass. In the main case the gearbox is limited to 64:1 and each technology picks the lightest actuator that meets the joint&#x27;s requirement. One arm&#x27;s actuators weigh 3.68 kg with NdFeB and 5.38 kg with ferrite. For both arms the actuators weigh 6.8 kg in stock MABEL, 7.4 kg with NdFeB and 10.8 kg with ferrite. The torso actuator weighs 2.7 kg in stock MABEL, 1.2 kg with NdFeB and 1.7 kg with ferrite.</p>
+          <p>What stock means. In the mass and size comparisons, stock is MABEL&#x27;s own DAMIAO actuators. In the MuJoCo and Simulink comparisons, stock is the GIM reference set (GIM8115-36, GIM8108-36 and GIM4310-40), because the electrical data of MABEL&#x27;s DAMIAO actuators is not modelled.</p>
+          <p>The 70% line. The original brief set the bar before any results: ferrite is close enough if its actuator weighs at most 1.43 times the NdFeB one, which is 70% of the NdFeB torque per kilogram. The line is a judgement, not a computed value. In the main 64:1 case ferrite fails it at all four joints: 1.49 at the shoulder J1, 1.44 at the upper arm J3, 1.46 at the wrist J5 and 1.48 at the torso. The break-even cutoffs are 67% to 69%. The same picks pass at a 60% or 65% line and fail at 70%, 75% and 80%. The rotor study page has the per-joint detail.</p>
+          <p>Whole-robot check in MuJoCo. Each set has its own robot model, made from MABEL&#x27;s open MuJoCo model with the torso and arm actuators replaced: mass, inertia, armature, friction and force limit. The base is welded in place. Here stock is a set of GIM geared motors (GIM8115-36, GIM8108-36 and GIM4310-40) at 48 V, with a current loop, a voltage limit and gearbox friction. The pass rule and the controller gains were fixed before the runs. A set passes when no joint sits at a limit more than 2% of the time and the tracking error is at most the larger of 1.5 times the stock error and 10 mrad. In the torso bend, 60° in 1 s with 3 kg per hand, the stock torso draws 0.70 of its current limit and the optimised main sets draw 0.84. Their peak tracking error is 15.5 mrad with NdFeB and 16.7 mrad with ferrite, against 14.3 mrad for stock.</p>
+        </div>
+        <p class="meta"><a href="../assets/work/humanoid-upper-body/mabel-robot-models.zip">Robot models for all sets (zip) ↗</a> · <a href="../assets/work/humanoid-upper-body/mabel-actuator-parameters.zip">Actuator parameters for all sets (zip) ↗</a> · <a href="https://arxiv.org/abs/2611.04083">MABEL (paper) ↗</a> · <a href="https://robotmabel.github.io/website/">MABEL project page ↗</a> · <a href="https://github.com/robotmabel/open_mabel">open_mabel ↗</a></p>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Set</th><th>NdFeB, at low / nominal / high stock inertia</th><th>Ferrite, at low / nominal / high stock inertia</th></tr></thead>
+            <tbody>
+            <tr><td>main (64:1)</td><td>pass / pass / pass</td><td>fail / pass / pass</td></tr>
+            <tr><td>mass_64</td><td>pass / pass / pass</td><td>fail / pass / pass</td></tr>
+            <tr><td>mass_50</td><td>pass / pass / pass</td><td>fail / pass / pass</td></tr>
+            <tr><td>mass_100</td><td>fail / pass / pass</td><td>fail / fail / fail</td></tr>
+            <tr><td>mass_64_reva66</td><td>pass / pass / pass</td><td>fail / pass / pass</td></tr>
+            <tr><td>size</td><td>pass / pass / pass</td><td>fail / pass / pass</td></tr>
+            <tr><td>backdrive</td><td>pass / pass / pass</td><td>fail / fail / fail</td></tr>
+            <tr><td>backdrive_modelref</td><td>pass / pass / pass</td><td>fail / fail / fail</td></tr>
+            <tr><td>qdd</td><td>fail / pass / pass</td><td>fail / fail / fail</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>At the nominal stock inertia NdFeB passes in every set. Ferrite passes the main, mass_64, mass_50, mass_64_reva66 and size sets, and fails the 100:1, backdrive and quasi-direct-drive (QDD) sets. The mass_50 and size sets pick a different gearbox type for some ferrite joints, so they are not a like-for-like comparison. The backdrive and QDD sets limit the gear ratio and the reflected inertia, so they test how easily the arm can be pushed by hand.</p>
+          <p>Several of these verdicts are borderline. They flip with the reflected inertia of the stock actuator, which is an estimate from rotor geometry: 0.25 kg·m² for the GIM8115 and 0.14 kg·m² for the GIM8108 at nominal, with bounds of 0.156 and 0.130 (low) to 0.318 and 0.170 kg·m² (high). SteadyWin publishes no verified value. A bench measurement of the stock inertia would settle them.</p>
+          <p>Retuned gains. Every set was also run again after scaling the gains of each joint by that set&#x27;s inertia relative to stock. All 18 sets pass at all three stock inertias. This change was made after seeing the results, so it is a sensitivity check and not part of the verdict above.</p>
+          <p>Simulink bus check. A Simulink model of one arm on the 48 V bus ran three scenarios (lifting 6 kg, lowering 6 kg, and lowering 6 kg with the aux supply lost) for stock and 16 optimised sets. All 51 runs complete without solver warnings. The peak bus voltage is 57.14 V to 57.16 V, or 61.19 V to 61.21 V with the aux supply lost, and the brake chopper sets both values. The brake energy for stock is 27.0 J lifting, 26.9 J lowering and 36.6 J lowering with the aux supply lost. Every set except the two QDD sets takes 24.4 J to 27.1 J in the lift and the drop. The ferrite QDD set is the worst, at 32.6 J and 44.6 J. This check covers one arm and no torso, and the variants only change the added mass in that model.</p>
+          <p>Cogging warning. The mass-only optimiser chose 36-slot, 24-pole ferrite spokes for most of the ferrite arm joints, including J1, J3 and J5 here. Those motors have a cogging torque of 20% to 38% of their continuous torque and a torque ripple of up to 45%, against 3.5% to 7.6% for 30-pole spokes. The library sweep did not compute cogging, so the optimiser could not see it. A low-cogging ferrite set with no 24-pole motors weighs about 1% more (5.45 kg instead of 5.38 kg for one arm in the main case) and gives the same verdict at every joint. The new 3D flux overlays at the end of this page use the low-cogging picks. The 24-pole ferrite plots here retain the original mass-only result; they are not the recommended design.</p>
+          <p>Limits. Iron loss is only a stator estimate. Cogging torque is not in the backdrive torque. There is no thermal FEM: the temperature limit uses one heat-transfer coefficient calibrated on stock actuators. Gearbox flex is one stiffness number. The MuJoCo base is welded. These are screening results, not qualification. All of this is simulation, and nothing has been built.</p>
+          <p>The robot models are the 18 variant files plus the stock GIM reference, and an index. Every sized joint now carries a visual housing cylinder (geoms named housing_*) at the actuator&#x27;s outer diameter and length, so the models show the real actuator size. They reference MABEL&#x27;s mesh files, so they only load next to a checkout of the open_mabel repository (commit 2f9229f): unzip the variants folder beside its assets folder. The actuator parameters are one JSON file per set.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/06.png" width="1320" height="693" style="width: min(100%, 64.76rem)" alt="Main case, mass-optimised with the gear ratio up to 64:1, same scale and camera: stock MABEL actuators in grey, the NdFeB variant in red and the ferrite variant in blue. Opaque cylinders are the actuator housings. The stock actuators in this picture are MABEL&#x27;s own DAMIAO units. Swerve base, lift, head and hands are stock." loading="lazy" decoding="async" />
+          <figcaption>Main case, mass-optimised with the gear ratio up to 64:1, same scale and camera: stock MABEL actuators in grey, the NdFeB variant in red and the ferrite variant in blue. Opaque cylinders are the actuator housings. The stock actuators in this picture are MABEL&#x27;s own DAMIAO units. Swerve base, lift, head and hands are stock.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/07.png" width="1320" height="703" style="width: min(100%, 63.84rem)" alt="The same mass-optimised, 64:1 actuators drawn to scale, outer diameter against length, for each joint. Stock is MABEL&#x27;s own DAMIAO set." loading="lazy" decoding="async" />
+          <figcaption>The same mass-optimised, 64:1 actuators drawn to scale, outer diameter against length, for each joint. Stock is MABEL&#x27;s own DAMIAO set.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/08.png" width="1320" height="934" style="width: min(100%, 48.05rem)" alt="The 64:1 optimisation, from the coupled sizing: actuator mass per joint under four constraints, NdFeB against ferrite spoke, with the ferrite to NdFeB ratio above each pair. The lightest case with the gear ratio up to 64:1 is the headline, and ferrite fails the 1.43 line at all four joints there (1.49, 1.44, 1.46 and 1.48). Ferrite only gets near the line with more gearing, and it fails clearly once the ratio and reflected inertia are held to stock values or the drive is quasi-direct." loading="lazy" decoding="async" />
+          <figcaption>The 64:1 optimisation, from the coupled sizing: actuator mass per joint under four constraints, NdFeB against ferrite spoke, with the ferrite to NdFeB ratio above each pair. The lightest case with the gear ratio up to 64:1 is the headline, and ferrite fails the 1.43 line at all four joints there (1.49, 1.44, 1.46 and 1.48). Ferrite only gets near the line with more gearing, and it fails clearly once the ratio and reflected inertia are held to stock values or the drive is quasi-direct.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/09.png" width="1320" height="792" style="width: min(100%, 56.67rem)" alt="Ferrite to NdFeB mass ratio against the highest gear ratio allowed, with every gearbox type capped together, from the coupled sizing. At the 64:1 cap all four joints fail. Ferrite passes only with more gearing: at a 100:1 cap J3, J5 and the torso pass and J1 does not. This differs from the mass_100 row in the tables, where only the planetary gearbox is allowed up to 100:1." loading="lazy" decoding="async" />
+          <figcaption>Ferrite to NdFeB mass ratio against the highest gear ratio allowed, with every gearbox type capped together, from the coupled sizing. At the 64:1 cap all four joints fail. Ferrite passes only with more gearing: at a 100:1 cap J3, J5 and the torso pass and J1 does not. This differs from the mass_100 row in the tables, where only the planetary gearbox is allowed up to 100:1.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/10.png" width="1320" height="934" style="width: min(100%, 48.05rem)" alt="The lightest actuator that meets each limit on reflected inertia, with all gearboxes up to 64:1, from the coupled sizing. The stock actuator is marked. A lighter actuator costs reflected inertia, and the ferrite curve sits above and to the right of the NdFeB curve at every joint." loading="lazy" decoding="async" />
+          <figcaption>The lightest actuator that meets each limit on reflected inertia, with all gearboxes up to 64:1, from the coupled sizing. The stock actuator is marked. A lighter actuator costs reflected inertia, and the ferrite curve sits above and to the right of the NdFeB curve at every joint.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/11.png" width="1320" height="739" style="width: min(100%, 60.73rem)" alt="Torso duty cycle used to size the torso motor: a 60° bend and a return of 1 s each, with a brake hold in between and 3 kg per hand. The motor limits are 1.25 times the move peak (211 N·m) and 1.25 times the RMS over the 4 s cycle (96 N·m). The brake carries the static hold." loading="lazy" decoding="async" />
+          <figcaption>Torso duty cycle used to size the torso motor: a 60° bend and a return of 1 s each, with a brake hold in between and 3 kg per hand. The motor limits are 1.25 times the move peak (211 N·m) and 1.25 times the RMS over the 4 s cycle (96 N·m). The brake carries the static hold.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/12.png" width="1210" height="990" style="width: min(100%, 41.56rem)" alt="MuJoCo, torso bend in 1 s with 3 kg per hand and a brake hold in the middle: torso current as a fraction of its limit, bus power for all joints and torso tracking error, for the 18 sets. The black line is the GIM stock reference." loading="lazy" decoding="async" />
+          <figcaption>MuJoCo, torso bend in 1 s with 3 kg per hand and a brake hold in the middle: torso current as a fraction of its limit, bus power for all joints and torso tracking error, for the 18 sets. The black line is the GIM stock reference.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/13.png" width="1320" height="426" style="width: min(100%, 105.35rem)" alt="MuJoCo, fast shoulder swing (0.64 rad in 0.6 s) with 3 kg per hand, worst joint in each group: peak current as a fraction of its limit, and peak tracking error on a log scale. The black bars are the GIM stock reference." loading="lazy" decoding="async" />
+          <figcaption>MuJoCo, fast shoulder swing (0.64 rad in 0.6 s) with 3 kg per hand, worst joint in each group: peak current as a fraction of its limit, and peak tracking error on a log scale. The black bars are the GIM stock reference.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/14.png" width="1320" height="693" style="width: min(100%, 64.76rem)" alt="Backdrive-limited sets (ratio and reflected inertia no worse than stock), where the gear ratio and reflected inertia may be no worse than stock. The actuators of both arms weigh 26.7 kg with ferrite against 10.6 kg with NdFeB, and the ferrite set fails the MuJoCo check." loading="lazy" decoding="async" />
+          <figcaption>Backdrive-limited sets (ratio and reflected inertia no worse than stock), where the gear ratio and reflected inertia may be no worse than stock. The actuators of both arms weigh 26.7 kg with ferrite against 10.6 kg with NdFeB, and the ferrite set fails the MuJoCo check.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/15.png" width="1320" height="626" style="width: min(100%, 71.69rem)" alt="Backdrive-limited sets drawn to scale, outer diameter against length, for each joint. The ferrite actuators are much larger than the NdFeB ones, and both are larger than stock." loading="lazy" decoding="async" />
+          <figcaption>Backdrive-limited sets drawn to scale, outer diameter against length, for each joint. The ferrite actuators are much larger than the NdFeB ones, and both are larger than stock.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/16.png" width="1320" height="693" style="width: min(100%, 64.76rem)" alt="Quasi-direct-drive (QDD) sets, with the gear ratio at most 10:1. The actuators of both arms weigh 17.1 kg with NdFeB and 29.6 kg with ferrite. The ferrite set fails the MuJoCo check." loading="lazy" decoding="async" />
+          <figcaption>Quasi-direct-drive (QDD) sets, with the gear ratio at most 10:1. The actuators of both arms weigh 17.1 kg with NdFeB and 29.6 kg with ferrite. The ferrite set fails the MuJoCo check.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/17.png" width="1320" height="633" style="width: min(100%, 70.90rem)" alt="Quasi-direct-drive sets drawn to scale, outer diameter against length, for each joint. The ferrite actuators are about twice the mass of the NdFeB ones at the arm joints." loading="lazy" decoding="async" />
+          <figcaption>Quasi-direct-drive sets drawn to scale, outer diameter against length, for each joint. The ferrite actuators are about twice the mass of the NdFeB ones at the arm joints.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="logic-board" aria-labelledby="logic-board-heading">
+        <h2 class="sub" id="logic-board-heading">Logic board</h2>
+        <div class="prose">
+          <p>The logic board carries the STM32G474 controller, CAN and RS-422, and stacks on each power-stage board. The current-sense amplifiers are on the power board, but the controller sets when the ADC samples them, so the sense-timing study belongs here. It is a Python timing model at 40 kHz PWM with 500 ns dead time, using the datasheet settling and blanking times.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/18.jpg" width="1320" height="1320" style="width: min(100%, 34.00rem)" alt="KiCad 3D view of the round logic board" loading="lazy" decoding="async" />
+          <figcaption>Logic board, Rev A. It stacks on each power-stage board.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/19.png" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="One PWM period at modulation index 0.8: the low-side windows, the blanking after each switching edge, and where the ADC samples and converts." loading="lazy" decoding="async" />
+          <figcaption>One PWM period at modulation index 0.8: the low-side windows, the blanking after each switching edge, and where the ADC samples and converts.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/20.png" width="1320" height="480" style="width: min(100%, 93.50rem)" alt="The usable sampling window shrinks as the modulation index rises. Two-shunt sampling reaches a higher modulation index than three-shunt sampling at every PWM frequency checked." loading="lazy" decoding="async" />
+          <figcaption>The usable sampling window shrinks as the modulation index rises. Two-shunt sampling reaches a higher modulation index than three-shunt sampling at every PWM frequency checked.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/21.png" width="1040" height="520" style="width: min(100%, 68.00rem)" alt="Current error terms for a 0.5 mΩ shunt at a gain of 20. Gain error at 62 A is the largest term." loading="lazy" decoding="async" />
+          <figcaption>Current error terms for a 0.5 mΩ shunt at a gain of 20. Gain error at 62 A is the largest term.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/22.png" width="1320" height="352" style="width: min(100%, 127.50rem)" alt="Current-loop phase margin against design bandwidth, with the sample delay, and the 10 A and 60 A step responses." loading="lazy" decoding="async" />
+          <figcaption>Current-loop phase margin against design bandwidth, with the sample delay, and the 10 A and 60 A step responses.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="power-stage-boards-wgg-and-p96" aria-labelledby="power-stage-boards-wgg-and-p96-heading">
+        <h2 class="sub" id="power-stage-boards-wgg-and-p96-heading">Power-stage boards (WGG and P96)</h2>
+        <div class="prose">
+          <p>The two power-stage boards share one circuit: a DRV8363 gate driver, six ISC060N10NM6 100 V MOSFETs with shunts, and three LT8631 converters for 3.3 V, 5 V and the 12 V gate supply. Only the outline and placement change for each actuator size. The charts are LTspice runs with vendor MOSFET and LT8631 models. They are screening runs, not qualification.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/23.jpg" width="1320" height="1320" style="width: min(100%, 34.00rem)" alt="KiCad 3D view of a round motor controller power-stage board" loading="lazy" decoding="async" />
+          <figcaption>Power-stage board for the SteadyWin WGG8108-8 actuator.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/24.jpg" width="1320" height="1320" style="width: min(100%, 34.00rem)" alt="KiCad 3D view of a second round power-stage board" loading="lazy" decoding="async" />
+          <figcaption>Power-stage board for a second actuator size.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/25.png" width="1300" height="1300" style="width: min(100%, 34.00rem)" alt="Half-bridge switching at 54 V and about 28 A with the selected drive setting: turn-off, turn-on into the synchronous FET diode, and a second turn-off. The drain voltage peaks at 67.7 V, under the 76.5 V derated limit. This setting was picked from 11 candidates as the lowest switching energy that passed at minimum, typical and maximum drive current." loading="lazy" decoding="async" />
+          <figcaption>Half-bridge switching at 54 V and about 28 A with the selected drive setting: turn-off, turn-on into the synchronous FET diode, and a second turn-off. The drain voltage peaks at 67.7 V, under the 76.5 V derated limit. This setting was picked from 11 candidates as the lowest switching energy that passed at minimum, typical and maximum drive current.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/26.png" width="1320" height="660" style="width: min(100%, 68.00rem)" alt="An earlier comparison of gate-driver ICs, from the single-board study: high-side gate voltage late in the on-time, and gate rise time with 12 FETs. These circuit models use assumed parameters." loading="lazy" decoding="async" />
+          <figcaption>An earlier comparison of gate-driver ICs, from the single-board study: high-side gate voltage late in the on-time, and gate rise time with 12 FETs. These circuit models use assumed parameters.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/27.png" width="1300" height="780" style="width: min(100%, 56.67rem)" alt="Supply startup from a 54 V bus at full load. 5 V comes up first, then the 12 V gate rail and 3.3 V, with no overshoot." loading="lazy" decoding="async" />
+          <figcaption>Supply startup from a 54 V bus at full load. 5 V comes up first, then the 12 V gate rail and 3.3 V, with no overshoot.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/28.png" width="1300" height="780" style="width: min(100%, 56.67rem)" alt="Load steps at 54 V on each rail and then on all rails at once. The worst 5 V undershoot is about 160 mV." loading="lazy" decoding="async" />
+          <figcaption>Load steps at 54 V on each rail and then on all rails at once. The worst 5 V undershoot is about 160 mV.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/29.png" width="1300" height="780" style="width: min(100%, 56.67rem)" alt="Brown-out: the bus drops from 48 V to 8 V for 3 ms and returns. The 12 V gate rail sags to about 7 V and recovers. The 3.3 V and 5 V rails hold." loading="lazy" decoding="async" />
+          <figcaption>Brown-out: the bus drops from 48 V to 8 V for 3 ms and returns. The 12 V gate rail sags to about 7 V and recovers. The 3.3 V and 5 V rails hold.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/30.png" width="1300" height="780" style="width: min(100%, 56.67rem)" alt="The 3.3 V output shorted for 1 ms at 54 V and then released. The 5 V and gate rails ride through, and 3.3 V recovers." loading="lazy" decoding="async" />
+          <figcaption>The 3.3 V output shorted for 1 ms at 54 V and then released. The 5 V and gate rails ride through, and 3.3 V recovers.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="support-board" aria-labelledby="support-board-heading">
+        <h2 class="sub" id="support-board-heading">Support board</h2>
+        <div class="prose">
+          <p>One support board on each arm takes the 48 V supply. It holds the hot-swap and precharge, the bulk capacitor bank, the power and CAN chain ports, and the brake chopper. The bus-protection charts are LTspice runs with a behavioural TVS and comparator. The DRV8363 supply pin on each power board sets the limit: 85 V absolute maximum, derated to 76.5 V. A MATLAB load study of OpenArm 2.0 used 20 A continuous and 40 A peak per arm as provisional design inputs. The board still needs current and thermal testing.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/31.jpg" width="1320" height="376" style="width: min(100%, 119.36rem)" alt="KiCad 3D view of the long, narrow support board" loading="lazy" decoding="async" />
+          <figcaption>Support board, one for each arm: input hot-swap and precharge, bulk capacitors, power and CAN chain ports, and the brake chopper.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/32.png" width="1040" height="546" style="width: min(100%, 64.76rem)" alt="Hot-plug at 54 V through 1 µH of lead. Without damping, the bus at the driver rings to about 85 V, over the limit. With the damping network it settles at 54.6 V." loading="lazy" decoding="async" />
+          <figcaption>Hot-plug at 54 V through 1 µH of lead. Without damping, the bus at the driver rings to about 85 V, over the limit. With the damping network it settles at 54.6 V.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/33.png" width="1040" height="546" style="width: min(100%, 64.76rem)" alt="Regeneration at 17.5 A. With no chopper the bus reaches 86.9 V. With the brake chopper it stays between 54.7 V and 58 V." loading="lazy" decoding="async" />
+          <figcaption>Regeneration at 17.5 A. With no chopper the bus reaches 86.9 V. With the brake chopper it stays between 54.7 V and 58 V.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/34.png" width="1040" height="546" style="width: min(100%, 64.76rem)" alt="The source disconnects while a phase dumps its energy into the bus. The chopper holds the bus near its 59 V ceiling." loading="lazy" decoding="async" />
+          <figcaption>The source disconnects while a phase dumps its energy into the bus. The chopper holds the bus near its 59 V ceiling.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/35.png" width="1320" height="654" style="width: min(100%, 68.62rem)" alt="OpenArm 2.0 load study in MATLAB: holding torque per joint for 4.1 kg and 6 kg end loads, and the resulting 48 V source current. The right-hand plot is an estimate, not a rating." loading="lazy" decoding="async" />
+          <figcaption>OpenArm 2.0 load study in MATLAB: holding torque per joint for 4.1 kg and 6 kg end loads, and the resulting 48 V source current. The right-hand plot is an estimate, not a rating.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/36.png" width="1210" height="1100" style="width: min(100%, 37.40rem)" alt="Shoulder joint lifting 6 kg in PLECS, switching at 100 kHz with 100 ns dead time. The averaged model and the switching model agree." loading="lazy" decoding="async" />
+          <figcaption>Shoulder joint lifting 6 kg in PLECS, switching at 100 kHz with 100 ns dead time. The averaged model and the switching model agree.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="brake-resistor-board" aria-labelledby="brake-resistor-board-heading">
+        <h2 class="sub" id="brake-resistor-board-heading">Brake resistor board</h2>
+        <div class="prose">
+          <p>The brake resistor board is the load for the support board chopper. The Simulink model of one arm sizes it: seven actuators, the support board, the daisy chain and the brake. When the arm lowers a 6 kg load, the motors push energy back into the bus. The primary brake holds the bus at 57.2 V. If the aux supply fails, the bus-powered backup brake holds it at 61.2 V. Without a brake the bus reaches 142 V. A hand check against the LTO100 pulse curve gives a margin of about 17 times for pulses of up to 71 J. The 190 × 38 mm Rev B strip puts all four heatsinks in a row. Its cooling and the thermostat interlock still need bench testing.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/37.jpg" width="1320" height="777" style="width: min(100%, 57.76rem)" alt="KiCad 3D view of the brake resistor board with four upright heatsinks" loading="lazy" decoding="async" />
+          <figcaption>Brake resistor board, Rev B: the load for the support board&#x27;s brake chopper. Four 10 Ω resistors in parallel give 2.5 Ω, each on its own heatsink, with an 85 °C thermostat.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/38.png" width="1320" height="988" style="width: min(100%, 45.43rem)" alt="Simulink: lowering 6 kg. The plots show joint tracking, motor current, bus voltage and power, with the brake resistor taking the regenerated power." loading="lazy" decoding="async" />
+          <figcaption>Simulink: lowering 6 kg. The plots show joint tracking, motor current, bus voltage and power, with the brake resistor taking the regenerated power.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/39.png" width="1320" height="988" style="width: min(100%, 45.43rem)" alt="The same move with the aux supply lost. The backup brake channel takes over, and the bus peaks at 61.2 V." loading="lazy" decoding="async" />
+          <figcaption>The same move with the aux supply lost. The backup brake channel takes over, and the bus peaks at 61.2 V.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/40.png" width="1320" height="988" style="width: min(100%, 45.43rem)" alt="The same move with no brake: the bus reaches 142 V, far above the bank rating." loading="lazy" decoding="async" />
+          <figcaption>The same move with no brake: the bus reaches 142 V, far above the bank rating.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/41.png" width="1210" height="1100" style="width: min(100%, 37.40rem)" alt="Shoulder joint lowering 6 kg in PLECS, switching model against averaged model. The negative power is the energy regenerated into the bus." loading="lazy" decoding="async" />
+          <figcaption>Shoulder joint lowering 6 kg in PLECS, switching model against averaged model. The negative power is the energy regenerated into the bus.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="stack-connector-breakout-boards" aria-labelledby="stack-connector-breakout-boards-heading">
+        <h2 class="sub" id="stack-connector-breakout-boards-heading">Stack-connector breakout boards</h2>
+        <div class="prose">
+          <p>A Hirose DF40 connector joins each logic board to its power-stage board. It has 80 contacts at 0.4 mm pitch, so the signals cannot be probed on the stack. Two breakout boards bring each contact out to a labelled 0.1-inch header pin, for bench tests of one board at a time. The logic board plugs onto the header breakout. The receptacle breakout plugs onto a power-stage board in place of the logic board. No commercial DF40 80-pin breakout was available.</p>
+          <p>The boards have two layers. A script generates the fan-out, because an autorouter could not escape the 0.4 mm pitch. The headers are outside the edge of the power-stage boards, so no pin is above a power-stage board. Tented vias tie the two ground pours together. The KiCad rules target JLCPCB’s standard two-layer process. Fabricator review, mating checks and electrical tests are still open.</p>
+          <p>There is no ground plane under the traces, so the crosstalk between neighbouring traces depends on the edge time. The chart is a hand calculation, not a simulation. The estimate assumes slower edges from the microcontroller’s low or medium GPIO speed settings. Measure crosstalk on the assembled boards.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/42.jpg" width="1320" height="1072" style="width: min(100%, 41.87rem)" alt="KiCad 3D view of the header breakout board with two 2×20 headers" loading="lazy" decoding="async" />
+          <figcaption>Header breakout. The DF40 plug is at the right. The odd pins go to the upper 2×20 header and the even pins go to the lower header. Each pin is labelled with its DF40 pin number and signal.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/43.jpg" width="1320" height="1072" style="width: min(100%, 41.87rem)" alt="KiCad 3D view of the bottom of the receptacle breakout board" loading="lazy" decoding="async" />
+          <figcaption>Receptacle breakout, bottom side. The receptacle is at the left. The even pins go down through two staggered rows of vias below it.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/44.png" width="1300" height="750" style="width: min(100%, 58.93rem)" alt="Estimated glitch on a trace from a 3.3 V edge on its neighbour, against the edge time. On two layers the glitch is approximately 0.8 V at 1 ns and less than 0.1 V at 10 ns." loading="lazy" decoding="async" />
+          <figcaption>Estimated glitch on a trace from a 3.3 V edge on its neighbour, against the edge time. On two layers the glitch is approximately 0.8 V at 1 ns and less than 0.1 V at 10 ns.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="solved-flux-overlays-for-the-optimised-motors" aria-labelledby="solved-flux-overlays-for-the-optimised-motors-heading">
+        <h2 class="sub" id="solved-flux-overlays-for-the-optimised-motors-heading">Solved flux overlays for the optimised motors</h2>
+        <div class="prose">
+          <p>The 3D no-load solves are finished for the shoulder, upper arm, wrist and torso picks, with NdFeB and low-cogging 30-pole ferrite at each joint. The shoulder pair below shows magnetic flux density mapped onto the motor surfaces and cut faces. All eight comparisons, full painted views, field lines and end-leakage checks are on the rotor-study page. These are simulated permanent-magnet fields at zero winding current, not loaded motor or controller-board results.</p>
+        </div>
+        <p class="meta"><a href="rare-earth-free-joint-motors.html#joint-flux-overlays">All eight joint motors: solved 3D fields ↗</a></p>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/45.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Shoulder J1, NdFeB: 91 mm motor, 48 slots and 56 poles, 8 mm stack. Elmer 3D no-load flux density on every surface and cut face." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, NdFeB: 91 mm motor, 48 slots and 56 poles, 8 mm stack. Elmer 3D no-load flux density on every surface and cut face.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/humanoid-upper-body/46.png" width="1320" height="813" style="width: min(100%, 55.20rem)" alt="Shoulder J1, low-cogging ferrite spoke: 104 mm motor, 36 slots and 30 poles, 10 mm stack. The same no-load field overlay and 0 to 2.2 T colour scale as NdFeB." loading="lazy" decoding="async" />
+          <figcaption>Shoulder J1, low-cogging ferrite spoke: 104 mm motor, 36 slots and 30 poles, 10 mm stack. The same no-load field overlay and 0 to 2.2 T colour scale as NdFeB.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a><p>Motor sizing for the MABEL platform</p></li>
+<li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a><p>Rotor sensing for the joint motors</p></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a><p>Joint motor-controller designs</p></li>
+<li><a href="cntr-humanoid-arm.html">CNTR humanoid arm</a><p>Arm power distribution and electronics</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="slip-ring-test-bench.html">← Slip-ring test bench</a>
+          <a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="humanoid-upper-body.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

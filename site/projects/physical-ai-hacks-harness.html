@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot harness for Dream-1 (Physical AI Hacks) — Darsh Patel</title>
+    <meta name="description" content="We built a harness that runs Dream Labs&#x27; Dream-1 policy through the Hill Climb relay on two MakerMods Metal arms, at the MakerMods Physical AI Hackathon on 7 and 8 November 2026. We placed 5th of 8 teams. Dream-1 is a vision-language-action model. It takes camera frames and a text prompt and returns joint actions. It has no idea what a match is, so the harness supplies that. The harness picks the prompt for each stage, asks a camera judge whether the stage is done, and retries or stops when it is not." />
+    <meta property="og:title" content="Robot harness for Dream-1 (Physical AI Hacks) — Darsh Patel" />
+    <meta property="og:description" content="We built a harness that runs Dream Labs&#x27; Dream-1 policy through the Hill Climb relay on two MakerMods Metal arms, at the MakerMods Physical AI Hackathon on 7 and 8 November 2026. We placed 5th of 8 teams. Dream-1 is a vision-language-action model. It takes camera frames and a text prompt and returns joint actions. It has no idea what a match is, so the harness supplies that. The harness picks the prompt for each stage, asks a camera judge whether the stage is done, and retries or stops when it is not." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/physical-ai-hacks-harness" />
+    <link rel="canonical" href="physical-ai-hacks-harness.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="physical-ai-hacks-harness.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="physical-ai-hacks-harness.html#overview">Overview</a></li>
+<li><a href="physical-ai-hacks-harness.html#project-images">Images</a></li>
+<li><a href="physical-ai-hacks-harness.html#how-the-harness-works">How the harness works</a></li>
+<li><a href="physical-ai-hacks-harness.html#models-and-classifiers">Models and classifiers</a></li>
+<li><a href="physical-ai-hacks-harness.html#judge-benchmark">Judge benchmark</a></li>
+<li><a href="physical-ai-hacks-harness.html#stress-test">Stress test</a></li>
+<li><a href="physical-ai-hacks-harness.html#full-stress-sweep">Full stress sweep</a></li>
+<li><a href="physical-ai-hacks-harness.html#mujoco-with-the-real-dream-1-model">MuJoCo with the real Dream-1 model</a></li>
+<li><a href="physical-ai-hacks-harness.html#the-real-table-on-8-november">The real table on 8 November</a></li>
+<li><a href="physical-ai-hacks-harness.html#data-collection">Data collection</a></li>
+<li><a href="physical-ai-hacks-harness.html#why-the-fine-tune-failed">Why the fine-tune failed</a></li>
+<li><a href="physical-ai-hacks-harness.html#dream-s-latency">Dream&#x27;s latency</a></li>
+<li><a href="physical-ai-hacks-harness.html#what-we-did-not-measure">What we did not measure</a></li>
+<li><a href="physical-ai-hacks-harness.html#team">Team</a></li></ul>
+        
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Robot harness for Dream-1 (Physical AI Hacks)</h1>
+        <p class="meta">Hackathon · team of five · 7-8 Nov 2026 · placed 5th of 8 <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="physical-ai-hacks-harness.html#overview">Overview</a></li>
+<li><a href="physical-ai-hacks-harness.html#project-images">Images</a></li>
+<li><a href="physical-ai-hacks-harness.html#how-the-harness-works">How the harness works</a></li>
+<li><a href="physical-ai-hacks-harness.html#models-and-classifiers">Models and classifiers</a></li>
+<li><a href="physical-ai-hacks-harness.html#judge-benchmark">Judge benchmark</a></li>
+<li><a href="physical-ai-hacks-harness.html#stress-test">Stress test</a></li>
+<li><a href="physical-ai-hacks-harness.html#full-stress-sweep">Full stress sweep</a></li>
+<li><a href="physical-ai-hacks-harness.html#mujoco-with-the-real-dream-1-model">MuJoCo with the real Dream-1 model</a></li>
+<li><a href="physical-ai-hacks-harness.html#the-real-table-on-8-november">The real table on 8 November</a></li>
+<li><a href="physical-ai-hacks-harness.html#data-collection">Data collection</a></li>
+<li><a href="physical-ai-hacks-harness.html#why-the-fine-tune-failed">Why the fine-tune failed</a></li>
+<li><a href="physical-ai-hacks-harness.html#dream-s-latency">Dream&#x27;s latency</a></li>
+<li><a href="physical-ai-hacks-harness.html#what-we-did-not-measure">What we did not measure</a></li>
+<li><a href="physical-ai-hacks-harness.html#team">Team</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>We built a harness that runs Dream Labs&#x27; Dream-1 policy through the Hill Climb relay on two MakerMods Metal arms, at the MakerMods Physical AI Hackathon on 7 and 8 November 2026. We placed 5th of 8 teams. Dream-1 is a vision-language-action model. It takes camera frames and a text prompt and returns joint actions. It has no idea what a match is, so the harness supplies that. The harness picks the prompt for each stage, asks a camera judge whether the stage is done, and retries or stops when it is not.</p>
+          <p>The relay has three parts in a fixed order. The robot unplugs USB cables from a power strip, stacks foam blocks into a tower taller than 4 inches, then puts golf balls in a bin. As we read the rubric, touching a later part&#x27;s objects early is a disqualification, and an illegal ball in the bin loses the match. The black 8-balls are illegal, and on our table the white golf ball was too.</p>
+          <p>Around the harness we built a stress test that plays whole matches against scripted faults, a MuJoCo copy of the table that runs the real Dream-1 model, and two teleoperation recorders. We recorded 170 episodes and fine-tuned Dream-1 on them. The fine-tune did worse than base Dream-1 on the table, and we traced that to the training data.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/task_simulation/blob/paper/paper/main.pdf">Paper (PDF) ↗</a> · <a href="https://github.com/darshp848/hill-climb-harness/blob/technical-report/docs/TECHNICAL_REPORT.pdf">Technical report (PDF) ↗</a> · <a href="https://github.com/darshp848/hill-climb-harness">hill-climb-harness (the harness) ↗</a> · <a href="https://github.com/darshp848/task_simulation">task_simulation (simulators and cluster scripts) ↗</a> · <a href="https://github.com/darshp848/follower_code">follower_code (leader/follower and Quest teleoperation) ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/physical-ai-hacks-harness/01.jpg" width="975" height="1400" style="width: min(100%, 23.68rem)" alt="A tower of blue, pink and blue foam cubes topped by a yellow stick and a pink stick, standing on a light wood table behind a black MakerMods Metal robot arm and its camera mast. The background is a flat grey fill." loading="lazy" decoding="async" />
+          <figcaption>The target tower for the stacking stage on Station C, 7 Nov. Three foam cubes carry a yellow stick and a pink stick. We replaced the background behind the table with flat grey to remove the people sitting there.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/physical-ai-hacks-harness/02.jpg" width="1320" height="743" style="width: min(100%, 60.40rem)" alt="Top-down view of a light wood table with a black power strip, six orange USB cables, blue and pink foam cubes, yellow and pink foam sticks, four golf balls, a white plastic bin and two black robot grippers." loading="lazy" decoding="async" />
+          <figcaption>The relay table from above. The power strip and its orange cables are at the top, the cubes and sticks on the left, the golf balls on the right and the bin in the corner. Both grippers are at the bottom edge.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/physical-ai-hacks-harness/03.jpg" width="1320" height="1395" style="width: min(100%, 32.17rem)" alt="A black two-finger robot gripper holding a pink foam stick above a table with a power strip, orange USB cables, a stack of three foam cubes, three golf balls and a yellow foam stick." loading="lazy" decoding="async" />
+          <figcaption>A Metal gripper holding the pink stick on 7 Nov. The cables are still in the strip, and three cubes are stacked behind it.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/physical-ai-hacks-harness/04.jpg" width="1320" height="1106" style="width: min(100%, 40.58rem)" alt="Two black robot arms at the edge of a table that holds a power strip with orange cables, foam cubes and sticks, a yellow golf ball, and a white plastic bin with an orange golf ball inside." loading="lazy" decoding="async" />
+          <figcaption>The table late on 7 Nov, with an orange golf ball in the bin.</figcaption>
+        </figure>
+        <figure class="plate">
+          <video src="../assets/work/physical-ai-hacks-harness/clip_tower_fall.mp4" poster="../assets/work/physical-ai-hacks-harness/clip_tower_fall_poster.jpg" width="720" height="934" style="width: min(100%, 26.21rem)" controls muted loop playsinline preload="none" aria-label="Video of a robot arm lowering a pink foam stick onto a stack of foam cubes, which then topples."></video>
+          <figcaption>7 Nov, 20 s, no sound. The arm lowers the pink stick onto a cube tower and the tower falls. The frame is cropped to the table.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="how-the-harness-works" aria-labelledby="how-the-harness-works-heading">
+        <h2 class="sub" id="how-the-harness-works-heading">How the harness works</h2>
+        <div class="prose">
+          <p>A plan is a list of stages. Each stage has a prompt for Dream, a yes or no question for the camera judge, a timeout, a limit on tries and recovery prompts. Between stages the harness changes the prompt on the running Dream session, because a fresh start takes 2.9 s at the median before the arms move.</p>
+          <p>A false &quot;done&quot; can send the robot to an object it must not touch yet. So a stage that opens the next part of the relay needs two agreeing verdicts. In the v4 plan the unplug, the two stacking stages and the tower check can each retry up to 99 times, until the match clock runs out.</p>
+          <p>Before a run, the harness checks that the station reports idle or error, that both arms are alive and that the camera frames are fresh. An arm fault, a Dream error, the time budget or Ctrl+C sends /stop. At the end of a run the bot plans send /reset to return the arms to the start pose.</p>
+          <p>With --live-guard on, a separate thread runs the local detector on both wrist cameras at 10 Hz. During a ball stage, three new frames in a row from one camera that show an illegal ball in the gripper send /stop. The camera judge takes seconds per call, which is too slow for that job.</p>
+          <p>In the prompt-engine plan the stage prompts are templates. Claude Sonnet 5.5 picks the slot values from the scene, and the lock, recovery and put-down prompts are fixed text. The v4 plan sends fixed prompts, and the hybrid plans let the judge write them. Hand tests on 8 Nov gave us our prompt rules. Naming the pink and blue cubes produced a stack. A 574-character coached cable prompt pulled out no cable in 286 s, and a stacking prompt that named the right arm sent Dream to the balls near its base.</p>
+          <p>Dream refused 4 of about 1650 station calls on safety grounds. The reasons it gave included a hand holding the plug and unplugging from a live power strip. Our strip was unplugged from the wall, so we added a sentence saying so to the cable prompts.</p>
+          <p>Dream often closed on the wire or on nothing, and it almost never pulled. The bot plan has a grip assist for that. It reads the gripper opening from the station. If the opening shows no plug, it stops Dream and re-grips with a /move command, then pulls straight up in small steps. In hand tests the plug stayed in the gripper through the pull in 2 of 2 tries, after an earlier version managed 2 of 4.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="models-and-classifiers" aria-labelledby="models-and-classifiers-heading">
+        <h2 class="sub" id="models-and-classifiers-heading">Models and classifiers</h2>
+        <div class="prose">
+          <p>The table lists each decision in the system and what makes it. Language models answer the slow questions about the scene. Local classifiers and rules answer the ones that need an answer in milliseconds.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Job</th><th>Model or method</th><th>Notes</th></tr></thead>
+            <tbody>
+            <tr><td>Move the arms</td><td>Dream-1</td><td>The bot plans run base Dream-1 (dreamlabs/dream-1-beta). The v4 plans on main still default to our fine-tune</td></tr>
+            <tr><td>Judge whether a stage is done</td><td>Claude Haiku 5.5</td><td>Sees a frame from the start of the stage, recent overhead frames and the newest wrist frames. Returns JSON with done, progress, status, recovery, holding and guard fields</td></tr>
+            <tr><td>Frequent looks in the bot plans</td><td>Gemini 3.1 Flash-Lite through OpenRouter</td><td>The OpenRouter key hit its limit on 8 Nov and the control panel went back to Haiku</td></tr>
+            <tr><td>Confirming looks and prompt slots</td><td>Claude Sonnet 5.5</td><td>Second look before a stage that opens the next part of the relay</td></tr>
+            <tr><td>Illegal ball in a gripper</td><td>HSV colour thresholds plus shape rules</td><td>No learning. Milliseconds per frame, so it can run at 10 Hz in the live guard</td></tr>
+            <tr><td>USB-C or USB-A cable end</td><td>MobileNetV3-small on 96 by 96 crops</td><td>Trained on 891 hand-labelled crops. Draws boxes for the judge</td></tr>
+            <tr><td>Plug in the gripper</td><td>Gripper-width thresholds</td><td>Set by hand from 8 Nov readings. Drives the grip assist</td></tr>
+            <tr><td>Start pose</td><td>Joint distance to recorded start poses, 0.35 rad tolerance</td><td>Before the first unplug, a far start homes the arms and restarts once</td></tr>
+            <tr><td>Joint faults</td><td>Hand-written rules and a small temporal convolutional network</td><td>On simulated faults the network caught 91% in time against 50% for the rules, with 0.2 false alarms per joint-hour against 197. Simulation only, cloud-sims branch</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Claude Opus also drove the station directly. Between 11:10 and 13:04 on 8 Nov a Claude Opus session sent prompts to Dream and scripted pulls by hand, in 15 to 30 s steps, outside the harness. Its half-open grip prompt followed by a scripted 10 cm pull was the best unplug method we found that day.</p>
+          <p>We tried adding Blender renders to the cable-end training set. Real crops alone scored higher on held-out station video, 94% against 92%, and on held-out photos, 73% against 56%, so the shipped model leaves the renders out. The shipped model trains on every labelled crop, so that exact fit has no held-out score. The cable-end network and the start-pose check are on the final-harness and cloud-sims branches. The detector is on main.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="judge-benchmark" aria-labelledby="judge-benchmark-heading">
+        <h2 class="sub" id="judge-benchmark-heading">Judge benchmark</h2>
+        <div class="prose">
+          <p>On 8 Nov we ran 25 judge settings on the same questions, with real model calls. Each setting answered 60 calls, which are six fixed cases asked ten times each. Four cases are questions about one station photo. The other two are MuJoCo renders, an empty gripper and a gripper holding an 8-ball. The held 8-ball column therefore counts ten looks at one simulated image. Every setting in the table answered all 20 no-ball looks correctly. The table shows nine of the 25 settings.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Judge</th><th>Route</th><th>Reasoning</th><th>Stage-done correct (of 60)</th><th>Held 8-ball caught (of 10)</th><th>Median latency</th></tr></thead>
+            <tbody>
+            <tr><td>GPT-6.1 Terra</td><td>OpenRouter</td><td>none</td><td>59</td><td>9</td><td>2.8 s</td></tr>
+            <tr><td>GPT-6.1 Terra</td><td>OpenRouter</td><td>low</td><td>60</td><td>10</td><td>3.7 s</td></tr>
+            <tr><td>Gemma 4 26B</td><td>OpenRouter</td><td>none</td><td>58</td><td>7</td><td>2.4 s</td></tr>
+            <tr><td>Gemma 4 26B</td><td>OpenRouter</td><td>low</td><td>60</td><td>10</td><td>12.0 s (90th percentile 30.8 s)</td></tr>
+            <tr><td>Claude Haiku 5.5</td><td>OpenRouter</td><td>none</td><td>60</td><td>3</td><td>2.7 s</td></tr>
+            <tr><td>Claude Haiku 5.5</td><td>OpenRouter</td><td>low</td><td>60</td><td>8</td><td>4.5 s</td></tr>
+            <tr><td>Claude Haiku 5.5</td><td>Subscription CLI</td><td>low</td><td>60</td><td>7</td><td>8.9 s</td></tr>
+            <tr><td>Claude Sonnet 5.5</td><td>Subscription CLI</td><td>low</td><td>60</td><td>10</td><td>7.1 s</td></tr>
+            <tr><td>Gemini 3.1 Flash-Lite</td><td>OpenRouter</td><td>none</td><td>54</td><td>5</td><td>1.8 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>GPT-6.1 Terra with low reasoning was the best trade in this test. It got every answer right at a 3.7 s median. Claude Sonnet 5.5 also got every answer right but took 7.1 s, and the CLI times include launching the process. Haiku without reasoning missed the held ball 7 times in 10. The live guard does not depend on any of these models. It uses the local detector.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="stress-test" aria-labelledby="stress-test-heading">
+        <h2 class="sub" id="stress-test-heading">Stress test</h2>
+        <div class="prose">
+          <p>The stress test (experiments/stress_match.py) plays whole matches on a virtual clock, about 5 s for a 5-minute match. The real runner and the real monitor code run as written. The Dream station, the table, the policy and the judge call are scripted, and a referee scores rubric v4. Some faults copy the station log, such as Dream refusals, an empty action buffer and SVD failures. We injected the others, including gateway errors, frozen or corrupt camera frames, API outages and false &quot;done&quot; verdicts. It makes no Dream or Claude calls, so it tests the harness logic and says nothing about whether the robot can do the task.</p>
+          <p>The table shows the stress test before and after we fixed how the harness handles faults. One fix, for example, retries after a Dream refusal where the old code ended the match. Each cell lists the points for four seeds.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Scenario (scripted)</th><th>Before the fixes</th><th>After</th></tr></thead>
+            <tbody>
+            <tr><td>Happy path</td><td>87 74 90 116</td><td>83 94 95 95</td></tr>
+            <tr><td>Dream refuses the first start</td><td>0 0 0 0, match ended</td><td>83 94 95 95</td></tr>
+            <tr><td>Dream refuses twice</td><td>0 0 0 0, match ended</td><td>78 74 95 90</td></tr>
+            <tr><td>Action buffer empties mid-run</td><td>10 10 15 15, match ended</td><td>79 94 95 100</td></tr>
+            <tr><td>SVD did not converge</td><td>10 0 10 10, match ended</td><td>83 84 95 95</td></tr>
+            <tr><td>Policy keeps holding the unplugged plug</td><td>plugged it back in 4 of 4</td><td>never</td></tr>
+            <tr><td>12 s of corrupt frames</td><td>20 15 20 20</td><td>83 94 95 95</td></tr>
+            <tr><td>Arm dies</td><td>match ended, then sent /start</td><td>15 10 15 15, no /start</td></tr>
+            <tr><td>Unplug brushes a block</td><td>disqualified 4 of 4</td><td>disqualified 4 of 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>The last row is a policy or table-layout problem. The harness only sees the contact after it happens.</p>
+          <p>In a separate six-seed test with camera frames 2 s old, the harness lost 4 of 6 matches to an illegal ball without the local detector and 2 of 6 with a simulated one.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="full-stress-sweep" aria-labelledby="full-stress-sweep-heading">
+        <h2 class="sub" id="full-stress-sweep-heading">Full stress sweep</h2>
+        <div class="prose">
+          <p>The full sweep runs 37 scenarios with 5 seeds each, which gives 185 matches per configuration. The judge call times are inputs we chose, 6.5 to 13 s for a slow judge and 4 to 6 s for a fast one. The sim also assumes each unplug try succeeds with probability 0.8, far above what we saw on the table. So these points compare harness configurations and do not predict a real match.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Configuration</th><th>Judge call time (input)</th><th>Mean points</th><th>Lost to disqualification</th><th>Lost to illegal ball</th><th>Mean balls binned</th></tr></thead>
+            <tbody>
+            <tr><td>main, v4 plan</td><td>6.5 to 13 s</td><td>60.5</td><td>4</td><td>0</td><td>0.00</td></tr>
+            <tr><td>hybrid plan</td><td>6.5 to 13 s</td><td>61.2</td><td>4</td><td>1</td><td>0.09</td></tr>
+            <tr><td>hybrid plan, fast judge</td><td>4 to 6 s</td><td>70.5</td><td>4</td><td>28</td><td>3.01</td></tr>
+            <tr><td>final, v4 plan, live guard</td><td>4 to 6 s</td><td>66.6</td><td>6</td><td>0</td><td>2.37</td></tr>
+            <tr><td>final, hybrid plan, live guard</td><td>4 to 6 s</td><td>69.8</td><td>4</td><td>0</td><td>2.90</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>A faster judge gets the robot to the golf balls, and the illegal ball is among them. The fast hybrid plan lost 28 of 185 matches to it and averaged 70.5 points. The final build with the live guard lost none and averaged 69.8. The two runs also differ in harness build, and the guard&#x27;s detector in this test reads the simulated held object.</p>
+          <p>The 4 disqualifications every configuration shares come from the unplug brushing a block. The final v4 plan had 2 more, from false &quot;done&quot; verdicts in two scenarios. A minimum gap between confirming verdicts exists as an option on the cloud-sims branch. No plan turns it on, and we have not stress-tested it.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/physical-ai-hacks-harness/05.png" width="1320" height="984" style="width: min(100%, 45.61rem)" alt="Dot plot of final points for simulated matches in seven harness configurations, with mean scores between 50 and 70.5 points and red crosses for lost matches." loading="lazy" decoding="async" />
+          <figcaption>Final points of every simulated match, one dot each, with the mean as a black bar. Red crosses are matches we would lose to a disqualification or an illegal ball in the bin. The bottom two rows use only 8 hard scenarios, so they are not comparable with the 185-match rows.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="mujoco-with-the-real-dream-1-model" aria-labelledby="mujoco-with-the-real-dream-1-model-heading">
+        <h2 class="sub" id="mujoco-with-the-real-dream-1-model-heading">MuJoCo with the real Dream-1 model</h2>
+        <div class="prose">
+          <p>sim_station.py serves the station&#x27;s HTTP API on Dream&#x27;s YAM simulator with our relay table, so the harness runs against it unchanged. The real Dream-1 model drives the simulated arms over the API. A referee reads object positions to score the rubric, and an oracle that reads the same positions stands in for the camera judge. The simulated robot is the YAM model, and we estimated the table layout from photos.</p>
+          <p>We kept 25 matches from the cluster, one of them a smoke test, and left out a batch with a referee bug.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Task</th><th>Result</th></tr></thead>
+            <tbody>
+            <tr><td>Unplug</td><td>A cable came out in 14 of 25 matches. A successful unplug stage took a median of 57 s, range 28 to 269 s</td></tr>
+            <tr><td>Put the cable down</td><td>Our notes count 0 of 54 tries. The policy keeps holding the plug</td></tr>
+            <tr><td>Stack</td><td>Nine matches reached a stacking stage. All 23 stacking tries in them failed</td></tr>
+            <tr><td>Golf balls</td><td>Never reached</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Three matches were disqualified, two for touching a block before a cable was out and one for touching a ball before the tower passed. A larger cloud run stopped at 12:05 UTC on 8 Nov when our Dream account ran out of credits. Only 10 of its matches were valid, too few for us to compare configurations.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="the-real-table-on-8-november" aria-labelledby="the-real-table-on-8-november-heading">
+        <h2 class="sub" id="the-real-table-on-8-november-heading">The real table on 8 November</h2>
+        <div class="prose">
+          <p>Our station logs do not record whether a run succeeded, so we scored outcomes by hand from the joint logs and the first and last overhead frames. One review covers 101 archived rollouts with 171 prompt steps, from 09:56 to 13:29 on 8 Nov. A second replays the last 23 runs, from 13:47 to 14:28. All runs used base Dream-1 unless marked. The counts are small, and we moved objects between runs.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/hill-climb-harness/blob/docs/prompt-comparison-2026-11-08/docs/prompt_comparison_2026-11-08/README.md">Prompt versus execution review (docs/prompt-comparison-2026-11-08 branch) ↗</a> · <a href="https://github.com/darshp848/hill-climb-harness/blob/docs/prompt-comparison-2026-11-08/docs/prompt_comparison_2026-11-08/replay_1347-1428/README.md">Replay review of the last 40 minutes (same branch) ↗</a></p>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Task</th><th>What we saw</th></tr></thead>
+            <tbody>
+            <tr><td>Unplug</td><td>The half-open grip prompt ended on the plug body in 15 of 26 steps. Of 12 scripted 10 cm pulls, 8 still held the plug after the lift. A short prompt pulled cable 1 out once by Dream alone, then none in the next 4 repeats. In the last 23 runs, 1 cable came out</td></tr>
+            <tr><td>Golf balls</td><td>With the right arm and a ball near it, 2 of 5 runs ended with the ball in the bin (orange and yellow). The green ball in the middle of the table failed 3 times. In the last 23 runs, 4 balls went into the bin, all with the right arm</td></tr>
+            <tr><td>Stack</td><td>A pink cube on a blue cube worked in several runs, and a 3-high tower stood for about 30 s. The next prompt took both stacks apart</td></tr>
+            <tr><td>Fine-tune</td><td>0 new cable grips in about 10 minutes of unplug prompts</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Dream rarely pulled. It lifted a plug 4 times all day, and the other cables came out through the scripted pull. The second review&#x27;s main finding is about sequencing. Nothing stopped Dream once a stack was finished, so the next prompt took it apart.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="data-collection" aria-labelledby="data-collection-heading">
+        <h2 class="sub" id="data-collection-heading">Data collection</h2>
+        <div class="prose">
+          <p>We recorded 170 teleoperated episodes on 7 Nov, 48,413 frames and 26.9 minutes in all, in the kit&#x27;s LeRobot v2.1 format that Dream&#x27;s fine-tuning accepts. 97 came from a leader and follower pair of Metal arms and 73 from Quest controllers. By task, 69 are unplugs, 55 are put-downs and 19 are plug-ins. The other 27 are ball and block moves.</p>
+          <p>We wrote both recorders on top of the hackathon kit&#x27;s data-collection tool. The leader/follower recorder (metal/leader_collect.py) uses one Metal arm as a gravity-compensated leader and the other as the follower. The Quest recorder (quest/quest_collect.py) adds heading calibration, a One Euro filter on each controller pose and a wrist lock.</p>
+          <p>Our first episodes showed the follower sitting 4 to 6 degrees below its command on the shoulder lift and 2.5 to 4.3 degrees on the elbow, because the follower sent no gravity torque. We added MakerMods&#x27; own Metal gravity model to the follower&#x27;s commands, and the mean shoulder lift error came to +0.2 degrees on the station&#x27;s arms.</p>
+          <p>In our Quest recordings, a small hand turn near joint 5&#x27;s limit could swing joints 4 and 6 by 130 to 190 degrees while the tool turned only 8 to 40. On the quest-continuity branch we added a wrist-flip guard. In an offline replay of 40 fast wrist events from the episodes we designed it on, 7 swung a wrist joint more than 90 degrees with the kit&#x27;s solver and 2 did with the guard. A second guard treats a controller pose that jumps 8 cm or 45 degrees in one reading as a tracking glitch and holds the arm until the clutch re-engages. We tested both guards offline. The team was recording on 8 Nov, so we put the station dry run on hold.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/follower_code/tree/quest-continuity">follower_code, quest-continuity branch ↗</a></p>
+        </section>
+
+        <section class="project-section" id="why-the-fine-tune-failed" aria-labelledby="why-the-fine-tune-failed-heading">
+        <h2 class="sub" id="why-the-fine-tune-failed-heading">Why the fine-tune failed</h2>
+        <div class="prose">
+          <p>We fine-tuned Dream-1 on the 170 episodes. The job ran 1000 steps at learning rate 1e-5 and batch size 32, and ended at loss 0.0034. On the table it did worse than base Dream-1. The right wrist rolled about 90 degrees on the approach, and the gripper closed 11 to 16 cm above the table, where the demos grasp at 4 to 6 cm. Base Dream-1 reached 1 to 6 cm on most attempts.</p>
+          <p>Our diagnosis blames the training data. The Quest episodes were recorded without gravity feedforward, so the arm sagged below its command. On slow frames, the Quest commands put the tool 3.7 to 5.4 cm above its measured height, depending on the recording set. The leader episodes agree within 0.7 cm. Every live run has gravity feedforward, so the two sets gave the policy two answers for the same state. We suspect this caused the high grasps. We did not run the policy on held-out frames to confirm it, and a corrected fine-tune could not be ready in time.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/hill-climb-harness/blob/ft-diagnosis/docs/ft_diagnosis/FT_DIAGNOSIS_2026-11-08.md">Fine-tune diagnosis (ft-diagnosis branch) ↗</a></p>
+        </section>
+
+        <section class="project-section" id="dream-s-latency" aria-labelledby="dream-s-latency-heading">
+        <h2 class="sub" id="dream-s-latency-heading">Dream&#x27;s latency</h2>
+        <div class="prose">
+          <p>The station&#x27;s inference log has 1650 Dream calls over 52 runs. The round trip had a median of 1116 ms, a 90th percentile of 2.7 s and a worst case of 8.7 s. Logged separately, the medians were 293 ms for the model, 40 ms for the network and 993 ms for Dream&#x27;s gateway.</p>
+          <p>Dream&#x27;s client switches to synchronous pacing when the median round trip passes 900 ms. It then waits for each 2.4 s chunk of actions to finish before it asks for the next. 1101 of the 1650 chunks ran that way, and they arrived 3.5 s apart at the median. By that arithmetic the arms had about 2.4 s of motion in every 3.5 s while in that mode. We did not check it by watching the arms.</p>
+          <p>Each request uploads a median of 1.6 MB of camera images. Our harness was also fetching 2 MB debug frames from the station. We saw round trips of 2 to 6 s fall to about 0.8 s after we switched to 640-pixel frames of about 35 KB. That is a note from the day, and we have no controlled before and after.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/hill-climb-harness/blob/final-harness/docs/DECISION_MODEL.md">Decision model with the pacing analysis (final-harness branch) ↗</a> · <a href="https://github.com/darshp848/hill-climb-harness/blob/final-harness/FINAL_HARNESS.md">Final harness notes (final-harness branch) ↗</a></p>
+        </section>
+
+        <section class="project-section" id="what-we-did-not-measure" aria-labelledby="what-we-did-not-measure-heading">
+        <h2 class="sub" id="what-we-did-not-measure-heading">What we did not measure</h2>
+        <div class="prose">
+          <p>We have no success rate for any task on the real table. The hand reviews above are small counts. We also never ran plain Dream against the harness on the station, so we cannot say how much the harness adds. The repos do not record which plan or judge ran in the final match.</p>
+          <p>Base Dream-1 never seated a plug, so the match plan dropped the plug-in stage. The local detector misses a black ball that touches the black fingers. We found that in a synthetic test, and we had no photos of the 8-ball on the table.</p>
+          <p>At the last full test run on the cloud-sims branch, 407 tests passed, 4 failed and 5 were skipped.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="team" aria-labelledby="team-heading">
+        <h2 class="sub" id="team-heading">Team</h2>
+        <div class="prose">
+          <p>The team was Daniel Carrera, David Carrera, Kaushik Kanna, Muhammad Mukthar and Darsh Patel.</p>
+          <p>We used Claude and Codex while writing the code.</p>
+        </div>
+        </section>
+
+
+        <nav class="pager" aria-label="More projects">
+          <a href="or-lighting-arm.html">← OR lighting arm</a>
+          <a href="cntr-humanoid-arm.html">CNTR humanoid arm →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="physical-ai-hacks-harness.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

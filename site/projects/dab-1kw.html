@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1 kW dual active bridge — Darsh Patel</title>
+    <meta name="description" content="This project designed and simulated a 1 kW bidirectional dual active bridge for a 13-series battery pack. The schematic passes ERC and the layout passes DRC. The project was closed before fabrication or hardware tests." />
+    <meta property="og:title" content="1 kW dual active bridge — Darsh Patel" />
+    <meta property="og:description" content="This project designed and simulated a 1 kW bidirectional dual active bridge for a 13-series battery pack. The schematic passes ERC and the layout passes DRC. The project was closed before fabrication or hardware tests." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/dab-1kw" />
+    <link rel="canonical" href="dab-1kw.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="dab-1kw.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="dab-1kw.html#overview">Overview</a></li>
+<li><a href="dab-1kw.html#project-images">Images</a></li>
+<li><a href="dab-1kw.html#magnetics-and-power-path">Magnetics and power path</a></li>
+<li><a href="dab-1kw.html#sensing-and-protection">Sensing and protection</a></li>
+<li><a href="dab-1kw.html#simulation-results">Simulation results</a></li>
+<li><a href="dab-1kw.html#open-items-when-the-work-stopped">Open items when the work stopped</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="isolated-gate-driver.html">Isolated gate drive board</a></li>
+<li><a href="breadboard-4sbb.html">Breadboard four-switch buck-boost converter</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">1 kW dual active bridge</h1>
+        <p class="meta">Personal · KiCad · closed during design, not fabricated <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span><span class="ai-badge" title="Feasibility study">Feasibility study</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="dab-1kw.html#overview">Overview</a></li>
+<li><a href="dab-1kw.html#project-images">Images</a></li>
+<li><a href="dab-1kw.html#magnetics-and-power-path">Magnetics and power path</a></li>
+<li><a href="dab-1kw.html#sensing-and-protection">Sensing and protection</a></li>
+<li><a href="dab-1kw.html#simulation-results">Simulation results</a></li>
+<li><a href="dab-1kw.html#open-items-when-the-work-stopped">Open items when the work stopped</a></li>
+<li><a href="dab-1kw.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This project designed and simulated a 1 kW bidirectional dual active bridge for a 13-series battery pack. The schematic passes ERC and the layout passes DRC. The project was closed before fabrication or hardware tests.</p>
+          <p>The design switches at 100 kHz between a 48 V source and a 39 to 54.6 V battery. Each full bridge uses four Infineon IPT015N10N5 100 V MOSFETs. A 1:1 transformer and two series Coilcraft SER2011 inductors connect the bridges. Two Rev D isolated gate-drive boards drive the MOSFETs.</p>
+          <p>The four-layer board is 260 × 180 mm and 1.6 mm thick, with 2 oz outer copper and 1 oz inner copper. The simulation results and unfinished checks are listed below.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/dab-1kw/01.jpg" width="1320" height="945" style="width: min(100%, 47.49rem)" alt="3D view in KiCad. The transformer and its clamp are at the center. Each side has a bank of film capacitors and a battery connector. The two full bridges are along the back edge." loading="lazy" decoding="async" />
+          <figcaption>3D view in KiCad. The transformer and its clamp are at the center. Each side has a bank of film capacitors and a battery connector. The two full bridges are along the back edge.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/dab-1kw/02.jpg" width="1320" height="854" style="width: min(100%, 52.55rem)" alt="Top view. The 48 V side is on the left, and the battery side is on the right. The two link inductors are above the transformer. The shutdown and trip logic is along the top edge." loading="lazy" decoding="async" />
+          <figcaption>Top view. The 48 V side is on the left, and the battery side is on the right. The two link inductors are above the transformer. The shutdown and trip logic is along the top edge.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="magnetics-and-power-path" aria-labelledby="magnetics-and-power-path-heading">
+        <h2 class="sub" id="magnetics-and-power-path-heading">Magnetics and power path</h2>
+        <div class="prose">
+          <p>The transformer has 6 turns on each side. The winding is 0.007 in copper foil on a TDK PQ50/50 core of N87 material, with no air gap. Kapton film insulates the winding: 25 µm between layers, and two layers of 125 µm between the primary and the secondary.</p>
+          <p>Each SER2011 inductor is 0.60 µH ±20%, with a saturation current of 90 A. The total link inductance, with the transformer leakage, is 1.10 µH to 1.60 µH. Each port has four 47 µF, 100 V film capacitors and an XT90 connector. The design uses external 40 A, 70 V DC fuses.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="sensing-and-protection" aria-labelledby="sensing-and-protection-heading">
+        <h2 class="sub" id="sensing-and-protection-heading">Sensing and protection</h2>
+        <div class="prose">
+          <p>Each port has a 1 mΩ shunt resistor and an INA240A1 amplifier with a gain of 20. A 1:100 current transformer in the link supplies a latched comparator. At a nominal 49.85 A, the comparator trips and pulls all the gates low. Each isolated domain has its own 3.3 V regulator.</p>
+          <p>Each Rev D gate-driver board has six UCC5310 drivers, 10 Ω gate resistors and isolated DC-DC modules. The gate-drive voltage is 15 V. The dead time is not set: a 200 ns dead time failed the simulation check.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="simulation-results" aria-labelledby="simulation-results-heading">
+        <h2 class="sub" id="simulation-results-heading">Simulation results</h2>
+        <div class="prose">
+          <p>The converter was simulated in PLECS at 1 kW. The sweep used battery voltages of 39 V, 42 V, 48 V and 54.6 V, and link inductances of 1.10 µH, 1.35 µH and 1.60 µH.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Result (worst case of the sweep)</th><th>Value</th></tr></thead>
+            <tbody>
+            <tr><td>Link current</td><td>28.554 A RMS, 43.680 A peak</td></tr>
+            <tr><td>Input capacitor current</td><td>19.308 A RMS</td></tr>
+            <tr><td>Output capacitor current</td><td>12.942 A RMS</td></tr>
+            <tr><td>MOSFET conduction loss, both bridges</td><td>4.894 W at 1.5 mΩ, 10.762 W at 3.3 mΩ (hot)</td></tr>
+            <tr><td>Heatsink requirement</td><td>6.9 K/W or less, for a 125 °C junction at 50 °C ambient</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>At all 960 switching edges, the current had the correct direction for zero-voltage switching (ZVS). This result does not prove ZVS. The switching loss and the efficiency were not calculated.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/dab-1kw/03.png" width="1320" height="957" style="width: min(100%, 46.90rem)" alt="Two switching periods from PLECS at 48 V in, 48 V out, 1 kW and 1.35 µH. The top plot shows the two bridge voltages. The secondary bridge lags the primary bridge by a phase shift of 24.4°. The bottom plot shows the link current, with a peak of 24.36 A and an RMS value of 22.97 A." loading="lazy" decoding="async" />
+          <figcaption>Two switching periods from PLECS at 48 V in, 48 V out, 1 kW and 1.35 µH. The top plot shows the two bridge voltages. The secondary bridge lags the primary bridge by a phase shift of 24.4°. The bottom plot shows the link current, with a peak of 24.36 A and an RMS value of 22.97 A.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/dab-1kw/04.png" width="1320" height="594" style="width: min(100%, 75.56rem)" alt="Link current at 1 kW against the battery voltage, for the three link inductances. The left plot shows the RMS current, and the right plot shows the peak current. The highest currents are at 39 V. The lowest currents are at 48 V, where the two bridge voltages are equal." loading="lazy" decoding="async" />
+          <figcaption>Link current at 1 kW against the battery voltage, for the three link inductances. The left plot shows the RMS current, and the right plot shows the peak current. The highest currents are at 39 V. The lowest currents are at 48 V, where the two bridge voltages are equal.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="open-items-when-the-work-stopped" aria-labelledby="open-items-when-the-work-stopped-heading">
+        <h2 class="sub" id="open-items-when-the-work-stopped-heading">Open items when the work stopped</h2>
+        <div class="prose">
+          <p>These items were not complete: the extraction of the switching-loop inductance, the current and thermal checks, the cooling design and the heatsink mounting holes. The test points, the indicator LEDs, the port disconnect switches and the final fabrication files were also not complete. A layout review on 8 October 2026 found signal and power traces in the two inner ground planes.</p>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="isolated-gate-driver.html">Isolated gate drive board</a><p>Rev D gate drive used in the converter design</p></li>
+<li><a href="breadboard-4sbb.html">Breadboard four-switch buck-boost converter</a><p>Bidirectional converter designs</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="ea-pad-epm.html">← Electroadhesive pad and electropermanent magnet for satellite capture</a>
+          <a href="sic-inverter.html">3-phase SiC inverter + gate drive →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="dab-1kw.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

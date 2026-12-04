@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>48 V GaN inverter — Darsh Patel</title>
+    <meta name="description" content="I completed the schematic for a 48 V three-phase GaN inverter, then stopped during the Rev A layout. The board was not fabricated or bench-tested." />
+    <meta property="og:title" content="48 V GaN inverter — Darsh Patel" />
+    <meta property="og:description" content="I completed the schematic for a 48 V three-phase GaN inverter, then stopped during the Rev A layout. The board was not fabricated or bench-tested." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/inverter48" />
+    <link rel="canonical" href="inverter48.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="inverter48.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="inverter48.html#overview">Overview</a></li>
+<li><a href="inverter48.html#project-images">Images</a></li>
+<li><a href="inverter48.html#power-stage-and-gate-drive">Power stage and gate drive</a></li>
+<li><a href="inverter48.html#sensing-and-protection">Sensing and protection</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="sic-inverter.html">3-phase SiC inverter + gate drive</a></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">48 V GaN inverter</h1>
+        <p class="meta">Personal · Altium · closed during layout, not fabricated</p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="inverter48.html#overview">Overview</a></li>
+<li><a href="inverter48.html#project-images">Images</a></li>
+<li><a href="inverter48.html#power-stage-and-gate-drive">Power stage and gate drive</a></li>
+<li><a href="inverter48.html#sensing-and-protection">Sensing and protection</a></li>
+<li><a href="inverter48.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>I completed the schematic for a 48 V three-phase GaN inverter, then stopped during the Rev A layout. The board was not fabricated or bench-tested.</p>
+          <p>The design takes 36 to 60 V and switches at 100 kHz under an STM32G474RET6 controller. The schematic has 238 components on a planned four-layer, 4 × 4 in board.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/inverter48/01.png" width="967" height="975" style="width: min(100%, 33.72rem)" alt="Rev A layout, top view. The three half-bridges are on the left side. The STM32G474 is at the upper right." loading="lazy" decoding="async" />
+          <figcaption>Rev A layout, top view. The three half-bridges are on the left side. The STM32G474 is at the upper right.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="power-stage-and-gate-drive" aria-labelledby="power-stage-and-gate-drive-heading">
+        <h2 class="sub" id="power-stage-and-gate-drive-heading">Power stage and gate drive</h2>
+        <div class="prose">
+          <p>Each phase is a half-bridge of two Infineon IGC033S10S1 100 V CoolGaN FETs. One onsemi NCP51810 gate driver drives each half-bridge. The driver supply is 12 V, and the logic supply is 5 V. Each driver uses a bootstrap supply for the high-side FET.</p>
+          <p>I set the values below for the first power-up. The final dead time and gate resistor values were to come from double-pulse tests.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Item</th><th>Value</th></tr></thead>
+            <tbody>
+            <tr><td>Gate resistors</td><td>2.2 Ω source, 1.0 Ω sink</td></tr>
+            <tr><td>Gate pull-down resistors</td><td>10 kΩ</td></tr>
+            <tr><td>Dead-time resistor</td><td>30.1 kΩ (approximately 30 ns hardware minimum)</td></tr>
+            <tr><td>Bootstrap diode</td><td>MBRS4201T3G, 200 V Schottky, with 4.7 Ω in series</td></tr>
+            <tr><td>Bootstrap capacitor</td><td>220 nF</td></tr>
+            <tr><td>Snubber on each phase</td><td>4.7 Ω and 1 nF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>I compared three snubber options in a Simulink model of one phase leg, with a loop inductance of 5 nH, 10 nH and 20 nH. With the 4.7 Ω, 1 nF snubber, the switch-node peaks are 92.49 V, 91.72 V and 93.75 V. A 2.2 Ω, 330 pF snubber gives 110.38 V to 114.94 V. Without a snubber, the peaks are 120.31 V to 121.22 V. Only the 4.7 Ω, 1 nF snubber stays below the 95 V target. These inductance values are estimates. They do not come from the layout.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/inverter48/02.png" width="1320" height="732" style="width: min(100%, 61.31rem)" alt="Peak switch-node voltage against the loop inductance for the three snubber options, from the Simulink model. The dashed line is the 95 V target, and the dotted line is the 100 V FET rating. I plotted the values from the table in the design report." loading="lazy" decoding="async" />
+          <figcaption>Peak switch-node voltage against the loop inductance for the three snubber options, from the Simulink model. The dashed line is the 95 V target, and the dotted line is the 100 V FET rating. I plotted the values from the table in the design report.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="sensing-and-protection" aria-labelledby="sensing-and-protection-heading">
+        <h2 class="sub" id="sensing-and-protection-heading">Sensing and protection</h2>
+        <div class="prose">
+          <p>The current sense uses 10 mΩ four-terminal shunt resistors and INA240A1 amplifiers with a gain of 20. The sense range is ±5 A. TLV9024 comparators trip at ±6 A of phase current and at 68 V on the bus. A trip sets a fault latch. The latch output goes to the TIM1 break input of the STM32, and the bridge stops with no firmware action. In a simulation with an estimated delay model, the bridge stops 1.20 µs after the fault.</p>
+          <p>A 3 A fuse, an SMCJ64A TVS diode and an LM74700 ideal-diode controller protect the input. A 47 kΩ resistor discharges the bus from 60 V to 5 V in approximately 18 s. Rev A has no hot-swap stage, because the LM5060 controller had no stock. At 36 V input, the continuous output is limited to 22 V RMS line to line.</p>
+          <p>A thermal estimate gives approximately 1.7 W of total bridge loss. At 40 °C ambient, the junction temperature is approximately 60 °C. This estimate uses an assumed switching energy of 5 µJ and a thermal resistance of 40 °C/W. It is not a measured value.</p>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="sic-inverter.html">3-phase SiC inverter + gate drive</a><p>Three-phase inverter designs</p></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a><p>STM32 motor-controller boards</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="adc-fmc-board.html">← Two-channel 125 MSPS ADC board</a>
+          <a href="ev-battery-thermal-control.html">EV battery thermal management control →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="inverter48.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

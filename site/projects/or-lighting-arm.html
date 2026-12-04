@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OR lighting arm — Darsh Patel</title>
+    <meta name="description" content="An operating-room lighting arm built at TAMUhack 2026 with Apoorv Agrawal, Sean Aiuvalasit and Molly Gray. It&#x27;s a 2-DoF SCARA arm, run by an ESP32, that follows a hand using computer vision." />
+    <meta property="og:title" content="OR lighting arm — Darsh Patel" />
+    <meta property="og:description" content="An operating-room lighting arm built at TAMUhack 2026 with Apoorv Agrawal, Sean Aiuvalasit and Molly Gray. It&#x27;s a 2-DoF SCARA arm, run by an ESP32, that follows a hand using computer vision." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/or-lighting-arm" />
+    <link rel="canonical" href="or-lighting-arm.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="or-lighting-arm.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="or-lighting-arm.html#overview">Overview</a></li>
+<li><a href="or-lighting-arm.html#project-images">Images</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="cntr-humanoid-arm.html">CNTR humanoid arm</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">OR lighting arm</h1>
+        <p class="meta"><a href="https://tamuhack.org/">TAMUhack</a> · Hackathon · team of four</p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="or-lighting-arm.html#overview">Overview</a></li>
+<li><a href="or-lighting-arm.html#project-images">Images</a></li>
+<li><a href="or-lighting-arm.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>An operating-room lighting arm built at TAMUhack 2026 with Apoorv Agrawal, Sean Aiuvalasit and Molly Gray. It&#x27;s a 2-DoF SCARA arm, run by an ESP32, that follows a hand using computer vision.</p>
+          <p>I designed the whole arm assembly in Onshape, with tolerances set for quick printing. I also built the power distribution: a 24 V input split into 3.3, 5, 6.8 and 12 V rails feeding three DM556 stepper drivers. And I wrote a C++ step-pulse library to drive the steppers smoothly.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/Apoorv240/TAMU-Hack-2026">code ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/or-lighting-arm/01.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="The built SCARA arm with its stepper drivers and power distribution wired up in the box behind it." loading="lazy" decoding="async" />
+          <figcaption>The built SCARA arm with its stepper drivers and power distribution wired up in the box behind it.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/or-lighting-arm/02.jpg" width="690" height="490" style="width: min(100%, 47.88rem)" alt="Running at TAMUhack, with the camera feed for hand tracking on the laptop." loading="lazy" decoding="async" />
+          <figcaption>Running at TAMUhack, with the camera feed for hand tracking on the laptop.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/or-lighting-arm/03.jpg" width="800" height="618" style="width: min(100%, 44.01rem)" alt="The arm assembly in Onshape: two links on a printed base that holds the steppers." loading="lazy" decoding="async" />
+          <figcaption>The arm assembly in Onshape: two links on a printed base that holds the steppers.</figcaption>
+        </figure>
+        </div>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="cntr-humanoid-arm.html">CNTR humanoid arm</a><p>Arm electronics and embedded firmware</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="inductive-rotor-sensor.html">← Inductive PCB rotor position sensor</a>
+          <a href="physical-ai-hacks-harness.html">Robot harness for Dream-1 (Physical AI Hacks) →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="or-lighting-arm.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

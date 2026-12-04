@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>60 V BLDC motor controller — Darsh Patel</title>
+    <meta name="description" content="This is a 55 mm round, six-layer motor-controller board for 60 V brushless servo motors. It keeps the MAB Robotics MD80 v3.0 outline, mounting holes, Micro-Fit connectors and encoder position, so it fits where an MD80 does. It is sized for the CubeMars AK-series actuators on SOMTECH&#x27;s MIRAGE rover: AK10-9, AK70-10, AK70-9 and AK60-6. The ratings are a 60 V maximum bus, 20 A continuous and 80 A for 2 s." />
+    <meta property="og:title" content="60 V BLDC motor controller — Darsh Patel" />
+    <meta property="og:description" content="This is a 55 mm round, six-layer motor-controller board for 60 V brushless servo motors. It keeps the MAB Robotics MD80 v3.0 outline, mounting holes, Micro-Fit connectors and encoder position, so it fits where an MD80 does. It is sized for the CubeMars AK-series actuators on SOMTECH&#x27;s MIRAGE rover: AK10-9, AK70-10, AK70-9 and AK60-6. The ratings are a 60 V maximum bus, 20 A continuous and 80 A for 2 s." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/bldc-controller-60v" />
+    <link rel="canonical" href="bldc-controller-60v.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="bldc-controller-60v.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="bldc-controller-60v.html#overview">Overview</a></li>
+<li><a href="bldc-controller-60v.html#project-images">Images</a></li>
+<li><a href="bldc-controller-60v.html#hardware">Hardware</a></li>
+<li><a href="bldc-controller-60v.html#layout">Layout</a></li>
+<li><a href="bldc-controller-60v.html#switching-loop-and-gate-drive">Switching loop and gate drive</a></li>
+<li><a href="bldc-controller-60v.html#dc-bus-and-pwm-frequency">DC bus and PWM frequency</a></li>
+<li><a href="bldc-controller-60v.html#what-is-not-done">What is not done</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a></li>
+<li><a href="nn-motor-control.html">Neural-network motor control: PMSM and EESM</a></li>
+<li><a href="humanoid-upper-body.html">Humanoid upper body</a></li>
+<li><a href="inverter48.html">48 V GaN inverter</a></li>
+<li><a href="adc-fmc-board.html">Two-channel 125 MSPS ADC board</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">60 V BLDC motor controller</h1>
+        <p class="meta"><a href="https://somtech.mx/urc">SOMTECH</a> · Rover actuators · KiCad 10 · 6-layer · routed and simulated, not fabricated <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="bldc-controller-60v.html#overview">Overview</a></li>
+<li><a href="bldc-controller-60v.html#project-images">Images</a></li>
+<li><a href="bldc-controller-60v.html#hardware">Hardware</a></li>
+<li><a href="bldc-controller-60v.html#layout">Layout</a></li>
+<li><a href="bldc-controller-60v.html#switching-loop-and-gate-drive">Switching loop and gate drive</a></li>
+<li><a href="bldc-controller-60v.html#dc-bus-and-pwm-frequency">DC bus and PWM frequency</a></li>
+<li><a href="bldc-controller-60v.html#what-is-not-done">What is not done</a></li>
+<li><a href="bldc-controller-60v.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This is a 55 mm round, six-layer motor-controller board for 60 V brushless servo motors. It keeps the MAB Robotics MD80 v3.0 outline, mounting holes, Micro-Fit connectors and encoder position, so it fits where an MD80 does. It is sized for the CubeMars AK-series actuators on SOMTECH&#x27;s MIRAGE rover: AK10-9, AK70-10, AK70-9 and AK60-6. The ratings are a 60 V maximum bus, 20 A continuous and 80 A for 2 s.</p>
+          <p>Rev C is routed by hand from a Python board script, with the parts placed as on the MD80. Its design checks pass, and the switching loop, gate drive and PWM frequency were simulated from the routed copper. The board has not been fabricated, the firmware has not been written, and nothing on this page has been measured.</p>
+          <p>The sections below give the hardware, the layout, and the switching and DC-bus studies that set the gate-drive strength and the PWM frequency. Each result says how it was checked and what it leaves out.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/bldc-controller-60v">Design files, scripts and reports (GitHub) ↗</a> · <a href="https://github.com/darshp848/bldc-controller-60v/blob/rev-c-hand-route/docs/simulation.md">Simulation report ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/bldc-controller-60v/01.jpg" width="1320" height="1027" style="width: min(100%, 43.70rem)" alt="Rev C in KiCad 3D. The six 100 V MOSFETs and two shunts sit along the bottom edge, the DRV8353 gate driver at centre left, the STM32G474 at centre right and the 12 V buck at top left. A few packages without a KiCad 10 model are drawn with same-size generic models; the two PicoBlade connectors are shown as pads only." loading="lazy" decoding="async" />
+          <figcaption>Rev C in KiCad 3D. The six 100 V MOSFETs and two shunts sit along the bottom edge, the DRV8353 gate driver at centre left, the STM32G474 at centre right and the 12 V buck at top left. A few packages without a KiCad 10 model are drawn with same-size generic models; the two PicoBlade connectors are shown as pads only.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/bldc-controller-60v/02.jpg" width="1320" height="1320" style="width: min(100%, 34.00rem)" alt="Top side, rev C." loading="lazy" decoding="async" />
+          <figcaption>Top side, rev C.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/bldc-controller-60v/03.jpg" width="1320" height="1320" style="width: min(100%, 34.00rem)" alt="Bottom side: the 1206 DC-link capacitor rows across the lower half, the AS5047P encoder at the centre, and the CAN, RS-422 and 5 V supply parts around them." loading="lazy" decoding="async" />
+          <figcaption>Bottom side: the 1206 DC-link capacitor rows across the lower half, the AS5047P encoder at the centre, and the CAN, RS-422 and 5 V supply parts around them.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="hardware" aria-labelledby="hardware-heading">
+        <h2 class="sub" id="hardware-heading">Hardware</h2>
+        <div class="prose">
+          <p>The MOSFETs, driver and DC-link parts are rated 100 V, so a 60 V bus keeps a margin for switching overshoot. The 12 V rail feeds the gate driver, so its losses do not scale with the bus voltage.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Function</th><th>Part</th><th>Notes</th></tr></thead>
+            <tbody>
+            <tr><td>Bus and current</td><td>60 V max, 48 V nominal</td><td>20 A continuous, 80 A for 2 s, 10 A RMS at the connector</td></tr>
+            <tr><td>Power stage</td><td>6 × Infineon ISC022N10NM6</td><td>100 V, 2.24 mΩ max, SuperSO8 5 × 6 mm</td></tr>
+            <tr><td>Gate driver</td><td>TI DRV8353SRTA</td><td>100 V, SPI-set gate current (IDRIVE), three current-sense amplifiers</td></tr>
+            <tr><td>Current sensing</td><td>2 × 0.5 mΩ Kelvin shunts</td><td>Phases A and C; phase B is inferred</td></tr>
+            <tr><td>Controller</td><td>STM32G474</td><td>Field-oriented control, CAN-FD at up to 8 Mbit/s</td></tr>
+            <tr><td>Rotor angle</td><td>ams AS5047P</td><td>14-bit, on-axis, the MD80&#x27;s magnet gap</td></tr>
+            <tr><td>DC link</td><td>24 × 2.2 µF 100 V X7S 1206</td><td>About 19 µF at 48 V bias (TDK data)</td></tr>
+            <tr><td>Supplies</td><td>LM5164 12 V buck at 1 MHz, TPS62163 5 V, TLV75533 3.3 V</td><td>22 µH Würth MAPI-4020 inductor, saturates at 2.45 A</td></tr>
+            <tr><td>Board</td><td>55 mm round, 6 layers</td><td>2 oz outer and VBUS layers, 1 oz inner; MD80 height limits 4.0 mm top, 2.3 mm bottom</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="layout" aria-labelledby="layout-heading">
+        <h2 class="sub" id="layout-heading">Layout</h2>
+        <div class="prose">
+          <p>The power copper is pours, and power changes layers through via rows at 1.5 mm pitch. That leaves ground-plane webs under the half-bridges.</p>
+          <p>Layer use:</p>
+          <ul>
+            <li>Top: parts, power pours and a ground fill.</li>
+            <li>Inner 1: solid ground.</li>
+            <li>Inners 2 and 3: signals over ground fill.</li>
+            <li>Inner 4: a VBUS plane and parallel phase copper.</li>
+            <li>Bottom: parts and ground.</li>
+          </ul>
+          <p>Every trace and via is placed by the board script; there was no autorouter. KiCad&#x27;s design-rule check reports 0 unconnected nets and 0 schematic mismatches. Its one error is a courtyard overlap that the MD80&#x27;s own layout also has.</p>
+          <p>Further checks pass:</p>
+          <ul>
+            <li>Copper-width neck checks hold 3 mm on every power path.</li>
+            <li>Every 60 V net stays 0.5 mm from the board edge.</li>
+            <li>No other copper sits under the screw heads.</li>
+          </ul>
+          <p>Three independent reviews matched all 551 pads to the schematic. The fixes they led to:</p>
+          <ul>
+            <li>A 22 Ω / 2.2 µF filter keeps the driver&#x27;s VDRAIN pin under its 2 V/µs slew limit.</li>
+            <li>The green LED now sinks into the microcontroller pin instead of sourcing from it.</li>
+            <li>The copper stack-up is written into the board file.</li>
+            <li>The 12 V buck&#x27;s inductor was swapped for one that does not saturate at the regulator&#x27;s current limit.</li>
+          </ul>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/bldc-controller-60v/04.png" width="1320" height="660" style="width: min(100%, 68.00rem)" alt="Phase A commutation loop as modelled in FastHenry: the board&#x27;s own copper rasterised on every layer (red VBUS, blue phase, green low-side return, grey ground), with every via and the MOSFET, shunt and capacitor straps (black crosses). The star marks the port in the low-side MOSFET." loading="lazy" decoding="async" />
+          <figcaption>Phase A commutation loop as modelled in FastHenry: the board&#x27;s own copper rasterised on every layer (red VBUS, blue phase, green low-side return, grey ground), with every via and the MOSFET, shunt and capacitor straps (black crosses). The star marks the port in the low-side MOSFET.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="switching-loop-and-gate-drive" aria-labelledby="switching-loop-and-gate-drive-heading">
+        <h2 class="sub" id="switching-loop-and-gate-drive-heading">Switching loop and gate drive</h2>
+        <div class="prose">
+          <p>Overshoot is set by the commutation-loop inductance and by how fast the edges are driven. The model is extracted from the routed copper, not drawn by hand. That model was checked against two references:</p>
+          <ul>
+            <li>the textbook parallel-plate case, converging to within 1 % of the exact result;</li>
+            <li>the MOSFET datasheet&#x27;s gate charge and diode recovery: Miller plateau 4.37 V against 4.4 V, and recovery charge 379 nC against 325 nC typical and 488 nC maximum.</li>
+          </ul>
+          <p>A second port follows the routed low-side gate loop. It gives the inductance the gate loop shares with the power loop, which slows the turn-on edge.</p>
+          <p>The double-pulse runs at 60 V cover gate-drive currents from 50 to 450 mA. They bracket the diode recovery charge and are cross-checked with Infineon&#x27;s own model of a similar OptiMOS 5 part.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th></th><th>Phase A</th><th>Phase B</th><th>Phase C</th></tr></thead>
+            <tbody>
+            <tr><td>Commutation loop</td><td>3.0 nH</td><td>2.0 nH</td><td>2.95 nH</td></tr>
+            <tr><td>Gate loop / shared with the power loop</td><td>16.9 / 1.5 nH</td><td>18.6 / 0.27 nH</td><td>21.7 / 1.1 nH</td></tr>
+            <tr><td>Peak at 80 A, IDRIVE 300/600 mA</td><td>75 V on, 86 V off</td><td>101 V on (clamped), 79 V off</td><td>84 V on, 88 V off</td></tr>
+            <tr><td>Peak at 80 A, IDRIVE 150/300 mA</td><td>60 V on, 77 V off</td><td>70 V on, 72 V off</td><td>61 V on, 78 V off</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>At the planned 300/600 mA, phase B&#x27;s turn-on edge reaches 4.4 A/ns. At that speed its diode-recovery spike depends on how softly the body diode recovers, and in the model it reaches the 100 V clamp. Phase B is the worst case because its source goes straight into the ground plane, so almost none of its loop slows the gate. The vendor model also puts turn-off at 99-101 V.</p>
+          <p>The firmware therefore starts at 150/300 mA. That gives 60-78 V at 80 A, or 80-87 V with the vendor model. The cost is roughly twice the switching loss, about 3.5 W more for the board at 20 A RMS by hand estimate. The board has RC snubber footprints, and the plan is to fit them on the first boards; with them the spike is 58-68 V.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/bldc-controller-60v/05.png" width="1320" height="487" style="width: min(100%, 92.16rem)" alt="Phase B double pulse at 60 V and 80 A for each gate-drive setting. Left: the high-side voltage when the low side turns on (diode recovery); from 300 mA up it sits on the 100 V clamp. Right: the low-side voltage at turn-off." loading="lazy" decoding="async" />
+          <figcaption>Phase B double pulse at 60 V and 80 A for each gate-drive setting. Left: the high-side voltage when the low side turns on (diode recovery); from 300 mA up it sits on the 100 V clamp. Right: the low-side voltage at turn-off.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="dc-bus-and-pwm-frequency" aria-labelledby="dc-bus-and-pwm-frequency-heading">
+        <h2 class="sub" id="dc-bus-and-pwm-frequency-heading">DC bus and PWM frequency</h2>
+        <div class="prose">
+          <p>The board carries only about 19 µF of ceramic DC link. Its supply lead&#x27;s inductance makes a resonance at 17-77 kHz with one board, and at 60-136 kHz between boards on a daisy chain. The quality factor is 3-6, so the resonance is poorly damped, as the MD80&#x27;s own all-ceramic bus would be. No choice of PWM frequency removes it, so the frequency is chosen to keep its main harmonics off it.</p>
+          <p>The model drives each CubeMars motor&#x27;s resistance and inductance with a switched SVPWM inverter. It puts the DC-link current through the board&#x27;s capacitors, a Micro-Fit lead and a supply: a battery, MAB&#x27;s PDS power stage or a bench supply. Each was run at nominal and least-damped corners.</p>
+          <p>Checks:</p>
+          <ul>
+            <li>The capacitor ripple current matches Kolar and Round&#x27;s published formula within 0.7 %.</li>
+            <li>The bus impedance matches LTspice exactly.</li>
+            <li>An independent check re-derived every datasheet input.</li>
+          </ul>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>PWM</th><th>AK70-10 current ripple</th><th>AK10-9 / AK70-9 / AK60-6</th><th>Bus ripple, 1-2 m lead</th><th>Bus ripple, 0.3 m lead to a stiff supply</th></tr></thead>
+            <tbody>
+            <tr><td>32 kHz</td><td>55 %</td><td>19-25 %</td><td>2.8-7.7 V</td><td>4.2-12 V</td></tr>
+            <tr><td>40 kHz</td><td>44 %</td><td>15-20 %</td><td>1.4-3.8 V</td><td>2.6-7.4 V</td></tr>
+            <tr><td>48 kHz</td><td>37 %</td><td>13-16 %</td><td>1.3-3.4 V</td><td>2.0-5.6 V</td></tr>
+            <tr><td>60 kHz</td><td>29 %</td><td>10-13 %</td><td>0.9-2.4 V</td><td>1.3-3.7 V</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Current ripple is peak to peak, as a share of rated current. Bus ripple is peak to peak at rated current, at 48 V.</p>
+          <p>The default is 50 kHz.</p>
+          <ul>
+            <li>It clears the audible-tone floor and puts the AK70-10&#x27;s motor-to-capacitor resonance (3.4 kHz) below a tenth of the PWM frequency.</li>
+            <li>Current ripple is 13-16 % on three of the motors and 37 % on the low-inductance AK70-10.</li>
+            <li>Bus ripple stays at 2.2 V or less on 1-2 m leads, except the AK10-9 at full current.</li>
+          </ul>
+          <p>The AK70-10 can run at 60 kHz if its ripple must stay under 30 %. That costs about 0.5 W and a lower duty limit for current sensing.</p>
+          <p>Frequencies of 20-32 kHz put the second PWM harmonic on the lead resonance, and bus ripple reaches 3-26 V. A single board fed through a 0.3 m lead straight from a stiff supply is the case to avoid.</p>
+          <p>Not modelled: dead time, current-loop bandwidth, motor iron loss, regenerative braking and the motor-lead resonance. The lead routing and the battery impedance are estimates.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/bldc-controller-60v/06.png" width="1320" height="863" style="width: min(100%, 52.00rem)" alt="PWM frequency against the four CubeMars motors at 48 V and rated current: phase-current ripple, board switching plus motor ripple loss, and the worst bus ripple over all supply networks at nominal and least-damped corners. The red lines are the 30 % / 20 % ripple targets and the 2.4 V (5 %) bus-ripple limit." loading="lazy" decoding="async" />
+          <figcaption>PWM frequency against the four CubeMars motors at 48 V and rated current: phase-current ripple, board switching plus motor ripple loss, and the worst bus ripple over all supply networks at nominal and least-damped corners. The red lines are the 30 % / 20 % ripple targets and the 2.4 V (5 %) bus-ripple limit.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="what-is-not-done" aria-labelledby="what-is-not-done-heading">
+        <h2 class="sub" id="what-is-not-done-heading">What is not done</h2>
+        <div class="prose">
+          <p>Fabrication. The package for fab and assembly has not been made.</p>
+          <p>Firmware. MAB&#x27;s firmware does not run on this board. Field-oriented control, the DRV8353 setup and MAB&#x27;s CAN protocol still have to be written or ported.</p>
+          <p>Measurements. Bring-up should start at low voltage on a current-limited supply. A 60 V double-pulse test on phase B, with the snubbers fitted, would then settle the gate-drive setting. Thermal performance at 20 A continuous is a hand estimate of about 9-12 W, and needs the bench.</p>
+          <p>Open review items:</p>
+          <ul>
+            <li>The CAN lines survive ±58 V, but not a short to a 60 V bus.</li>
+            <li>The microcontroller&#x27;s analog decoupling capacitors sit 5-7 mm from their pins.</li>
+            <li>The DRV8353 pin stresses at its switch-node and VDRAIN pins still need to be checked.</li>
+          </ul>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="inductive-rotor-sensor.html">Inductive PCB rotor position sensor</a><p>Motor-controller and position-sensor designs</p></li>
+<li><a href="nn-motor-control.html">Neural-network motor control: PMSM and EESM</a><p>Motor-control models and controller hardware</p></li>
+<li><a href="humanoid-upper-body.html">Humanoid upper body</a><p>Joint motor-controller designs</p></li>
+<li><a href="inverter48.html">48 V GaN inverter</a><p>STM32 motor-controller boards</p></li>
+<li><a href="adc-fmc-board.html">Two-channel 125 MSPS ADC board</a><p>Current acquisition and control-board designs</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="backplane-3.html">← MIRAGE Backplane 3.0</a>
+          <a href="isolated-gate-driver.html">Isolated gate drive board →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="bldc-controller-60v.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

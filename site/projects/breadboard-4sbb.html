@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Breadboard four-switch buck-boost converter — Darsh Patel</title>
+    <meta name="description" content="I assembled a four-switch bidirectional buck-boost converter and modelled its control system in Simulink. The 15 to 60 V output ramp has been checked in simulation. The component measurements below come from an LCR meter; they are separate from a powered converter test." />
+    <meta property="og:title" content="Breadboard four-switch buck-boost converter — Darsh Patel" />
+    <meta property="og:description" content="I assembled a four-switch bidirectional buck-boost converter and modelled its control system in Simulink. The 15 to 60 V output ramp has been checked in simulation. The component measurements below come from an LCR meter; they are separate from a powered converter test." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/breadboard-4sbb" />
+    <link rel="canonical" href="breadboard-4sbb.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('content'))"></script>
+  </head>
+  <body>
+    <a class="skip" href="breadboard-4sbb.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="breadboard-4sbb.html#overview">Overview</a></li>
+<li><a href="breadboard-4sbb.html#project-images">Images</a></li>
+<li><a href="breadboard-4sbb.html#operating-modes">Operating modes</a></li>
+<li><a href="breadboard-4sbb.html#inductor-ripple-and-the-load">Inductor ripple and the load</a></li>
+<li><a href="breadboard-4sbb.html#sizing-the-capacitors">Sizing the capacitors</a></li>
+<li><a href="breadboard-4sbb.html#gate-drive-and-sensing">Gate drive and sensing</a></li>
+<li><a href="breadboard-4sbb.html#simulating-the-ramp">Simulating the ramp</a></li>
+<li><a href="breadboard-4sbb.html#control-system-model">Control system model</a></li>
+<li><a href="breadboard-4sbb.html#the-coil">The coil</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="isolated-gate-driver.html">Isolated gate drive board</a></li>
+<li><a href="axial-flux-motor.html">Dual-rotor axial flux motor</a></li>
+<li><a href="dab-1kw.html">1 kW dual active bridge</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Breadboard four-switch buck-boost converter</h1>
+        <p class="meta">Personal · Python, LTspice, Simulink</p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="breadboard-4sbb.html#overview">Overview</a></li>
+<li><a href="breadboard-4sbb.html#project-images">Images</a></li>
+<li><a href="breadboard-4sbb.html#operating-modes">Operating modes</a></li>
+<li><a href="breadboard-4sbb.html#inductor-ripple-and-the-load">Inductor ripple and the load</a></li>
+<li><a href="breadboard-4sbb.html#sizing-the-capacitors">Sizing the capacitors</a></li>
+<li><a href="breadboard-4sbb.html#gate-drive-and-sensing">Gate drive and sensing</a></li>
+<li><a href="breadboard-4sbb.html#simulating-the-ramp">Simulating the ramp</a></li>
+<li><a href="breadboard-4sbb.html#control-system-model">Control system model</a></li>
+<li><a href="breadboard-4sbb.html#the-coil">The coil</a></li>
+<li><a href="breadboard-4sbb.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>I assembled a four-switch bidirectional buck-boost converter and modelled its control system in Simulink. The 15 to 60 V output ramp has been checked in simulation. The component measurements below come from an LCR meter; they are separate from a powered converter test.</p>
+          <p>A 30 V supply feeds side A. Four IRFP260N MOSFETs switch at 100 kHz into a 200 Ω load on side B. The 10 s triangular reference passes through buck, transition and boost operation. My Rev D isolated gate-drive board supplies the gate signals, with an isolated 15 V supply for each gate.</p>
+          <p>The inductor is a spare stator coil from my dual-rotor axial flux motor. It is magnet wire on a 3D-printed bobbin, with no magnetic core. I measured the coil with an LCR meter from 20 Hz to 1 MHz. The inductance is 558 µH at 50 kHz and 526.7 µH at 100 kHz. The series resistance increases from 1.19 Ω near DC to 46 Ω at 100 kHz.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/breadboard-4sbb">design files ↗</a> · <a href="https://github.com/darshp848/breadboard-4sbb/blob/main/4sbb-equations.pdf">design equations (PDF) ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/01.jpg" width="1320" height="998" style="width: min(100%, 44.97rem)" alt="The hardware on 2 December, laid out side by side and wired to the STM32 Nucleo-64 board at the bottom. From left to right are the two load resistors with the breadboard, the board with the MOSFETs and the coil, and my Rev D isolated gate driver. A Fluke 177 multimeter is at the far right." loading="lazy" decoding="async" />
+          <figcaption>The hardware on 2 December, laid out side by side and wired to the STM32 Nucleo-64 board at the bottom. From left to right are the two load resistors with the breadboard, the board with the MOSFETs and the coil, and my Rev D isolated gate driver. A Fluke 177 multimeter is at the far right.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/02.jpg" width="830" height="1400" style="width: min(100%, 20.16rem)" alt="The assembled hardware on 3D-printed trays. The top board holds the four MOSFETs and the air-core coil. Below it are the two 200 Ω, 25 W load resistors, the breadboard and my Rev D isolated gate driver." loading="lazy" decoding="async" />
+          <figcaption>The assembled hardware on 3D-printed trays. The top board holds the four MOSFETs and the air-core coil. Below it are the two 200 Ω, 25 W load resistors, the breadboard and my Rev D isolated gate driver.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/03.png" width="1320" height="444" style="width: min(100%, 101.08rem)" alt="The Simulink model of the power stage. Leg A is on the left, leg B is on the right, and the inductor is between them. Each side has a load resistor with a 1 Ω shunt. RC filters connect each shunt and each voltage divider to the sense outputs." loading="lazy" decoding="async" />
+          <figcaption>The Simulink model of the power stage. Leg A is on the left, leg B is on the right, and the inductor is between them. Each side has a load resistor with a 1 Ω shunt. RC filters connect each shunt and each voltage divider to the sense outputs.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/04.png" width="1115" height="317" style="width: min(100%, 119.59rem)" alt="The power stage as one subsystem. The four inputs on the left are the gate signals G1 to G4. Each shunt voltage goes through a gain of 8 and a saturation block. The outputs on the right are the bus voltages Va and Vb." loading="lazy" decoding="async" />
+          <figcaption>The power stage as one subsystem. The four inputs on the left are the gate signals G1 to G4. Each shunt voltage goes through a gain of 8 and a saturation block. The outputs on the right are the bus voltages Va and Vb.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="operating-modes" aria-labelledby="operating-modes-heading">
+        <h2 class="sub" id="operating-modes-heading">Operating modes</h2>
+        <div class="prose">
+          <p>Leg A switches side A, the input. Leg B switches side B, the output. \(D_A\) and \(D_B\) are the high-side duty cycles of the two legs. Volt-second balance on the inductor gives one equation with two unknowns:</p>
+          <p>\[ D_A V_{in} = D_B V_{out} \]</p>
+          <p>In buck mode, leg B stays on, with \(D_B = 1\), and \(D_A = V_{out}/V_{in}\). In boost mode, leg A stays on, with \(D_A = 1\), and \(D_B = V_{in}/V_{out}\). Near \(V_{out} = V_{in}\), both legs switch. I set \(D_B = 0.7\) and \(D_A = 0.7\,V_{out}/V_{in}\), and I shift leg B by half a period.</p>
+          <p>The minimum pulse width makes a wide transition band necessary. The dead time is 500 ns and the minimum conducting pulse is 500 ns. Their sum, 1 µs, is 10% of the 10 µs period. A switching leg can only use duty cycles from 0.1 to 0.9. The ratio \(M = V_{out}/V_{in}\) selects the mode, with buck below 0.80, boost above 1.15 and transition between them. With 30 V in, buck mode ends at 24 V and boost mode starts at 34.5 V.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="inductor-ripple-and-the-load" aria-labelledby="inductor-ripple-and-the-load-heading">
+        <h2 class="sub" id="inductor-ripple-and-the-load-heading">Inductor ripple and the load</h2>
+        <div class="prose">
+          <p>The inductor ripple in buck and boost mode is:</p>
+          <p>\[ \Delta I_{L,\mathrm{buck}} = \frac{(V_{in} - V_{out})\,D_A}{L f_s} \qquad \Delta I_{L,\mathrm{boost}} = \frac{V_{in}\,(1 - D_B)}{L f_s} \]</p>
+          <p>My first load was a 6.8 kΩ, 1 W resistor. At 60 V, that load draws 8.8 mA. At 50 kHz, the ripple is approximately 540 mA peak-to-peak. The inductor current goes far below zero in each cycle. To keep the current positive, \(I_{L,\mathrm{avg}}\) must be more than \(\Delta I_L / 2\). The two ends of the sweep give these limits:</p>
+          <p>\[ \text{15 V buck: } R &lt; 4 L f_s = 210.7\ \Omega \qquad \text{60 V boost: } R &lt; 16 L f_s = 842.7\ \Omega \]</p>
+          <p>At 100 kHz, the ripple is half of the 50 kHz value. A 200 Ω load then meets the limit at both ends. At 15 V, the minimum inductor current is 3.8 mA, which is a small positive margin. The disadvantage is the load power, which is \(V_{out}^2/R = 18\ \mathrm{W}\) at 60 V. The load must be a correctly mounted power resistor.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Output</th><th>Mode</th><th>Load current</th><th>Load power</th><th>Inductor ripple</th></tr></thead>
+            <tbody>
+            <tr><td>15 V</td><td>buck</td><td>75 mA</td><td>1.1 W</td><td>142 mA pp</td></tr>
+            <tr><td>30 V</td><td>transition</td><td>150 mA</td><td>4.5 W</td><td>171 mA pp</td></tr>
+            <tr><td>60 V</td><td>boost</td><td>300 mA</td><td>18 W</td><td>285 mA pp</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="sizing-the-capacitors" aria-labelledby="sizing-the-capacitors-heading">
+        <h2 class="sub" id="sizing-the-capacitors-heading">Sizing the capacitors</h2>
+        <div class="prose">
+          <p>I set a target of 1% peak-to-peak ripple on both buses. Half of the target is for capacitance and half is for ESR. Each capacitor value comes from the charge that the capacitor absorbs in one cycle:</p>
+          <p>\[ C \ge \frac{\Delta Q}{\Delta V_C}, \qquad \Delta Q = \int_{\text{charging}} i_C\,dt \]</p>
+          <p>In buck mode, the output capacitor sees only the triangular ripple. In boost mode, it supplies the full load current while the output switch is off:</p>
+          <p>\[ C_{out} \ge \frac{\Delta I_L}{8 f_s\,\Delta V_C}\ \ \text{(buck)} \qquad C_{out} \ge \frac{I_{out}\,(1 - D_B)}{f_s\,\Delta V_C}\ \ \text{(boost)} \]</p>
+          <p>The boost case sets the value. At 60 V, \(0.30 \times 0.5 / (100\ \mathrm{kHz} \times 0.30\ \mathrm{V}) = 5\ \mu\mathrm{F}\). The input capacitor sees pulsed current in buck mode:</p>
+          <p>\[ C_{in} \ge \frac{I_{out}\,D_A (1 - D_A)}{f_s\,\Delta V_C} \]</p>
+          <p>With a fixed load resistor, \(I_{out}\) increases with \(D_A\). The worst buck point is \(D_A = 2/3\), at 20 V out. That point needs 1.48 µF, or 1.64 µF with the inductor ripple included. A sweep of all points in buck, transition and boost mode increases the input requirement to 3.3 µF in the transition band.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Requirement</th><th>Input</th><th>Output</th></tr></thead>
+            <tbody>
+            <tr><td>Minimum effective capacitance</td><td>3.3 µF</td><td>5.0 µF</td></tr>
+            <tr><td>Maximum RMS ripple current</td><td>0.12 A</td><td>0.31 A</td></tr>
+            <tr><td>ESR ceiling (half the ripple budget)</td><td>0.46 Ω</td><td>0.40 Ω</td></tr>
+            <tr><td>Capacitors ordered</td><td>47 µF, 50 V</td><td>6 × 4.7 µF, 100 V</td></tr>
+            <tr><td>Measured bank</td><td>not measured</td><td>27.6 µF, 0.443 Ω at 100 kHz</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>The capacitors come from a generic kit with no published ESR or ripple-current rating, so I measured the output bank of six capacitors in parallel on the Keysight E4980AL. At 100 kHz and a 100 mV test level, the ESR of the bank is 0.443 Ω. A multimeter reads 27.6 µF, which is within 2% of the 28.2 µF nominal value.</p>
+          <p>At 100 kHz, the meter shows 36.5 µF, which is more than the nominal value. The reactance of the bank at 100 kHz is only approximately 0.06 Ω, so a small series inductance changes the measured value. Approximately 20 nH in the clips and wires causes this difference.</p>
+          <p>The measured ESR is more than the 0.40 Ω ceiling from the half-and-half split. But the capacitance uses very little of the ripple budget. At 60 V, the peak inductor current of 0.742 A gives 0.33 V of ripple across the ESR. The capacitance adds approximately 0.05 V. The total, 0.38 V peak-to-peak, is approximately 0.6% of 60 V and meets the 1% target.</p>
+          <p>The converter is bidirectional, so side A must also operate at 60 V. The 47 µF input capacitor has a 50 V rating and cannot stay on side A. Side A needs a 100 V bank, the same as side B.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/05.jpg" width="1080" height="1010" style="width: min(100%, 36.36rem)" alt="The output bank of six 4.7 µF capacitors on the E4980AL in Cs-Rs mode at 100 kHz and 100 mV. The meter shows 36.49 µF and 442.9 mΩ. Series inductance in the clips and wires makes the capacitance read high at this frequency." loading="lazy" decoding="async" />
+          <figcaption>The output bank of six 4.7 µF capacitors on the E4980AL in Cs-Rs mode at 100 kHz and 100 mV. The meter shows 36.49 µF and 442.9 mΩ. Series inductance in the clips and wires makes the capacitance read high at this frequency.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="gate-drive-and-sensing" aria-labelledby="gate-drive-and-sensing-heading">
+        <h2 class="sub" id="gate-drive-and-sensing-heading">Gate drive and sensing</h2>
+        <div class="prose">
+          <p>The gate-charge power for each switching FET, from the maximum gate charge of the IRFP260N, is:</p>
+          <p>\[ P_{gate} = Q_g V_{drive} f_s = 234\ \mathrm{nC} \times 15\ \mathrm{V} \times 100\ \mathrm{kHz} \approx 0.35\ \mathrm{W} \]</p>
+          <p>Each gate supply is a 1 W isolated converter. The 2 kΩ preload and the indicator LED on the board use approximately 0.2 W. Approximately 0.79 W remains, so operation at 100 kHz is possible. The datasheet gives the gate charge at 10 V, so the real value at 15 V is higher. The Rev D board passed a bench test with a function generator at up to 2.5 MHz.</p>
+          <p>The controller measures the voltage on each bus. Both sides must operate up to 60 V, so the two channels are the same. Each channel has a 100 kΩ/4.7 kΩ divider and a 33 nF filter capacitor at the 12-bit ADC input. The full-scale voltage is 73.5 V, and 60 V gives 2.69 V at the pin. The filter corner is 1.07 kHz:</p>
+          <p>\[ f_c = \frac{1}{2\pi\,(R_{top} \parallel R_{bot})\,C} \]</p>
+          <p>The corner is approximately 50 times higher than the control-loop bandwidth and 100 times lower than the switching frequency.</p>
+          <p>A 1 Ω shunt in the ground return of each load measures the load current. An op-amp with a gain of 8 changes 0.3 A to 2.4 V at the ADC input. The controller calculates the average inductor current from the load current:</p>
+          <p>\[ I_{L,\mathrm{avg}} = \frac{I_{out}}{D_B} \]</p>
+          <p>This value is only an average. It does not show the peak current or the ripple.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="simulating-the-ramp" aria-labelledby="simulating-the-ramp-heading">
+        <h2 class="sub" id="simulating-the-ramp-heading">Simulating the ramp</h2>
+        <div class="prose">
+          <p>The control law uses input feedforward and a PI correction on the output error. The commanded ratio starts at \(V_{ref}/V_{in}\). The PI term corrects for the voltage drop across the coil and the FETs. The simulation runs the controller once per switching period on the sampled and quantized divider voltages. The power stage includes 500 ns of dead time and body-diode conduction.</p>
+          <p>Over the full 10 s ramp, the cycle-averaged output stays within 0.105 V of the reference. The ramp has four mode changes and no duty-cycle clamping. LTspice replays of the switching commands at each mode change agree with this result. The largest error occurred at the boost handoff. This error decreased when the output-leg duty updated before the input-leg duty.</p>
+          <p>The capacitor ESR has the largest effect on the ripple. With 0.1 Ω of total ESR on each bus, the worst output ripple is 0.19% of the output voltage. The ripple increases to 0.64% at 0.5 Ω and 1.27% at 1 Ω. The measured output bank has 0.443 Ω, which is less than the 0.5 Ω case.</p>
+          <p>The simulation and the calculations on this page cover power flow from side A to side B only.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/06.png" width="1320" height="1200" style="width: min(100%, 37.40rem)" alt="The simulated 15 → 60 → 15 V ramp. The plots show the output and the reference, the commanded duty cycles, the inductor current envelope and the tracking error. The duty cycles include dead-time compensation, so the transition-mode output duty shows 0.65." loading="lazy" decoding="async" />
+          <figcaption>The simulated 15 → 60 → 15 V ramp. The plots show the output and the reference, the commanded duty cycles, the inductor current envelope and the tracking error. The duty cycles include dead-time compensation, so the transition-mode output duty shows 0.65.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/07.png" width="1320" height="660" style="width: min(100%, 68.00rem)" alt="Two switching periods of the simulated steady state at 100 kHz in buck, boost and transition mode. The top plot shows the inductor current. The bottom plot shows the output voltage." loading="lazy" decoding="async" />
+          <figcaption>Two switching periods of the simulated steady state at 100 kHz in buck, boost and transition mode. The top plot shows the inductor current. The bottom plot shows the output voltage.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="control-system-model" aria-labelledby="control-system-model-heading">
+        <h2 class="sub" id="control-system-model-heading">Control system model</h2>
+        <div class="prose">
+          <p>My latest work is a Simulink model of the full control system around the power stage. The signal path starts at the user-input block. This block takes the voltage reference, enable and reset commands, and it outputs the reference with enable-request, fault-reset and command-valid flags.</p>
+          <p>A direction-detection block takes the two bus voltages Va and Vb. It outputs the power-flow direction, a direction-ready flag, a start pulse, and the source and regulated voltages. A soft-start block takes the reference, the regulated voltage, run control and the start pulse, and outputs a ramped reference. The error from this ramp drives a discrete PI controller with an anti-windup preset.</p>
+          <p>The mode-select block takes the conversion ratio M and outputs the mode and two duty cycles. The duty-cycle output stage converts these to the leg duty cycles Da and Db and the switch states for each leg. It also outputs limited and valid flags. The PWM interface takes these signals, a gate-enable input and two carriers, and produces the gate signals G1 to G4 for the power stage.</p>
+          <p>On the feedback side, the model includes the ADC. Each bus voltage and each load current goes through a gain, saturation, floor and quantization step, and a uint16 conversion before the controller uses it. An inductor-current-estimate block calculates the inductor current from the two load currents, the duty cycle and the direction.</p>
+          <p>A fault supervisor takes both bus voltages and both load currents, with over-voltage, over-current and under-voltage trip limits and a direction timeout. It outputs a latched fault and fault code, an inhibit signal, run-control and gate-enable signals, and PI reset and start-control signals.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/08.png" width="1320" height="470" style="width: min(100%, 95.49rem)" alt="The Simulink control system model. User input, mode select, the duty-cycle output stage and the PWM interface are along the top. Direction detection, soft start, the PI voltage loop and the inductor current estimate are below them. The power stage is on the right, with the ADC quantization feedback paths. The fault supervisor is at the bottom." loading="lazy" decoding="async" />
+          <figcaption>The Simulink control system model. User input, mode select, the duty-cycle output stage and the PWM interface are along the top. Direction detection, soft start, the PI voltage loop and the inductor current estimate are below them. The power stage is on the right, with the ADC quantization feedback paths. The fault supervisor is at the bottom.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="the-coil" aria-labelledby="the-coil-heading">
+        <h2 class="sub" id="the-coil-heading">The coil</h2>
+        <div class="prose">
+          <p>The air core cannot saturate. Heat, not saturation, sets the current limit. At the 60 V point, the average current is 0.6 A and the ripple is 0.285 A peak-to-peak. From the measured resistances, the estimated loss is approximately 0.74 W. Of this loss, 0.43 W comes from the DC current and 0.31 W comes from the ripple at 100 kHz.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/09.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="The inductor, a spare axial flux motor coil on its 3D-printed bobbin, next to the Kelvin clip leads of the LCR meter." loading="lazy" decoding="async" />
+          <figcaption>The inductor, a spare axial flux motor coil on its 3D-printed bobbin, next to the Kelvin clip leads of the LCR meter.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/10.jpg" width="1011" height="1347" style="width: min(100%, 25.52rem)" alt="One measurement from the sweep on a Keysight E4980AL. At 1 kHz and a 100 mV test level, the coil measures 616.4 µH and 1.27 Ω." loading="lazy" decoding="async" />
+          <figcaption>One measurement from the sweep on a Keysight E4980AL. At 1 kHz and a 100 mV test level, the coil measures 616.4 µH and 1.27 Ω.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/breadboard-4sbb/11.png" width="1320" height="1056" style="width: min(100%, 42.50rem)" alt="The measured series inductance and resistance of the air-core inductor from 20 Hz to 1 MHz." loading="lazy" decoding="async" />
+          <figcaption>The measured series inductance and resistance of the air-core inductor from 20 Hz to 1 MHz.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="isolated-gate-driver.html">Isolated gate drive board</a><p>Rev D gate drive used in the converter</p></li>
+<li><a href="axial-flux-motor.html">Dual-rotor axial flux motor</a><p>A spare stator coil became the converter inductor</p></li>
+<li><a href="dab-1kw.html">1 kW dual active bridge</a><p>Bidirectional converter designs</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="ftc-competition-robot.html">← Competition robot CAD</a>
+          <a href="backplane-3.html">MIRAGE Backplane 3.0 →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="breadboard-4sbb.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

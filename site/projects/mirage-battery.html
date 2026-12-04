@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MIRAGE battery and power distribution — Darsh Patel</title>
+    <meta name="description" content="I work on the battery and power distribution for SOMTECH&#x27;s MIRAGE rover. This semester I designed the rover&#x27;s lithium-ion pack in SolidWorks, planned how the rover measures voltage and current across its power system, and designed a prototype that switches and protects the power from the pack." />
+    <meta property="og:title" content="MIRAGE battery and power distribution — Darsh Patel" />
+    <meta property="og:description" content="I work on the battery and power distribution for SOMTECH&#x27;s MIRAGE rover. This semester I designed the rover&#x27;s lithium-ion pack in SolidWorks, planned how the rover measures voltage and current across its power system, and designed a prototype that switches and protects the power from the pack." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/mirage-battery" />
+    <link rel="canonical" href="mirage-battery.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="mirage-battery.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="mirage-battery.html#overview">Overview</a></li>
+<li><a href="mirage-battery.html#measurement">Voltage and current measurement</a></li>
+<li><a href="mirage-battery.html#pack">Battery pack</a></li>
+<li><a href="mirage-battery.html#thermal">Pack temperature and cooling</a></li>
+<li><a href="mirage-battery.html#pds">Power distribution prototype</a></li></ul>
+        
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">MIRAGE battery and power distribution</h1>
+        <p class="meta"><a href="https://somtech.mx/urc">SOMTECH</a> · Rover power · this semester · designed and simulated, not yet built</p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="mirage-battery.html#overview">Overview</a></li>
+<li><a href="mirage-battery.html#measurement">Voltage and current measurement</a></li>
+<li><a href="mirage-battery.html#pack">Battery pack</a></li>
+<li><a href="mirage-battery.html#thermal">Pack temperature and cooling</a></li>
+<li><a href="mirage-battery.html#pds">Power distribution prototype</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>I work on the battery and power distribution for SOMTECH&#x27;s MIRAGE rover. This semester I designed the rover&#x27;s lithium-ion pack in SolidWorks, planned how the rover measures voltage and current across its power system, and designed a prototype that switches and protects the power from the pack.</p>
+          <p>Everything here is designed and simulated, and nothing has been built or tested yet. I have left out some design details because the rover competes this school year.</p>
+        </div>
+        <p class="meta"><a href="backplane-3.html">MIRAGE Backplane 3.0 ↗</a></p>
+
+        <div class="plates" id="project-images">
+
+        </div>
+
+        <section class="project-section" id="measurement" aria-labelledby="measurement-heading">
+        <h2 class="sub" id="measurement-heading">Voltage and current measurement</h2>
+        <div class="prose">
+          <p>I planned the voltage and current telemetry for the battery and the rover&#x27;s main power branches. Each measurement point is a digital power monitor across a current-sense shunt. I chose the monitor for each branch by the branch voltage, sized the shunts for range and heat, and worked out how the monitors share the microcontroller&#x27;s buses.</p>
+          <p>I checked three things about the sense circuits in LTspice: how fast the readings settle, what the monitor inputs see during a short circuit, and whether brief current pulses are caught. The monitors are for telemetry only; the fuses and the BMS handle faults. The monitors sit on the final board, Backplane 3.0, which has its own page.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/mirage-battery/01.png" width="1268" height="627" style="width: min(100%, 68.76rem)" alt="LTspice simulation of the filtered sense voltage on the battery shunt after a load step." loading="lazy" decoding="async" />
+          <figcaption>LTspice simulation of the filtered sense voltage on the battery shunt after a load step.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="pack" aria-labelledby="pack-heading">
+        <h2 class="sub" id="pack-heading">Battery pack</h2>
+        <div class="prose">
+          <p>The pack sits in a 3D-printed case with carry handles and mounting ears for the rover. A fan is on one long side of the case and vents are on the other.</p>
+          <p>I modelled the pack&#x27;s nickel tabs from their real CAD outlines to see how the cells share current. One tab turns the current between the two rows of cells, and my first design for it made the cells next to it carry uneven current. I redrew the tab, and with the redesign every cell carries close to an even share.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/mirage-battery/02.jpg" width="980" height="800" style="width: min(100%, 41.65rem)" alt="SolidWorks model of the MIRAGE battery box." loading="lazy" decoding="async" />
+          <figcaption>SolidWorks model of the MIRAGE battery box.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/mirage-battery/03.png" width="1320" height="843" style="width: min(100%, 53.24rem)" alt="Simulated heat in the pack&#x27;s tabs and the current in each cell." loading="lazy" decoding="async" />
+          <figcaption>Simulated heat in the pack&#x27;s tabs and the current in each cell.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/mirage-battery/04.png" width="1170" height="715" style="width: min(100%, 55.64rem)" alt="The redesigned turn tab between the two rows, with the simulated heat in the tab and the current in each cell." loading="lazy" decoding="async" />
+          <figcaption>The redesigned turn tab between the two rows, with the simulated heat in the tab and the current in each cell.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="thermal" aria-labelledby="thermal-heading">
+        <h2 class="sub" id="thermal-heading">Pack temperature and cooling</h2>
+        <div class="prose">
+          <p>I ran a 3D thermal model of the whole pack for hot-weather missions. The pack stays inside the cell limits while it discharges. Charging soon after a mission is the tighter constraint, and a small fan on the case lets the pack charge right away instead of resting first.</p>
+          <p>A 2D airflow simulation of the case showed that the placement of the vents and baffles matters as much as the fan, because air takes the easiest path around the cells. I used the simulation to choose the case layout.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/mirage-battery/05.png" width="1320" height="843" style="width: min(100%, 53.24rem)" alt="Simulated cell temperatures after an hour of mission-level discharge." loading="lazy" decoding="async" />
+          <figcaption>Simulated cell temperatures after an hour of mission-level discharge.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/mirage-battery/06.png" width="1320" height="576" style="width: min(100%, 77.92rem)" alt="Air speed through the case for six vent and baffle layouts." loading="lazy" decoding="async" />
+          <figcaption>Air speed through the case for six vent and baffle layouts.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="pds" aria-labelledby="pds-heading">
+        <h2 class="sub" id="pds-heading">Power distribution prototype</h2>
+        <div class="prose">
+          <p>Before the final board, I drew a perfboard prototype of the power distribution in KiCad to prove the switching and protection circuits. It covers the main contactor with precharge, a brake chopper that absorbs motor regeneration, active discharge, the E-stop, and fused outputs to the converters and motor controllers. My isolated gate-drive board drives the power stages.</p>
+          <p>I checked the main circuits in LTspice. The prototype has not been built yet.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/mirage-battery/07.png" width="1320" height="488" style="width: min(100%, 91.97rem)" alt="LTspice simulation of the bus charging through the precharge path before the contactor closes." loading="lazy" decoding="async" />
+          <figcaption>LTspice simulation of the bus charging through the precharge path before the contactor closes.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+
+        <nav class="pager" aria-label="More projects">
+          <a href="isolated-gate-driver.html">← Isolated gate drive board</a>
+          <a href="rover-power-model.html">MIRAGE rover power model →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="mirage-battery.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

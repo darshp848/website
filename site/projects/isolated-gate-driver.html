@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated gate drive board — Darsh Patel</title>
+    <meta name="description" content="I designed a six-channel isolated gate-drive board in Altium. Rev E is the current design snapshot; the bench measurements below are from Rev D. The DRC reports predate the latest Rev E changes, and the board has no qualified operating range." />
+    <meta property="og:title" content="Isolated gate drive board — Darsh Patel" />
+    <meta property="og:description" content="I designed a six-channel isolated gate-drive board in Altium. Rev E is the current design snapshot; the bench measurements below are from Rev D. The DRC reports predate the latest Rev E changes, and the board has no qualified operating range." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/isolated-gate-driver" />
+    <link rel="canonical" href="isolated-gate-driver.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="isolated-gate-driver.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="isolated-gate-driver.html#overview">Overview</a></li>
+<li><a href="isolated-gate-driver.html#project-images">Images</a></li>
+<li><a href="isolated-gate-driver.html#rev-e-circuitry-and-design-notes">Rev E circuitry and design notes</a></li>
+<li><a href="isolated-gate-driver.html#rev-d-bench-test">Rev D bench test</a></li>
+<li><a href="isolated-gate-driver.html#earlier-revisions">Earlier revisions</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="breadboard-4sbb.html">Breadboard four-switch buck-boost converter</a></li>
+<li><a href="dab-1kw.html">1 kW dual active bridge</a></li>
+<li><a href="sic-inverter.html">3-phase SiC inverter + gate drive</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Isolated gate drive board</h1>
+        <p class="meta"><a href="https://somtech.mx/urc">SOMTECH</a> · Rev E · Altium</p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="isolated-gate-driver.html#overview">Overview</a></li>
+<li><a href="isolated-gate-driver.html#project-images">Images</a></li>
+<li><a href="isolated-gate-driver.html#rev-e-circuitry-and-design-notes">Rev E circuitry and design notes</a></li>
+<li><a href="isolated-gate-driver.html#rev-d-bench-test">Rev D bench test</a></li>
+<li><a href="isolated-gate-driver.html#earlier-revisions">Earlier revisions</a></li>
+<li><a href="isolated-gate-driver.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>I designed a six-channel isolated gate-drive board in Altium. Rev E is the current design snapshot; the bench measurements below are from Rev D. The DRC reports predate the latest Rev E changes, and the board has no qualified operating range.</p>
+          <p>Each channel uses a TI UCC5310MCDR and a Murata MER1S0515SC to turn 5 V into a nominal isolated 15 V gate supply. The four-layer board accepts six 3.3 V PWM inputs. The external controller and power stage provide dead time, current protection and fault shutdown.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/isolated-gate-driver-reve">design files ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/01.jpg" width="1320" height="639" style="width: min(100%, 70.23rem)" alt="Rev E 3D render: six isolated channels, the six 5 V supply jumpers (EN1 to EN6) and the shared 3.3 V PWM inputs." loading="lazy" decoding="async" />
+          <figcaption>Rev E 3D render: six isolated channels, the six 5 V supply jumpers (EN1 to EN6) and the shared 3.3 V PWM inputs.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/02.png" width="1320" height="623" style="width: min(100%, 72.04rem)" alt="Rev E copper view: six channel layouts and the shared input routing. Header J3 controls the two active-low output-enable inputs of the buffer." loading="lazy" decoding="async" />
+          <figcaption>Rev E copper view: six channel layouts and the shared input routing. Header J3 controls the two active-low output-enable inputs of the buffer.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/03.png" width="1231" height="918" style="width: min(100%, 45.59rem)" alt="Rev E schematic: the shared PWM buffer and enable circuit, then six isolated supply and gate-driver channels. Some catalog values are placeholders for symbols, footprints and CAD models." loading="lazy" decoding="async" />
+          <figcaption>Rev E schematic: the shared PWM buffer and enable circuit, then six isolated supply and gate-driver channels. Some catalog values are placeholders for symbols, footprints and CAD models.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="rev-e-circuitry-and-design-notes" aria-labelledby="rev-e-circuitry-and-design-notes-heading">
+        <h2 class="sub" id="rev-e-circuitry-and-design-notes-heading">Rev E circuitry and design notes</h2>
+        <div class="prose">
+          <p>Six 3.3 V PWM signals go into the board through one header. An SN74AHCT244 buffer changes these signals to 5 V logic for the gate drivers. Header J3 controls the two active-low output-enable inputs of the buffer. Jumpers EN1 to EN6 connect 5 V to the driver and the converter of each channel.</p>
+          <p>Each output has a series gate resistor that adjusts the switching speed. In the schematic, the active Miller clamp of the driver connects to the gate side of this resistor. Preload resistors put a load on the unregulated converters. Footprints for optional Zener diodes let you limit the bias-rail voltage. You must examine the clamp, the resistor values and the gate wiring with the applicable transistor and switching conditions.</p>
+          <p>I selected some components only for their PCB footprint, schematic symbol and 3D CAD model. Some catalog values in the schematic are not purchase values. For example, the preload symbols show 75 Ω, but the selected preload is 2 kΩ. The 2512 gate-resistor symbols show 39 kΩ, but the selected value for initial tests is 10 Ω. The repository records these differences and the changes to the header pitch.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="rev-d-bench-test" aria-labelledby="rev-d-bench-test-heading">
+        <h2 class="sub" id="rev-d-bench-test-heading">Rev D bench test</h2>
+        <div class="prose">
+          <p>After assembly, I examined the solder joints of the Rev D board with a digital inspection microscope. Then I did a bench test of the board. A function generator replaced the controller. A Siglent SDG1032X supplied a square wave to the PWM input: 3.3 V high, 0 V low and 47% duty cycle. The output of the generator was set for a high-impedance load. The SN74AHCT244 buffer on the board changed this signal to 5 V logic for the driver.</p>
+          <p>A GW Instek GDS-1202B oscilloscope showed the 5 V buffered signal and the gate output together. I measured the gate output against the isolated return of the channel, not against the control ground.</p>
+          <p>I did the test at 50 Hz, 100 kHz, 900 kHz, 1 MHz and 2.5 MHz. The gate output followed the input signal correctly at all of these frequencies. During switching, a Fluke meter measured 15.22 V on the isolated rail of the channel. I recommend a maximum operating frequency of 750 kHz.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/04.jpg" width="1320" height="634" style="width: min(100%, 70.79rem)" alt="Rev D 3D render. This is the revision of the bench test." loading="lazy" decoding="async" />
+          <figcaption>Rev D 3D render. This is the revision of the bench test.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/05.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="Inspection after assembly: the SN74AHCT244 buffer (U7) and the PWM input header (J10) on the digital microscope." loading="lazy" decoding="async" />
+          <figcaption>Inspection after assembly: the SN74AHCT244 buffer (U7) and the PWM input header (J10) on the digital microscope.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/06.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="Inspection after assembly: one channel with the UCC5310 gate driver (U3) and its 10 Ω gate resistor." loading="lazy" decoding="async" />
+          <figcaption>Inspection after assembly: one channel with the UCC5310 gate driver (U3) and its 10 Ω gate resistor.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/07.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="The Rev D board with 5 V power. The green LED on each channel shows that the isolated supply of that channel is on." loading="lazy" decoding="async" />
+          <figcaption>The Rev D board with 5 V power. The green LED on each channel shows that the isolated supply of that channel is on.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/08.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="The bench setup. The oscilloscope probes are on the 5 V buffered PWM and on the gate output. The Fluke meter shows 15.22 V on the isolated rail of the channel during switching." loading="lazy" decoding="async" />
+          <figcaption>The bench setup. The oscilloscope probes are on the 5 V buffered PWM and on the gate output. The Fluke meter shows 15.22 V on the isolated rail of the channel during switching.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/09.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="The oscilloscope and the function generator at 50 Hz. The gate output (blue) follows the 5 V buffered PWM (yellow)." loading="lazy" decoding="async" />
+          <figcaption>The oscilloscope and the function generator at 50 Hz. The gate output (blue) follows the 5 V buffered PWM (yellow).</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/10.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="The same test at 100 kHz, the switching frequency of the breadboard buck-boost converter." loading="lazy" decoding="async" />
+          <figcaption>The same test at 100 kHz, the switching frequency of the breadboard buck-boost converter.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/11.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="The same test at 900 kHz." loading="lazy" decoding="async" />
+          <figcaption>The same test at 900 kHz.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/12.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="The Siglent SDG1032X supplies the PWM input: a 1 MHz square wave, 3.3 V high, 0 V low and 47% duty cycle, into a high-impedance load." loading="lazy" decoding="async" />
+          <figcaption>The Siglent SDG1032X supplies the PWM input: a 1 MHz square wave, 3.3 V high, 0 V low and 47% duty cycle, into a high-impedance load.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/13.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="At 1 MHz: the 5 V buffered PWM (yellow) and the gate output against the isolated return of the channel (blue). Both traces are at 5 V/div." loading="lazy" decoding="async" />
+          <figcaption>At 1 MHz: the 5 V buffered PWM (yellow) and the gate output against the isolated return of the channel (blue). Both traces are at 5 V/div.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/14.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="The same generator settings at 2.5 MHz." loading="lazy" decoding="async" />
+          <figcaption>The same generator settings at 2.5 MHz.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/15.jpg" width="1050" height="1400" style="width: min(100%, 25.50rem)" alt="At 2.5 MHz, the gate output (blue) continues to follow the 5 V buffered PWM (yellow)." loading="lazy" decoding="async" />
+          <figcaption>At 2.5 MHz, the gate output (blue) continues to follow the 5 V buffered PWM (yellow).</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="earlier-revisions" aria-labelledby="earlier-revisions-heading">
+        <h2 class="sub" id="earlier-revisions-heading">Earlier revisions</h2>
+        <div class="prose">
+          <p>Rev C and Rev B are earlier versions of this board. They are here for reference only.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/16.jpg" width="1189" height="664" style="width: min(100%, 60.88rem)" alt="Rev C 3D view." loading="lazy" decoding="async" />
+          <figcaption>Rev C 3D view.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/17.png" width="480" height="222" style="width: min(100%, 73.51rem)" alt="Rev C layout." loading="lazy" decoding="async" />
+          <figcaption>Rev C layout.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/18.jpg" width="1320" height="617" style="width: min(100%, 72.74rem)" alt="Rev B 3D view." loading="lazy" decoding="async" />
+          <figcaption>Rev B 3D view.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/isolated-gate-driver/19.png" width="1320" height="611" style="width: min(100%, 73.45rem)" alt="Rev B layout." loading="lazy" decoding="async" />
+          <figcaption>Rev B layout.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="breadboard-4sbb.html">Breadboard four-switch buck-boost converter</a><p>Rev D gate drive used in the converter</p></li>
+<li><a href="dab-1kw.html">1 kW dual active bridge</a><p>Rev D gate drive used in the converter design</p></li>
+<li><a href="sic-inverter.html">3-phase SiC inverter + gate drive</a><p>Isolated gate-drive work</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="bldc-controller-60v.html">← 60 V BLDC motor controller</a>
+          <a href="mirage-battery.html">MIRAGE battery and power distribution →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="isolated-gate-driver.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

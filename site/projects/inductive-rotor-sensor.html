@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inductive PCB rotor position sensor — Darsh Patel</title>
+    <meta name="description" content="This is a concept and simulation study for a 21-period, 4 MHz inductive rotor sensor. There is no PCB schematic, layout or hardware. The LTspice circuits and Simulink model are available below; their results do not establish the accuracy of a built sensor." />
+    <meta property="og:title" content="Inductive PCB rotor position sensor — Darsh Patel" />
+    <meta property="og:description" content="This is a concept and simulation study for a 21-period, 4 MHz inductive rotor sensor. There is no PCB schematic, layout or hardware. The LTspice circuits and Simulink model are available below; their results do not establish the accuracy of a built sensor." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/inductive-rotor-sensor" />
+    <link rel="canonical" href="inductive-rotor-sensor.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="inductive-rotor-sensor.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="inductive-rotor-sensor.html#overview">Overview</a></li>
+<li><a href="inductive-rotor-sensor.html#project-images">Images</a></li>
+<li><a href="inductive-rotor-sensor.html#simulation-files">Simulation files</a></li>
+<li><a href="inductive-rotor-sensor.html#why-21-sensor-periods">Why 21 sensor periods</a></li>
+<li><a href="inductive-rotor-sensor.html#coil-model">Coil model</a></li>
+<li><a href="inductive-rotor-sensor.html#why-not-hall-sensors-on-the-rotor-magnets">Why not Hall sensors on the rotor magnets</a></li>
+<li><a href="inductive-rotor-sensor.html#carrier-circuit-in-ltspice">Carrier circuit in LTspice</a></li>
+<li><a href="inductive-rotor-sensor.html#control-simulation-in-simulink">Control simulation in Simulink</a></li>
+<li><a href="inductive-rotor-sensor.html#design-review-what-the-field-solve-found">Design review: what the field solve found</a></li>
+<li><a href="inductive-rotor-sensor.html#what-the-review-corrected">What the review corrected</a></li>
+<li><a href="inductive-rotor-sensor.html#output-encoder-and-next-steps">Output encoder and next steps</a></li>
+<li><a href="inductive-rotor-sensor.html#papers">Papers</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="humanoid-upper-body.html">Humanoid upper body</a></li>
+<li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a></li>
+<li><a href="nn-motor-control.html">Neural-network motor control: PMSM and EESM</a></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Inductive PCB rotor position sensor</h1>
+        <p class="meta"><a href="https://empe.ece.tamu.edu/">EMPE Lab</a> · LTspice, Simulink and Elmer simulation · Nov 2026 · concept only, no PCB layout or hardware <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span><span class="ai-badge" title="Feasibility study">Feasibility study</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="inductive-rotor-sensor.html#overview">Overview</a></li>
+<li><a href="inductive-rotor-sensor.html#project-images">Images</a></li>
+<li><a href="inductive-rotor-sensor.html#simulation-files">Simulation files</a></li>
+<li><a href="inductive-rotor-sensor.html#why-21-sensor-periods">Why 21 sensor periods</a></li>
+<li><a href="inductive-rotor-sensor.html#coil-model">Coil model</a></li>
+<li><a href="inductive-rotor-sensor.html#why-not-hall-sensors-on-the-rotor-magnets">Why not Hall sensors on the rotor magnets</a></li>
+<li><a href="inductive-rotor-sensor.html#carrier-circuit-in-ltspice">Carrier circuit in LTspice</a></li>
+<li><a href="inductive-rotor-sensor.html#control-simulation-in-simulink">Control simulation in Simulink</a></li>
+<li><a href="inductive-rotor-sensor.html#design-review-what-the-field-solve-found">Design review: what the field solve found</a></li>
+<li><a href="inductive-rotor-sensor.html#what-the-review-corrected">What the review corrected</a></li>
+<li><a href="inductive-rotor-sensor.html#output-encoder-and-next-steps">Output encoder and next steps</a></li>
+<li><a href="inductive-rotor-sensor.html#papers">Papers</a></li>
+<li><a href="inductive-rotor-sensor.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>This is a concept and simulation study for a 21-period, 4 MHz inductive rotor sensor. There is no PCB schematic, layout or hardware. The LTspice circuits and Simulink model are available below; their results do not establish the accuracy of a built sensor.</p>
+          <p>The proposed rigid ring sits at the motor stack end and keeps the shaft bore clear. A copper target modulates the transmit field, and two receive coils read sine and cosine signals. One sensor cycle per pole pair gives electrical angle at standstill, but an output encoder is still needed for joint position. A review found errors in the initial model; the corrections and untested assumptions are listed below.</p>
+          <p>A design review on 12 November 2026 added a thin-sheet eddy-current solve of the coils, the target and the metal near them. It confirmed the coupling the coil model assumed, but it found that the ring position over the magnet ends does not work as drawn. There, the spinning magnets induce about ten times the wanted signal in the receive coils, a target laid on the magnets keeps only 27% of its signal, and the transmit tank falls below the minimum load of most sensor chips. The fix is to move the coils away from the magnets, stand the target at least 1.5 mm off any metal and wind the transmit coil on two layers. The design review section has the numbers.</p>
+        </div>
+        <p class="meta"><a href="rare-earth-free-joint-motors.html">Motor feasibility study ↗</a> · <a href="../assets/work/inductive-rotor-sensor/inductive-sensor-ltspice.zip">LTspice circuits (zip) ↗</a> · <a href="../assets/work/inductive-rotor-sensor/inductive-sensor-simulink.zip">Simulink model and results (zip) ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/01.png" width="1320" height="620" style="width: min(100%, 72.39rem)" alt="Section through the motor stack end showing a rigid sensing ring above the magnets, beside a face view of the ring with the transmit loop, sine and cosine receive coils and three Hall positions." loading="lazy" decoding="async" />
+          <figcaption>Concept sketch on the NdFeB baseline motor, not a PCB layout. Left, a section through the stack end. Right, the ring over 120° of the machine. The sketch also carries the Hall option studied below. The 12 November review found that this position, 0.4 mm over the magnet ends with the target on the rotor face, does not work as drawn.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="simulation-files" aria-labelledby="simulation-files-heading">
+        <h2 class="sub" id="simulation-files-heading">Simulation files</h2>
+        <div class="prose">
+          <p>The LTspice download contains both behavioural .cir netlists, the coil and netlist generators, analysis code and saved parameters. The original results cover the cases without stator interference. The v2 run finished, but its output has not been analysed or accepted.</p>
+          <p>The Simulink download contains foc_ind_smo.slx, its MATLAB helper scripts and the saved results for three scenarios. The model was saved in R2026a. It tests field-oriented control, observer fusion and fault handling with an assumed sensor budget. It does not establish the accuracy of a manufactured sensor.</p>
+          <p>Each archive has a README with run notes and a file-hash manifest. The LTspice files are circuit netlists; there is no drawn .asc schematic or PCB layout. The downloads omit raw LTspice waveforms and generated Simulink caches.</p>
+          <p>The 12 November review found that the coil values in these netlists are out of date. The plan is to re-run the v2 netlist once the coil is fixed rather than analyse its current output.</p>
+        </div>
+        <p class="meta"><a href="../assets/work/inductive-rotor-sensor/inductive-sensor-ltspice.zip">LTspice circuits and Python tools (zip) ↗</a> · <a href="../assets/work/inductive-rotor-sensor/inductive-sensor-simulink.zip">Simulink model, scripts and saved results (zip) ↗</a></p>
+        </section>
+
+        <section class="project-section" id="why-21-sensor-periods" aria-labelledby="why-21-sensor-periods-heading">
+        <h2 class="sub" id="why-21-sensor-periods-heading">Why 21 sensor periods</h2>
+        <div class="prose">
+          <p>The joint motor in the rotor study has 21 pole pairs, which makes an on-axis magnet chip a poor fit. Every mechanical degree of error becomes 21 electrical degrees. The MT6835&#x27;s factory maximum of ±1° mechanical is ±21° electrical, about 7% less torque per amp, until each unit is calibrated. The magnet also sits on the shaft axis, so it blocks a through bore.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="coil-model" aria-labelledby="coil-model-heading">
+        <h2 class="sub" id="coil-model-heading">Coil model</h2>
+        <div class="prose">
+          <p>The target machine is the rotor study&#x27;s NdFeB baseline: 36 slots, 42 poles, an 8 mm stack and a 48 V bus. The values come from a Python model of idealised loops. It does not check connected traces, vias or clearances. The status column notes where the 12 November field solve changed the picture; the original values are kept.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Item</th><th>Value</th><th>Status</th></tr></thead>
+            <tbody>
+            <tr><td>Ring</td><td>r 40.2 to 45 mm</td><td>Model input, not checked against the housing</td></tr>
+            <tr><td>Transmit coil</td><td>2 inner + 2 outer turns wound in opposition, 0.3 mm traces, 1 oz copper</td><td>Idealised loops</td></tr>
+            <tr><td>Transmit inductance</td><td>1.33 µH, 1.19 nF tank at 4 MHz</td><td>Analytic estimate in free space. The solve gives 1.18 µH with the target at 0.5 mm and about 0.93 µH with the target on the magnets</td></tr>
+            <tr><td>Transmit resistance and Q</td><td>1.75 Ω and Q 19, then about 2.8 Ω and Q 12 with a loss allowance</td><td>Estimate, proximity loss not extracted. Near the magnets the metal adds 1.1 Ω, so Q is about 6 and the parallel resistance about 140 Ω</td></tr>
+            <tr><td>Receive coils</td><td>r = 42.6 ± 1.3 sin(21θ) mm on two layers, sine and cosine</td><td>Two-coil design, see corrections</td></tr>
+            <tr><td>Rotor target</td><td>21-period copper pattern shielding 60% of the flux</td><td>Assumed at first. Solved for a free-standing target: 1 oz copper acts as a near-perfect shield and adds 0.14 Ω</td></tr>
+            <tr><td>Coupling</td><td>About 62.5 nH mutual inductance</td><td>Solved: 68 nH at a 0.5 mm gap with a free-standing target, 18.7 nH with the target 0.1 mm over the magnets</td></tr>
+            <tr><td>Coil-shape error</td><td>2.1° electrical peak to peak before calibration</td><td>Ideal geometry only. With eddy currents the third harmonic is 0.3%, about 0.17° electrical</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="why-not-hall-sensors-on-the-rotor-magnets" aria-labelledby="why-not-hall-sensors-on-the-rotor-magnets-heading">
+        <h2 class="sub" id="why-not-hall-sensors-on-the-rotor-magnets-heading">Why not Hall sensors on the rotor magnets</h2>
+        <div class="prose">
+          <p>Halls are the cheaper idea, so they were checked with Elmer 3D solves on both rotor types. The stator&#x27;s own field reaches the sensor and pulls the reading, worst at peak current.</p>
+          <p>On the NdFeB rotor, a rigid PCB 1 mm off the magnet ends sees ±17 to 21° electrical at peak current. Flex wrapped on the gap cylinder is worse, because it sees as much stray field as magnet field. Over the end turns there is almost no rotor signal at all. The best buildable site is a rigid ring at slot-centre angles within 0.5 mm of the magnets, at ±3 to 4° peak and roughly ±1° at rated current, with a very tight gap. The ferrite spoke rotor gives ±5.6 to 9° at peak.</p>
+          <p>This does not rule Halls out. These numbers have no current compensation in them, and a measured 12-slot, 10-pole machine in Zhang 2025 dropped from 7.4° to about 0.7° with a feedforward term proportional to q-axis current. That has not been simulated on this 36-slot, 42-pole motor. The solves also use linear iron bracketed at μr 100 and 1000 and an approximate end-turn current sheet.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/02.png" width="1320" height="580" style="width: min(100%, 77.38rem)" alt="Worst-case Hall error on the NdFeB rotor at arbitrary angles, before any current compensation. The chart&#x27;s headline covers these sites only. The slot-centre result in the text was a follow-up solve at 0.3 to 0.5 mm." loading="lazy" decoding="async" />
+          <figcaption>Worst-case Hall error on the NdFeB rotor at arbitrary angles, before any current compensation. The chart&#x27;s headline covers these sites only. The slot-centre result in the text was a follow-up solve at 0.3 to 0.5 mm.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="carrier-circuit-in-ltspice" aria-labelledby="carrier-circuit-in-ltspice-heading">
+        <h2 class="sub" id="carrier-circuit-in-ltspice-heading">Carrier circuit in LTspice</h2>
+        <div class="prose">
+          <p>The circuit is behavioural. A negative conductance stands in for the oscillator driver, the pickup comes from the coil model&#x27;s Fourier series, and the ×20 amplifier is ideal. With the stator&#x27;s stray field switched off, it gives these results at 350 and 1400 Hz electrical:</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Quantity</th><th>Result</th></tr></thead>
+            <tbody>
+            <tr><td>Tank amplitude</td><td>2.95 V peak at 4.0 MHz</td></tr>
+            <tr><td>Demodulated amplitude</td><td>1.78 V</td></tr>
+            <tr><td>Filter group delay</td><td>4.1 µs, 2.1° electrical at 1400 Hz</td></tr>
+            <tr><td>Largest shape error</td><td>1.03° electrical, 4th harmonic, from the ideal coil model</td></tr>
+            <tr><td>Noise at the ADC samples</td><td>0.09 to 0.14° electrical rms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>The stray-field case has no result. Those runs were stopped early, because an ideal amplifier cannot show the problem that matters. By hand, 12 A peak to peak of 40 kHz PWM ripple couples about 0.1 V into a receive coil that carries about 80 mV of signal, which would clip a ×20 stage on a 2.5 V rail. A second netlist adds amplifier rails, a high-pass filter and the higher coil loss. It ran to completion, but its output has not been analysed, so no numbers from it are quoted here.</p>
+          <p>The review changed two of these points. The 1.03° shape error comes from the ideal coil model; with real eddy currents the third harmonic is 0.3%, about 0.17° electrical, so an error that large is no longer expected. The model also left out the magnets&#x27; own field in the receive coils, which is 5 to 13 times larger than the stator stray field it did include.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="control-simulation-in-simulink" aria-labelledby="control-simulation-in-simulink-heading">
+        <h2 class="sub" id="control-simulation-in-simulink-heading">Control simulation in Simulink</h2>
+        <div class="prose">
+          <p>The controller is field-oriented control at 40 kHz with an extended Kalman filter that fuses the inductive angle with a sliding-mode back-EMF observer. The observer fades out at low speed and takes over above about 40 Hz electrical if the inductive channel fails.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Scenario</th><th>Filter angle error</th><th>Other</th></tr></thead>
+            <tbody>
+            <tr><td>Zero-speed hold, load steps to 3 N·m and −1.5 N·m</td><td>0.13° electrical rms, 1.6° max</td><td>Rotor moves up to 3.9° mechanical and recovers in about 30 ms</td></tr>
+            <tr><td>Ramp to 300 rad/s and back, 1 N·m step at speed</td><td>0.07° rms, 0.36° max</td><td>Raw inductive angle 1.1° rms, mostly delay</td></tr>
+            <tr><td>Inductive output frozen at 200 rad/s, then ramp-down</td><td>0.06° rms before the fault</td><td>Fault latched in 0.5 ms. Observer alone 0.64° rms, 3.0° max. Torque off at 18 rad/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>These results show the fusion and fault logic working against the assumed sensor. They say nothing about how accurate a real sensor would be. The sensor model comes from the stray-free LTspice runs, so PWM pickup and clipping are absent. The plant is an averaged inverter with no dead time or ripple, and it assumes 50 µH phase inductance where the rotor study&#x27;s FEMM model gives about 65 µH. A frozen output at standstill cannot be caught from the angle alone, because no motion contradicts it.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/03.png" width="1320" height="1038" style="width: min(100%, 43.24rem)" alt="Zero-speed hold. Black is the filter angle used by the controller. The orange spikes at the load steps are the back-EMF observer, which is no use at this speed." loading="lazy" decoding="async" />
+          <figcaption>Zero-speed hold. Black is the filter angle used by the controller. The orange spikes at the load steps are the back-EMF observer, which is no use at this speed.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/04.png" width="1320" height="1046" style="width: min(100%, 42.91rem)" alt="Speed ramp with a load step. Blue is the raw inductive error, mostly demodulator delay, which the filter&#x27;s measurement model removes." loading="lazy" decoding="async" />
+          <figcaption>Speed ramp with a load step. Blue is the raw inductive error, mostly demodulator delay, which the filter&#x27;s measurement model removes.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/05.png" width="1320" height="1046" style="width: min(100%, 42.91rem)" alt="Frozen sensor at 0.15 s. The observer carries the drive until torque off at 0.43 s, after which the angle estimate is meaningless. Torque off here means zero volts on the phases, so about 3 A circulates and the 0.3 N·m load back-drives the rotor at about 5 rad/s." loading="lazy" decoding="async" />
+          <figcaption>Frozen sensor at 0.15 s. The observer carries the drive until torque off at 0.43 s, after which the angle estimate is meaningless. Torque off here means zero volts on the phases, so about 3 A circulates and the 0.3 N·m load back-drives the rotor at about 5 rad/s.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="design-review-what-the-field-solve-found" aria-labelledby="design-review-what-the-field-solve-found-heading">
+        <h2 class="sub" id="design-review-what-the-field-solve-found-heading">Design review: what the field solve found</h2>
+        <div class="prose">
+          <p>On 12 November 2026 the concept was reviewed with a thin-sheet eddy-current solve. The coils are filaments, as in the coil model, and the target and nearby metal are triangle meshes carrying sheet currents, solved at 4 MHz with bfieldtools. It does not compute the transmit trace&#x27;s own AC resistance, which is still the earlier estimate, it treats steel with one linear permeability, and it has no stator teeth or housing.</p>
+          <p>The coil model&#x27;s main number holds up. The solve gives 68 nH of transmit-to-receive coupling at a 0.5 mm gap, against the 63 nH assumed. The third harmonic is 0.3%, about 0.17° electrical, rather than the 1.7% and roughly 1° the ideal model predicted, so a plain sinusoidal receive outline is good enough for a first board. The 35 µm target thickness is not a problem: the sheet acts as a near-perfect shield and adds only 0.14 Ω to the transmit coil.</p>
+          <p>The placement is the problem. As drawn, the ring sits 0.4 mm over the magnet ends with the target on the rotor face. That position has three faults the earlier work missed.</p>
+          <p>Magnet back-EMF. The receive coil has 21 periods and the rotor has 21 pole pairs, so the coil is a search coil for the magnets&#x27; axial leakage field. At the drawn position the magnets induce about 0.5 to 0.7 V at 1.4 to 2.1 kHz, roughly ten times the wanted signal. No earlier model included it: the LTspice model only had the stator&#x27;s stray field, which is 5 to 13 times smaller. At 3 mm from the magnets the same sum gives 37 to 55 mV. That is far below the carrier frequency, so a chip with a band-pass front end can reject it, but only if it does not overload first.</p>
+          <p>Metal behind the target. A target laid on the magnets keeps 27% of its signal, because the bare metal between the lobes shields the field nearly as well as the copper lobes do. The target copper needs at least 1.5 mm of standoff from any metal, for example a 1.6 mm FR-4 target with copper on the sensor side only.</p>
+          <p>Transmit tank. With the target on the magnets, the transmit inductance falls from 1.33 to about 0.93 µH and the parallel resistance to about 140 Ω, below the minimum of most candidate chips. The same 2+2 turns on two layers in series give about 4.9 µH and about 2.7 kΩ in free space.</p>
+          <p>The gap also matters more than the earlier notes assumed. The coupling is 88, 68, 35, 18, 10 and 3 nH at 0.3, 0.5, 1.0, 1.5, 2.0 and 3.0 mm, so the signal halves about every 0.55 mm. The review suggests a nominal gap of 0.5 to 1.0 mm with axial runout under about ±0.15 mm.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Case (target gap 0.5 mm unless noted)</th><th>Tx L, µH</th><th>Loss added to Tx, Ω</th><th>Coupling M, nH</th><th>Share of free-standing</th></tr></thead>
+            <tbody>
+            <tr><td>No target (free space)</td><td>1.33</td><td>0</td><td>0</td><td></td></tr>
+            <tr><td>Free-standing target</td><td>1.18</td><td>0.14</td><td>68</td><td>100%</td></tr>
+            <tr><td>Free-standing target, 1.0 mm gap</td><td>1.25</td><td>0.08</td><td>35</td><td></td></tr>
+            <tr><td>Free-standing target, 3.0 mm gap</td><td>1.32</td><td>0.01</td><td>3</td><td></td></tr>
+            <tr><td>Target 0.1 mm above magnet face (as drawn)</td><td>0.93</td><td>1.09</td><td>18.7</td><td>27%</td></tr>
+            <tr><td>Target 0.8 mm above magnet face</td><td>1.06</td><td>0.54</td><td>44.6</td><td>65%</td></tr>
+            <tr><td>Target 1.6 mm above magnet face</td><td>1.12</td><td>0.32</td><td>57</td><td>84%</td></tr>
+            <tr><td>Target 1.6 mm above steel</td><td>1.14</td><td>0.49</td><td>61</td><td>89%</td></tr>
+            <tr><td>Target 0.8 mm above solid copper or aluminium</td><td>1.04</td><td>0.16</td><td>40</td><td>59%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>These are solver results on idealised geometry. None of them has been measured.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/06.png" width="1320" height="596" style="width: min(100%, 75.30rem)" alt="Line chart on a log scale of coupling against target gap, falling from 88 nH at 0.3 mm to 3 nH at 3 mm, with the earlier 63 nH assumption marked just under the 68 nH solver point at 0.5 mm." loading="lazy" decoding="async" />
+          <figcaption>Transmit-to-receive coupling against gap for a free-standing target, from the thin-sheet solve at 4 MHz. The signal halves about every 0.55 mm. The open circle is the 63 nH the coil model assumed at 0.5 mm.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/07.png" width="1320" height="596" style="width: min(100%, 75.30rem)" alt="Line chart of coupling against standoff from a magnet face, steel and solid copper or aluminium. All three approach the 68 nH free-standing line beyond 1.5 mm; the as-drawn point on the magnets is 18.7 nH." loading="lazy" decoding="async" />
+          <figcaption>Coupling at a 0.5 mm gap with metal behind the target, against the standoff between the target copper and that metal. As drawn, 0.1 mm over the magnets, the target keeps 27% of the free-standing 68 nH. Steel uses one linear permeability, µr 100.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/08.png" width="1320" height="596" style="width: min(100%, 75.30rem)" alt="Bar chart of magnet EMF at 1400 Hz and 2100 Hz electrical against distance from the magnet ends: about 484 and 725 mV at 0.5 mm, falling to 37 and 55 mV at 3 mm, against a 60 to 150 mV band for the wanted signal." loading="lazy" decoding="async" />
+          <figcaption>Low-frequency EMF the magnets would induce in the receive coil, from 2π·f·B·A with a 348 mm² effective area and the axial field fundamentals of the earlier Elmer solves. The shaded band is the wanted carrier signal. This is a hand sum, not a solve of the receive coil.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/inductive-rotor-sensor/09.png" width="1320" height="596" style="width: min(100%, 75.30rem)" alt="Bar chart of transmit tank parallel resistance: about 400 Ω as drawn in free space, about 140 Ω with the target on the magnets and about 2700 Ω for a two-layer winding, against chip minimums of 100, 167 and 250 Ω." loading="lazy" decoding="async" />
+          <figcaption>Transmit tank parallel resistance on a log scale, against the datasheet minimums as dashed lines. The target-on-magnets case uses the solve plus the earlier trace loss estimate; the free-space values are analytic. The trace AC resistance has not been extracted.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="what-the-review-corrected" aria-labelledby="what-the-review-corrected-heading">
+        <h2 class="sub" id="what-the-review-corrected-heading">What the review corrected</h2>
+        <div class="prose">
+          <p>A second pass through the sources changed these conclusions. The 12 November design review added the last four rows and the notes marked with its date:</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>First pass</th><th>Correction</th></tr></thead>
+            <tbody>
+            <tr><td>The two-coil pattern suits any sensor IC</td><td>IPS2200 uses two receive coils, MLX90510 three and MLX90520 six. This pattern only suits the first, or a discrete readout. 12 Nov: TI LDC5072-Q1 and Renesas IPS2550 also use two coils</td></tr>
+            <tr><td>MLX90510&#x27;s ±0.36° electrical is the expected accuracy</td><td>That is the IC&#x27;s specification. It leaves out errors from a custom target, PCB and mounting. 12 Nov: MLX90510 is no longer the baseline, so this is not the number to beat</td></tr>
+            <tr><td>Coupling k = 4.7%</td><td>4.7% is M/Ltx. Conventional k would be about 7.7% with an assumed 0.5 µH receive coil, and neither is validated</td></tr>
+            <tr><td>About 0.3° electrical calibrated assembly error, scaled from An 2026</td><td>Withdrawn. An 2026 also uses a full-circle ring, not the arc the first pass described, and its tests do not scale linearly to these tolerances</td></tr>
+            <tr><td>Constant 60% target shielding</td><td>35 µm copper at 4 MHz is about one skin depth thick, so this needs a thin-conductor model or a resolved solve. 12 Nov: retired. The test for a thin sheet is its sheet resistance against the field scale, and it passes by over 100 times. The solve shows 1 oz copper acts as a near-perfect shield</td></tr>
+            <tr><td>Filter chain with oversampling and averaging</td><td>18 kHz Butterworth plus an eight-sample average adds about 23.4 µs, and the average alone gives only about 29 dB around the PWM frequency. 12 Nov: with a sensor chip, a single RC near 100 kHz at the ADC pin is enough</td></tr>
+            <tr><td>The Kalman filter can check calibration</td><td>It consumes the same sensor. Accuracy needs an independent encoder</td></tr>
+            <tr><td>IPS2200 or MLX90510 as the sensor chip</td><td>IPS2200 is listed end of life, and MLX90510 is 5 V only and needs a three-phase coil, so neither is the baseline. The current pick for a first coupon is TI LDC5072-Q1, with Renesas IPS2550 as the alternate. Their datasheet limits still need confirming before ordering</td></tr>
+            <tr><td>Ring 0.4 mm over the magnet ends, target on the rotor face</td><td>Does not work as drawn: magnet EMF about ten times the signal, 27% of the target signal left and a transmit tank below most chips&#x27; minimum. See the design review section</td></tr>
+            <tr><td>Flex tail carrying the coil signals over the end windings</td><td>Dropped. The end turns carry 48 V edges and the full phase current. The chip goes next to the coils, within about 10 mm of the coil exits, and only supply and the demodulated outputs leave the board</td></tr>
+            <tr><td>Single-layer transmit coil, 1.33 µH</td><td>Too low and too lossy near metal. The same turns on two layers in series give about 4.9 µH</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="output-encoder-and-next-steps" aria-labelledby="output-encoder-and-next-steps-heading">
+        <h2 class="sub" id="output-encoder-and-next-steps-heading">Output encoder and next steps</h2>
+        <div class="prose">
+          <p>The same approach could read the gearbox output with a two-track 32/31 vernier ring. If each track really held ±0.36° electrical, the fine track would contribute ±0.011° mechanical, with a margin of about 7.8 times on picking the right period. That is a paper bound and leaves out runout, timing skew and coupling between tracks. The ±0.36° is the MLX90510 specification, and that chip is no longer the baseline, so the bound needs redoing for the chosen chip. Using it for gearbox deflection damping depends on noise rather than accuracy, and the gearbox stiffness has not been measured.</p>
+          <p>The earlier plan was to choose a sensor IC, then run an eddy-current model. The 12 November review did a first pass of both. The next steps now are:</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Step</th><th>Why</th></tr></thead>
+            <tbody>
+            <tr><td>Evaluate putting the coils on the hub controller board, a ring at about 20 to 28 mm radius facing a target on the rotor bell</td><td>Removes the flex tail, puts the chip next to the coils and moves them 10 mm or more from the magnets. The period shrinks to about 7 mm, so the signal falls off with gap almost twice as fast</td></tr>
+            <tr><td>FastHenry on the transmit trace</td><td>The trace&#x27;s AC resistance with proximity loss is still an estimate</td></tr>
+            <tr><td>End-winding stray field at that radius, from the existing Elmer model</td><td>Not computed yet for the hub position</td></tr>
+            <tr><td>A coupon with the chip, spun with the magnets present</td><td>Measures the magnet pickup directly. Only a spin test shows whether the chip&#x27;s front end tolerates it</td></tr>
+            <tr><td>Accuracy against an independent encoder</td><td>The Kalman filter cannot check its own sensor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="project-section" id="papers" aria-labelledby="papers-heading">
+        <h2 class="sub" id="papers-heading">Papers</h2>
+        <div class="prose">
+          <p>Sources for the sensor study. The collection has 30 entries, including 23 with a checked PDF. The table lists the main references and which parts were reviewed.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Paper</th><th>Used for</th><th>Checked</th></tr></thead>
+            <tbody>
+            <tr><td><a href="https://arxiv.org/abs/2503.14627">Kuntz et al. 2025, coupled PCB coil sensors ↗</a></td><td>Sensor mechanism and simulation method</td><td>Design and FEM sections</td></tr>
+            <tr><td><a href="https://doi.org/10.1109/JSEN.2026.3702841">An et al. 2026, misalignment-tolerant eddy-current encoder ↗</a></td><td>Full-circle coarse and fine tracks, calibration</td><td>Architecture, calibration, results</td></tr>
+            <tr><td><a href="https://doi.org/10.23919/ICEMS66262.2025.11317574">Nishiyama et al. 2025, inductive sensor for PMSM rotor angle ↗</a></td><td>Target overlap as a sweep direction</td><td>Full paper</td></tr>
+            <tr><td><a href="https://doi.org/10.1109/ACCESS.2021.3131344">Gao et al. 2021, planar inductive absolute angle sensor ↗</a></td><td>Adjacent-period absolute decoding (63/64)</td><td>Architecture, experiment</td></tr>
+            <tr><td><a href="https://doi.org/10.1109/SAS.2018.8336708">Nauduri et al. 2018, planar inductive sensor for PMSM control ↗</a></td><td>One-time offset calibration, loaded startup</td><td>Implementation, experiments</td></tr>
+            <tr><td><a href="https://doi.org/10.1109/ICECS.2007.4510933">Jow and Ghovanloo 2007, printed spiral coils ↗</a></td><td>Approximate coil loss model</td><td>Equations checked</td></tr>
+            <tr><td><a href="https://doi.org/10.1109/IECON58223.2025.11221834">Zhang et al. 2025, armature reaction compensation ↗</a></td><td>Current feedforward for Hall sensors</td><td>Measured result checked</td></tr>
+            <tr><td><a href="https://doi.org/10.3390/s24154880">Kuntz et al. 2024, multi-winding receiver coils ↗</a></td><td>Lead for a manufacturable receive coil</td><td>Opening sections only</td></tr>
+            <tr><td><a href="https://doi.org/10.3390/s22134683">Hoxha et al. 2022, PCB rotary sensor optimisation ↗</a></td><td>Lead for geometry optimisation</td><td>Abstract and conclusion only</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="humanoid-upper-body.html">Humanoid upper body</a><p>Rotor sensing for the joint motors</p></li>
+<li><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study</a><p>Sensor concept for the motor study</p></li>
+<li><a href="nn-motor-control.html">Neural-network motor control: PMSM and EESM</a><p>Rotor estimation and motor control</p></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a><p>Motor-controller and position-sensor designs</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="nn-motor-control.html">← Neural-network motor control: PMSM and EESM</a>
+          <a href="or-lighting-arm.html">OR lighting arm →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="inductive-rotor-sensor.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>

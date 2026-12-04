@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two-channel 125 MSPS ADC board — Darsh Patel</title>
+    <meta name="description" content="The schematic and layout are complete for a two-channel, 14-bit, 125 MSPS data acquisition board. ERC and DRC report no errors. The board has not been fabricated; the results are simulations and calculations." />
+    <meta property="og:title" content="Two-channel 125 MSPS ADC board — Darsh Patel" />
+    <meta property="og:description" content="The schematic and layout are complete for a two-channel, 14-bit, 125 MSPS data acquisition board. ERC and DRC report no errors. The board has not been fabricated; the results are simulations and calculations." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/adc-fmc-board" />
+    <link rel="canonical" href="adc-fmc-board.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('content'))"></script>
+  </head>
+  <body>
+    <a class="skip" href="adc-fmc-board.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="adc-fmc-board.html#overview">Overview</a></li>
+<li><a href="adc-fmc-board.html#project-images">Images</a></li>
+<li><a href="adc-fmc-board.html#analog-input-chain">Analog input chain</a></li>
+<li><a href="adc-fmc-board.html#power-clock-and-control">Power, clock and control</a></li>
+<li><a href="adc-fmc-board.html#pcb-layout">PCB layout</a></li>
+<li><a href="adc-fmc-board.html#via-transition-simulation">Via transition simulation</a></li>
+<li><a href="adc-fmc-board.html#fpga-design">FPGA design</a></li>
+<li><a href="adc-fmc-board.html#receiver-clocking-and-capture">Receiver: clocking and capture</a></li>
+<li><a href="adc-fmc-board.html#receiver-verification-and-timing">Receiver: verification and timing</a></li>
+<li><a href="adc-fmc-board.html#startup-sequence">Startup sequence</a></li>
+<li><a href="adc-fmc-board.html#fast-path-and-capture-path-planned">Fast path and capture path (planned)</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="ecen442-test-point-pcb.html">ECEN 442 test-point PCB</a></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Two-channel 125 MSPS ADC board</h1>
+        <p class="meta">Personal · KiCad 10 · Fall 2026 · in design, not fabricated <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span><span class="ai-badge" title="Feasibility study">Feasibility study</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="adc-fmc-board.html#overview">Overview</a></li>
+<li><a href="adc-fmc-board.html#project-images">Images</a></li>
+<li><a href="adc-fmc-board.html#analog-input-chain">Analog input chain</a></li>
+<li><a href="adc-fmc-board.html#power-clock-and-control">Power, clock and control</a></li>
+<li><a href="adc-fmc-board.html#pcb-layout">PCB layout</a></li>
+<li><a href="adc-fmc-board.html#via-transition-simulation">Via transition simulation</a></li>
+<li><a href="adc-fmc-board.html#fpga-design">FPGA design</a></li>
+<li><a href="adc-fmc-board.html#receiver-clocking-and-capture">Receiver: clocking and capture</a></li>
+<li><a href="adc-fmc-board.html#receiver-verification-and-timing">Receiver: verification and timing</a></li>
+<li><a href="adc-fmc-board.html#startup-sequence">Startup sequence</a></li>
+<li><a href="adc-fmc-board.html#fast-path-and-capture-path-planned">Fast path and capture path (planned)</a></li>
+<li><a href="adc-fmc-board.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>The schematic and layout are complete for a two-channel, 14-bit, 125 MSPS data acquisition board. ERC and DRC report no errors. The board has not been fabricated; the results are simulations and calculations.</p>
+          <p>An Analog Devices AD9648 samples current and voltage signals and sends them to a Digilent Nexys Video FPGA board through an FMC connector. Its 16 LVDS pairs run at 250 Mb/s each. This interface was chosen to leave more timing margin than the faster ADC options.</p>
+          <p>The design is open source on GitHub. The hardware files use the CERN-OHL-S 2.0 license, the code uses the MIT license and the documents use CC BY 4.0. The ai-context folder holds the prompts, design rules, workflow and Claude skill that were used to design the board with AI tools.</p>
+        </div>
+        <p class="meta"><a href="https://github.com/darshp848/adc-fmc-board">design files on GitHub (open source) ↗</a> · <a href="../assets/work/adc-fmc-board/schematic.pdf">schematic (PDF) ↗</a></p>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/01.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="KiCad 3D view. The two BNC and two SMA inputs are on the left edge. The AD9648 is at the centre right. Its LVDS lines go to vias at the right, where the FMC connector is on the bottom side." loading="lazy" decoding="async" />
+          <figcaption>KiCad 3D view. The two BNC and two SMA inputs are on the left edge. The AD9648 is at the centre right. Its LVDS lines go to vias at the right, where the FMC connector is on the bottom side.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/02.png" width="1320" height="596" style="width: min(100%, 75.30rem)" alt="The full schematic: channel A and channel B inputs, the ADC, the FMC connector, power, the clock and the control translators. The PDF link above shows it at full size." loading="lazy" decoding="async" />
+          <figcaption>The full schematic: channel A and channel B inputs, the ADC, the FMC connector, power, the clock and the control translators. The PDF link above shows it at full size.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="analog-input-chain" aria-labelledby="analog-input-chain-heading">
+        <h2 class="sub" id="analog-input-chain-heading">Analog input chain</h2>
+        <div class="prose">
+          <p>Each channel has an SMA connector and a BNC connector in parallel. Both connect to one 49.9 Ω terminator, so the input load is 50 Ω. Use only one connector on each channel at a time. The input range is ±1 V.</p>
+          <p>A 499 Ω resistor connects the input to an OPA810 buffer. The buffer isolates the connector from the bias current of the next stage. Without the buffer, the next stage put 28 mV back onto the input. One half of an ADA4930-2 fully differential amplifier then makes the signal differential and sets its common-mode voltage to the 0.9 V of the ADC. A 33 Ω and 47 pF filter is at the ADC pins.</p>
+          <p>One channel was simulated in LTspice with the vendor models of the OPA810 and the ADA4930. The table compares the results with the targets.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Check</th><th>Result</th><th>Target</th></tr></thead>
+            <tbody>
+            <tr><td>Gain, connector to ADC</td><td>0.779 V/V (−2.17 dB)</td><td>Calibrate on each channel</td></tr>
+            <tr><td>Flatness, DC to 1 MHz</td><td>0.09 %</td><td>±1 %</td></tr>
+            <tr><td>−3 dB bandwidth</td><td>50.1 MHz</td><td>20 MHz or more</td></tr>
+            <tr><td>Delay, connector zero crossing to ADC zero crossing</td><td>6.8 ns</td><td>25 ns or less</td></tr>
+            <tr><td>Settling to 0.1 % after a 3.2 V step</td><td>14.6 ns</td><td></td></tr>
+            <tr><td>Recovery after a −2 V overload</td><td>31 ns, to within 0.78 mV</td><td></td></tr>
+            <tr><td>Driver noise at the ADC, DC to 20 MHz</td><td>31.6 µV rms</td><td></td></tr>
+            <tr><td>Total noise with the ADC, referred to the connector</td><td>approximately 105 µV rms (calculated)</td><td>300 µV rms or less</td></tr>
+            <tr><td>ADC pin voltage for ±5 V at the connector</td><td>0.20 V to 1.60 V</td><td>−0.3 V to 2.0 V</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Protection resistor. The OPA810 input accepts 10 mA continuous. With the first value of 100 Ω, a −5 V fault at the connector sends approximately 20 mA into the input clamp. The revised design uses 499 Ω. The same fault now sends approximately 4 mA. This estimate uses the negative clamp voltage of approximately -3 V on the -2.5 V supply.</p>
+          <p>\[ I_{\mathrm{clamp}} \approx \frac{|-5-(-3)|}{499} = 4.0\,\mathrm{mA} \]</p>
+          <p>Terminator rating. A ±5 V fault into 49.9 Ω is 0.5 W. An 0402 resistor survives only approximately ±1.8 V continuous. The design specifies a 1206 resistor rated at 0.25 W. Its nominal power limit corresponds to approximately ±3.5 V continuous, before temperature derating.</p>
+          <p>\[ P_R = \frac{V_{\mathrm{in}}^2}{R} = \frac{5^2}{49.9} \approx 0.50\,\mathrm{W} \]</p>
+          <p>\[ |V_{\mathrm{in,max}}| = \sqrt{P_{\mathrm{rated}}R} = \sqrt{0.25\times49.9} \approx 3.53\,\mathrm{V} \]</p>
+          <p>Noise. The SNR of the AD9648 is approximately 74.5 dBFS. For a 2 Vpp span, this is 133 µV rms in the 62.5 MHz Nyquist band, or 96 µV rms in 20 MHz referred to the connector. The root-sum-square with the 40.5 µV driver noise is approximately 105 µV rms. This estimate assumes uncorrelated noise sources and a flat ADC noise density over the Nyquist band.</p>
+          <p>\[ v_{n,\mathrm{in}} = \sqrt{v_{n,\mathrm{ADC,in}}^2 + v_{n,\mathrm{driver,in}}^2} \]</p>
+          <p>\[ v_{n,\mathrm{in}} \approx \sqrt{96^2+40.5^2} = 104.2\,\mathrm{\mu V_{rms}} \]</p>
+          <p>Anti-aliasing. The single RC pole gives −6.4 dB at 62.5 MHz and −30.6 dB at 187.5 MHz. This filter is weak. It is acceptable because the external sensor limits the bandwidth. If the sensor bandwidth is more than 60 MHz, the next revision needs a second-order filter.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/03.png" width="1250" height="496" style="width: min(100%, 85.69rem)" alt="Channel A in the schematic: the SMA input and 49.9 Ω terminator, the 499 Ω protection resistor, the OPA810 buffer and the ADA4930 driver." loading="lazy" decoding="async" />
+          <figcaption>Channel A in the schematic: the SMA input and 49.9 Ω terminator, the 499 Ω protection resistor, the OPA810 buffer and the ADA4930 driver.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="power-clock-and-control" aria-labelledby="power-clock-and-control-heading">
+        <h2 class="sub" id="power-clock-and-control-heading">Power, clock and control</h2>
+        <div class="prose">
+          <p>The board gets 3.3 V and 12 V from the FMC connector. Two TPS7A20 LDOs make the 1.8 V analog and 1.8 V digital rails for the ADC. A TLV767 LDO makes +5 V from 12 V for the buffers. An LM27761 charge pump makes −2.5 V. A ferrite and a 10 µF capacitor filter the 3.3 V rail for the amplifiers and the clock. The board takes approximately 0.37 A from the FMC 3.3 V rail. The FMC limit is 3 A.</p>
+          <p>A Si531 oscillator supplies a 125 MHz LVDS clock to the ADC through 0.1 µF coupling capacitors.</p>
+          <p>The FPGA control pins operate at 2.5 V. The absolute maximum of the ADC control pins is 2.0 V. An SN74AXC4T774 translator connects the SPI bus between the two voltages. For a read, the FPGA changes the direction of the SDIO line. Pull resistors hold each control line at a safe level when the FPGA is not configured.</p>
+          <p>The AD9648 starts in 1.8 V CMOS output mode. In this mode, it drives CMOS levels into the LVDS inputs of the FPGA. A 4.7 kΩ pull-up against the 26 kΩ internal pull-down holds the OEB pin at 1.52 V. The minimum high level is 1.22 V, so the outputs stay off at power-up. The firmware selects LVDS over SPI and then enables the outputs.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="pcb-layout" aria-labelledby="pcb-layout-heading">
+        <h2 class="sub" id="pcb-layout-heading">PCB layout</h2>
+        <div class="prose">
+          <p>The board uses the VITA 57.1 single-width outline, 76.5 × 69 mm. It has four layers. Both inner layers are solid ground, so each signal trace has a continuous return path. The ground has no split. The placement keeps the analog inputs on the left, the ADC in the middle, and the LVDS lines and the FMC connector on the right.</p>
+          <p>Python scripts in KiCad 10 place the parts and draw each trace. The routing is scripted without an autorouter. After a change, the scripts run again and rebuild the board.</p>
+          <p>A 2D field solver sets the trace widths. Its results agree with the Hammerstad-Jensen equations within approximately 2 %.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Structure</th><th>Geometry</th><th>Result</th></tr></thead>
+            <tbody>
+            <tr><td>LVDS pair over ground</td><td>0.12 mm trace, 0.15 mm gap</td><td>approximately 100 Ω differential</td></tr>
+            <tr><td>Analog input trace</td><td>0.16 mm trace</td><td>approximately 50 Ω</td></tr>
+            <tr><td>Ground pour next to a pair</td><td>0.25 mm gap or more</td><td>less than 0.5 % change in impedance</td></tr>
+            <tr><td>Space between two pairs</td><td>0.25 mm</td><td>approximately 0.4 % crosstalk</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>The LVDS data lines are 17.5 mm to 38.1 mm long. The clock line (DCO) is 27.2 mm long. The difference gives −57 ps to +63 ps of skew, which is inside the receiver timing margin. The two lines of each pair match within 0.57 mm.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/04.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Top side. Channel A is at the top and channel B is at the bottom. Each input goes through its buffer to the ADA4930 driver at the centre, then to the AD9648. The seven loop test points have silkscreen labels for +5VA, -2V5A, +3V3A, AVDD, DRVDD and the two GND points." loading="lazy" decoding="async" />
+          <figcaption>Top side. Channel A is at the top and channel B is at the bottom. Each input goes through its buffer to the ADA4930 driver at the centre, then to the AD9648. The seven loop test points have silkscreen labels for +5VA, -2V5A, +3V3A, AVDD, DRVDD and the two GND points.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/05.jpg" width="1320" height="990" style="width: min(100%, 45.33rem)" alt="Bottom side. The FMC connector is at the left (the black block is a simplified 3D model). The pads in the centre are under the ADC." loading="lazy" decoding="async" />
+          <figcaption>Bottom side. The FMC connector is at the left (the black block is a simplified 3D model). The pads in the centre are under the ADC.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/06.png" width="1300" height="1173" style="width: min(100%, 37.68rem)" alt="Top copper. The LVDS pairs leave the right side of the ADC and go to vias above the FMC connector." loading="lazy" decoding="async" />
+          <figcaption>Top copper. The LVDS pairs leave the right side of the ADC and go to vias above the FMC connector.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/07.png" width="1300" height="1173" style="width: min(100%, 37.68rem)" alt="Bottom copper and the FMC connector footprint. The LVDS pairs from the top layer continue here into the connector rows." loading="lazy" decoding="async" />
+          <figcaption>Bottom copper and the FMC connector footprint. The LVDS pairs from the top layer continue here into the connector rows.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/08.png" width="1300" height="750" style="width: min(100%, 58.93rem)" alt="Field-solver results for the LVDS pair. The selected geometry is 0.12 mm traces with a 0.15 mm gap." loading="lazy" decoding="async" />
+          <figcaption>Field-solver results for the LVDS pair. The selected geometry is 0.12 mm traces with a 0.15 mm gap.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="via-transition-simulation" aria-labelledby="via-transition-simulation-heading">
+        <h2 class="sub" id="via-transition-simulation-heading">Via transition simulation</h2>
+        <div class="prose">
+          <p>The LVDS pairs change from the bottom layer to the top layer near the FMC connector. An openEMS model, using a 3D FDTD solver, represents this via transition. The model has two signal vias 1.27 mm apart. The simulation compares the transition with and without ground vias next to the signal vias.</p>
+          <p>1 GHz is approximately the highest frequency in a 0.3 ns LVDS edge. At 1 GHz, the transition reflects approximately 3 % (−30.5 dB) and loses 0.04 dB. The ground vias change the reflection by only approximately 1 dB, because the partner trace carries most of the return current. A ground via next to each signal via provides the common-mode return.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/09.png" width="1300" height="750" style="width: min(100%, 58.93rem)" alt="openEMS results for the differential via transition, with and without ground stitching vias. The dashed line marks 1 GHz." loading="lazy" decoding="async" />
+          <figcaption>openEMS results for the differential via transition, with and without ground stitching vias. The dashed line marks 1 GHz.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="fpga-design" aria-labelledby="fpga-design-heading">
+        <h2 class="sub" id="fpga-design-heading">FPGA design</h2>
+        <div class="prose">
+          <p>The FPGA design has two paths after the receiver. The fast path calibrates each sample, compares it with a threshold and drives an output pin. The capture path keeps a record around a trigger and sends it to a host computer. An SPI controller configures the ADC before both paths start. The diagram shows the planned blocks. Only the receiver is written and verified.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/10.png" width="1320" height="1037" style="width: min(100%, 43.28rem)" alt="FPGA block diagram. Blue blocks are verified in simulation and place-and-route. Blue arrows show the separate DCO clock path. Dashed blocks and routes are planned; grey blocks are external hardware." loading="lazy" decoding="async" />
+          <figcaption>FPGA block diagram. Blue blocks are verified in simulation and place-and-route. Blue arrows show the separate DCO clock path. Dashed blocks and routes are planned; grey blocks are external hardware.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="receiver-clocking-and-capture" aria-labelledby="receiver-clocking-and-capture-heading">
+        <h2 class="sub" id="receiver-clocking-and-capture-heading">Receiver: clocking and capture</h2>
+        <div class="prose">
+          <p>The ADC output clock (DCO) is 125 MHz. It enters the FPGA on a clock-capable pin pair, through an IBUFDS buffer with the internal 100 Ω termination. A BUFIO buffer clocks the input registers of the 15 data lanes. A BUFR buffer clocks the fabric logic in the same clock region. This path has no MMCM, so the receiver does not wait for a PLL lock. The 14 data pairs, the overrange pair and DCO are all in bank 15, because a BUFIO clocks only the I/O of its own bank. The bank operates at VADJ = 2.5 V for the LVDS_25 inputs.</p>
+          <p>The ADC changes each data bit on both clock edges, so each lane carries 250 Mb/s. Each lane goes into an IDDR register in SAME_EDGE_PIPELINED mode. This mode gives the rising-edge bit and the falling-edge bit together on one rising edge. In interleaved mode, the rising-edge bits are channel A and the falling-edge bits are channel B. A separate simulation of the IDDR primitive confirmed which two bits it outputs together before receiver implementation.</p>
+          <p>For each 8 ns clock cycle, the receiver outputs one signed 14-bit sample for each channel, an overrange flag for each channel and a valid flag. Both samples come from the same sampling instant.</p>
+          <p>An asynchronous inhibit input clears the outputs at once. It also operates when the ADC clock is stopped. Two synchronizer flip-flops release the inhibit in the sample clock domain, and the valid flag comes on three clock cycles later. The firmware holds the inhibit until the SPI configuration is complete.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="receiver-verification-and-timing" aria-labelledby="receiver-verification-and-timing-heading">
+        <h2 class="sub" id="receiver-verification-and-timing-heading">Receiver: verification and timing</h2>
+        <div class="prose">
+          <p>A Vivado pin audit compared the 44 allocated package pins with the bank, pair and clock-capable properties of the XC7A200T. All 44 checks passed.</p>
+          <p>The testbench runs three copies of the receiver at the same time, with data-to-clock skews of −0.40 ns, +0.03 ns and +0.45 ns. Channel A sends zero, the full-scale values, walking ones, walking zeros and a ramp. Channel B sends an independent pseudo-random sequence. The two overrange flags use different patterns, so a swap of A and B gives an error. The testbench compares each output pair with the expected pair for the same sampling instant. It also applies 100 resets at different clock phases and stops the clock to check the inhibit. All three copies passed, with more than 970 comparisons each.</p>
+          <p>The timing constraints model the ADC as a virtual launch clock. The data-to-DCO skew is −0.20 ns to +0.25 ns from the datasheet, plus 0.10 ns for the board. Each data edge is checked against the next DCO edge of the same direction. Vivado placed and routed the receiver for the XC7A200T-1. The ADC can delay its DCO output in steps of 0.56 ns, and the default delay is 2.24 ns. Four delay settings were tested to find the timing window.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>DCO delay</th><th>Setup slack</th><th>Hold slack</th><th>Result</th></tr></thead>
+            <tbody>
+            <tr><td>2.24 ns (default)</td><td>2.544 ns</td><td>−1.067 ns</td><td>Fails hold on all 15 lanes</td></tr>
+            <tr><td>0.90 ns</td><td>1.204 ns</td><td>0.273 ns</td><td>Passes</td></tr>
+            <tr><td>0.56 ns</td><td>0.864 ns</td><td>0.613 ns</td><td>Passes, selected</td></tr>
+            <tr><td>0.45 ns</td><td>0.754 ns</td><td>0.723 ns</td><td>Passes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>The IBUFDS and BUFIO add approximately 3.2 ns of clock delay at the slow corner. The default 2.24 ns delay therefore moves the capture edge past the 4 ns data window. The slack changes linearly with the delay, and the valid window is approximately −0.3 ns to +1.17 ns. Only the 0.56 ns step is inside it. Another option is to keep 2.24 ns and add approximately 1.8 ns of IDELAYE2 delay on each data lane. That option needs an IDELAYCTRL and a 200 MHz reference clock, so it remains an option for lane trimming after the board is built.</p>
+          <p>The routed receiver uses 40 I/O pins, 15 IDDR registers, one BUFIO, one BUFR and 10 LUTs. DRC shows no errors.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/adc-fmc-board/11.png" width="1300" height="750" style="width: min(100%, 58.93rem)" alt="Routed setup and hold slack against the programmed DCO delay. The shaded band is the valid window. The ADC steps are 0.56 ns apart." loading="lazy" decoding="async" />
+          <figcaption>Routed setup and hold slack against the programmed DCO delay. The shaded band is the valid window. The ADC steps are 0.56 ns apart.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="startup-sequence" aria-labelledby="startup-sequence-heading">
+        <h2 class="sub" id="startup-sequence-heading">Startup sequence</h2>
+        <div class="prose">
+          <p>The ADC starts in CMOS output mode with its outputs off. The FPGA must set the bank voltage and configure the ADC before it accepts data. The SPI controller will do these steps in this sequence:</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Step</th><th>Action</th></tr></thead>
+            <tbody>
+            <tr><td>1</td><td>Configure the FPGA. All control outputs go to their safe levels.</td></tr>
+            <tr><td>2</td><td>Disable VADJ, set it to 2.5 V, enable it and wait for it to become stable.</td></tr>
+            <tr><td>3</td><td>Make sure that the board rails are good.</td></tr>
+            <tr><td>4</td><td>Enable the SPI translator.</td></tr>
+            <tr><td>5</td><td>Write register 0x14 (LVDS ANSI, interleaved, two&#x27;s complement) and 0x17 = 0x80 (0.56 ns DCO delay). Write 0xFF = 0x01 to transfer.</td></tr>
+            <tr><td>6</td><td>Write 0x101 bit 7 = 0 to enable the outputs, then 0xFF = 0x01. Wait for DCO, then release the receiver inhibit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>The SPI bus is three-wire, at 10 MHz or less. For a read, the FPGA sends the 16-bit instruction, then releases SDIO and changes the translator direction before the first data bit. The FPGA and the translator must not drive SDIO at the same time.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="fast-path-and-capture-path-planned" aria-labelledby="fast-path-and-capture-path-planned-heading">
+        <h2 class="sub" id="fast-path-and-capture-path-planned-heading">Fast path and capture path (planned)</h2>
+        <div class="prose">
+          <p>The first test of the fast path is one signed threshold decision on a Pmod pin. The latency target is 250 ns, from a zero crossing at the input connector to the FPGA output pin. The table shows the budget.</p>
+        </div>
+        <div class="spec-wrap">
+          <table class="spec">
+            <thead><tr><th>Term</th><th>Allocation</th></tr></thead>
+            <tbody>
+            <tr><td>Wait for the next sample</td><td>8 ns</td></tr>
+            <tr><td>ADC, 16-cycle pipeline and output clock</td><td>140 ns</td></tr>
+            <tr><td>Receiver, calibration, threshold and output register (4 cycles)</td><td>32 ns</td></tr>
+            <tr><td>Analog input chain (6.8 ns in simulation)</td><td>25 ns</td></tr>
+            <tr><td>FPGA output routing</td><td>8 ns</td></tr>
+            <tr><td>Total</td><td>213 ns (37 ns margin)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Calibration applies a gain and an offset to each channel. The LTspice gain of 0.779 and offset of −0.86 mV show that both terms are necessary.</p>
+          <p>The capture path stores samples in a ring buffer and stops a set number of samples after the trigger. A 1 ms record at 125 MSPS is 125,000 sampling instants. An on-chip buffer of 131,072 words of 36 bits holds two 16-bit samples and four status bits for each instant. It uses 128 of the 365 block RAMs, which is 35 %. This is a resource calculation; the buffer has not been synthesized.</p>
+          <p>\[ N = f_s T = 125\times10^6\times10^{-3} = 125{,}000 \]</p>
+          <p>\[ N_{\mathrm{BRAM36}} = \frac{131{,}072}{1{,}024} = 128 \]</p>
+          <p>Each RAMB36 block supplies 1,024 words at 36 bits, so the proposed buffer uses 128 blocks, approximately 35 % of the device.</p>
+          <p>Two channels at 125 MSPS in 16-bit words make 500 MB/s. This rate is more than a 1 Gb/s link can send, so the host reads one complete record after each trigger. Capture stops while the host reads the record. The host link has not been selected yet.</p>
+          <p>\[ R_{\mathrm{data}} = 2\times125\times10^6\times\frac{16}{8} = 500\,\mathrm{MB/s} \]</p>
+          <p>The SPI controller, calibration, threshold output, capture buffer and host readout are not written yet.</p>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="ecen442-test-point-pcb.html">ECEN 442 test-point PCB</a><p>Data acquisition and motor-lab instrumentation</p></li>
+<li><a href="bldc-controller-60v.html">60 V BLDC motor controller</a><p>Current acquisition and control-board designs</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="combat-robot.html">← 3 lb combat robot</a>
+          <a href="inverter48.html">48 V GaN inverter →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="adc-fmc-board.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>
