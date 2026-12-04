@@ -55,23 +55,31 @@
 
         <div class="plates" id="project-images">
         <figure class="plate">
-          <img src="../assets/work/rover-power-model/01.png" width="1320" height="651" style="width: min(100%, 68.94rem)" alt="Stacked bars of battery energy per mission split into electronics, SEAS, drive, steering and arm, from 95 Wh for equipment servicing to 223 Wh for autonomy then servicing." loading="lazy" decoding="async" />
+          <img src="../assets/work/rover-power-model/01.jpg" width="1320" height="885" style="width: min(100%, 50.71rem)" alt="Screenshot of a MATLAB app with tabs for rover replay, power and battery, motion and limits, and assumptions, showing a 3D CAD model of a six-wheeled rover with an orange robot arm and a purple science platform." loading="lazy" decoding="async" />
+          <figcaption>The rover in the model&#x27;s MATLAB mission viewer: drivetrain and suspension, arm and SEAS science platform, loaded from the team CAD. The arm and SEAS are drawn for reference; their power enters the model as mission loads.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rover-power-model/02.jpg" width="1320" height="885" style="width: min(100%, 50.71rem)" alt="Screenshot of the MATLAB app replaying a science mission, with the rover CAD model on its planned path in 3D and a top-down route overview to the right." loading="lazy" decoding="async" />
+          <figcaption>Replaying a logged science-mission run in the same app. The rover follows the planned path over the terrain, and the route overview on the right marks its position along the full route.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/rover-power-model/03.png" width="1320" height="651" style="width: min(100%, 68.94rem)" alt="Stacked bars of battery energy per mission split into electronics, SEAS, drive, steering and arm, from 95 Wh for equipment servicing to 223 Wh for autonomy then servicing." loading="lazy" decoding="async" />
           <figcaption>Where each mission&#x27;s battery energy goes, nominal case. Electronics stay on for the whole mission, including the 15-minute powered setup, so they outweigh driving in every mission.</figcaption>
         </figure>
         <figure class="plate">
-          <img src="../assets/work/rover-power-model/02.png" width="1320" height="1306" style="width: min(100%, 34.36rem)" alt="Three stacked time plots of the delivery mission: battery power by load, motor-bus power, and state of charge falling from 100 to 85 percent with pack voltage." loading="lazy" decoding="async" />
+          <img src="../assets/work/rover-power-model/04.png" width="1320" height="1306" style="width: min(100%, 34.36rem)" alt="Three stacked time plots of the delivery mission: battery power by load, motor-bus power, and state of charge falling from 100 to 85 percent with pack voltage." loading="lazy" decoding="async" />
           <figcaption>The delivery mission minute by minute: battery power split by load (top), motor-bus power (middle), and state of charge and pack voltage (bottom). The thin red trace is the demanding case, which is slower by design and runs past the 60-minute window.</figcaption>
         </figure>
         <figure class="plate">
-          <img src="../assets/work/rover-power-model/03.png" width="1320" height="633" style="width: min(100%, 70.90rem)" alt="Grouped bars of battery energy per mission for the nominal, demanding and two slip-limited cases." loading="lazy" decoding="async" />
+          <img src="../assets/work/rover-power-model/05.png" width="1320" height="633" style="width: min(100%, 70.90rem)" alt="Grouped bars of battery energy per mission for the nominal, demanding and two slip-limited cases." loading="lazy" decoding="async" />
           <figcaption>Battery energy to finish each mission under nominal and demanding assumptions (gravel, heavier loads, slower driving), with and without a slip-limiting traction controller. Demanding delivery is the largest; the slip limiter barely changes the totals.</figcaption>
         </figure>
         <figure class="plate">
-          <img src="../assets/work/rover-power-model/04.png" width="1320" height="534" style="width: min(100%, 84.04rem)" alt="Power-duration curves for each mission at the battery terminals and on the motor bus, for the nominal and demanding cases." loading="lazy" decoding="async" />
+          <img src="../assets/work/rover-power-model/06.png" width="1320" height="534" style="width: min(100%, 84.04rem)" alt="Power-duration curves for each mission at the battery terminals and on the motor bus, for the nominal and demanding cases." loading="lazy" decoding="async" />
           <figcaption>Highest average power over any window, from a single solver step to five minutes. Short windows size the fuses, seconds size the wiring and FETs, and minutes size the cells and converters.</figcaption>
         </figure>
         <figure class="plate">
-          <img src="../assets/work/rover-power-model/05.png" width="1320" height="671" style="width: min(100%, 66.89rem)" alt="Bar chart of battery current per mission, all under 17 A, with the 60 A BMS and 59 A cell limits drawn as dashed lines near the top." loading="lazy" decoding="async" />
+          <img src="../assets/work/rover-power-model/07.png" width="1320" height="671" style="width: min(100%, 66.89rem)" alt="Bar chart of battery current per mission, all under 17 A, with the 60 A BMS and 59 A cell limits drawn as dashed lines near the top." loading="lazy" decoding="async" />
           <figcaption>Peak, 1 s and 60 s battery current in the demanding case, against the 60 A BMS rating and the 59 A continuous limit of six 50E cells in parallel. The worst mission, science, peaks at 16.9 A.</figcaption>
         </figure>
         </div>
