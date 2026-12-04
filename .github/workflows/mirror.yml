@@ -1,0 +1,77 @@
+# Mirrors the live site https://darshpatel.xyz (hosted on Vercel) and
+# publishes the copy on GitHub Pages at https://darshp848.github.io/website/.
+# The site's source stays in a private repo; this repo only holds the
+# published pages. Runs every 3 hours, and on demand from the Actions tab.
+name: Mirror darshpatel.xyz to Pages
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/mirror.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SOURCE: https://darshpatel.xyz
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the live site
+        run: |
+          rm -rf _mirror && mkdir _mirror
+          # --convert-links makes every link relative, so the copy works
+          # under /website/ as well as at a domain root.
+          wget --mirror --no-parent --page-requisites --adjust-extension \
+               --convert-links --no-host-directories -e robots=off \
+               --directory-prefix=_mirror --tries=3 --wait=0.2 \
+               "$SOURCE/" "$SOURCE/assets/Darsh_Patel_Resume.pdf" || echo "wget exit $?"
+          # wget exits 8 when any link 404s; fail only if the home page is missing.
+          test -s _mirror/index.html
+          touch _mirror/.nojekyll
+
+          # Vercel redirects these; recreate them as redirect pages.
+          stub() {
+            mkdir -p "$(dirname "_mirror/$1")"
+            printf '<!doctype html><meta charset="utf-8"><title>Redirecting</title><meta http-equiv="refresh" content="0; url=%s"><a href="%s">Continue</a>\n' "$2" "$2" > "_mirror/$1"
+          }
+          stub resume.html assets/Darsh_Patel_Resume.pdf
+          stub projects/ftc-3dof-arm.html ftc-2dof-arm.html
+          stub projects/dc-dc-converter.html rover-power-model.html
+          find _mirror -type f | wc -l
+
+      - name: Save snapshot in this repo
+        run: |
+          rm -rf site && mv _mirror site
+          git add -A site
+          if git diff --cached --quiet; then
+            echo "No changes since last snapshot."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Snapshot of darshpatel.xyz"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
