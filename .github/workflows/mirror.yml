@@ -14,8 +14,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: read
 
 concurrency:
   group: pages
@@ -27,11 +26,8 @@ env:
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       - name: Download the live site
         run: |
@@ -41,8 +37,7 @@ jobs:
           wget --mirror --no-parent --page-requisites --adjust-extension \
                --convert-links --no-host-directories -e robots=off \
                --directory-prefix=_mirror --tries=3 --wait=0.2 \
-               "$SOURCE/" "$SOURCE/assets/Darsh_Patel_Resume.pdf" || echo "wget exit $?"
-          # wget exits 8 when any link 404s; fail only if the home page is missing.
+               "$SOURCE/" "$SOURCE/assets/Darsh_Patel_Resume.pdf"
           test -s _mirror/index.html
           touch _mirror/.nojekyll
 
@@ -69,9 +64,42 @@ jobs:
             git push
           fi
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
+        id: upload
         with:
           path: site
+          include-hidden-files: true
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
+
+  deploy:
+    needs: mirror
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for the uploaded Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.mirror.outputs.artifact_id }}
+        run: |
+          test -n "$ARTIFACT_ID"
+          for delay in 2 4 8 16 30; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+                --jq ".artifacts[] | select(.id == $ARTIFACT_ID and .expired == false) | .id" |
+                grep -Fxq "$ARTIFACT_ID"; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::error::The uploaded GitHub Pages artifact did not become visible."
+          exit 1
+      - uses: actions/configure-pages@v6
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
