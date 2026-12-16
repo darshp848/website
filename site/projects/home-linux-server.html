@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home Linux server — Darsh Patel</title>
-    <meta name="description" content="Four Ubuntu machines share batch electromagnetic simulations for the robot joint-motor study. Docker Swarm schedules the work, NFS shares the files, and Tailscale connects the machines." />
+    <meta name="description" content="I built a four-machine Ubuntu cluster to run electromagnetic simulations for my robot joint motors. The machines also host development tools and monitoring services. A simulation can keep a CPU busy for hours without showing up in the Docker Swarm service list." />
     <meta property="og:title" content="Home Linux server — Darsh Patel" />
-    <meta property="og:description" content="Four Ubuntu machines share batch electromagnetic simulations for the robot joint-motor study. Docker Swarm schedules the work, NFS shares the files, and Tailscale connects the machines." />
+    <meta property="og:description" content="I built a four-machine Ubuntu cluster to run electromagnetic simulations for my robot joint motors. The machines also host development tools and monitoring services. A simulation can keep a CPU busy for hours without showing up in the Docker Swarm service list." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://darshpatel.xyz/projects/home-linux-server" />
     <link rel="canonical" href="home-linux-server.html" />
@@ -31,6 +31,8 @@
         <p class="nav-label">On this page</p>
         <ul><li><a href="home-linux-server.html#overview">Overview</a></li>
 <li><a href="home-linux-server.html#project-images">Images</a></li>
+<li><a href="home-linux-server.html#load-balancing">Load balancing</a></li>
+<li><a href="home-linux-server.html#network-archive">Network archive</a></li>
 <li><a href="home-linux-server.html#machines">Machines</a></li>
 <li><a href="home-linux-server.html#batch-simulation">Batch simulation</a></li>
 <li><a href="home-linux-server.html#monitoring">Monitoring</a></li></ul>
@@ -42,42 +44,69 @@
 
       <main id="content" class="project">
         <h1 id="overview">Home Linux server</h1>
-        <p class="meta">Personal · Ubuntu, Docker Swarm, Tailscale, Prometheus, Loki <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span></p>
+        <p class="meta">Personal · Ubuntu, Docker, Python, Tailscale, Prometheus <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span></p>
         <details class="page-contents">
           <summary>On this page</summary>
           <nav aria-label="On this page"><ol><li><a href="home-linux-server.html#overview">Overview</a></li>
 <li><a href="home-linux-server.html#project-images">Images</a></li>
+<li><a href="home-linux-server.html#load-balancing">Load balancing</a></li>
+<li><a href="home-linux-server.html#network-archive">Network archive</a></li>
 <li><a href="home-linux-server.html#machines">Machines</a></li>
 <li><a href="home-linux-server.html#batch-simulation">Batch simulation</a></li>
 <li><a href="home-linux-server.html#monitoring">Monitoring</a></li>
 <li><a href="home-linux-server.html#related-work">Related work</a></li></ol></nav>
         </details>
         <div class="prose">
-          <p>Four Ubuntu machines share batch electromagnetic simulations for the robot joint-motor study. Docker Swarm schedules the work, NFS shares the files, and Tailscale connects the machines.</p>
-          <p>A Dell Inspiron 14 laptop leads the Swarm and hosts the shared folder. Dell OptiPlex 755 and 780 desktops are also managers, and an ASUS laptop is a worker. The diagram and machine list below show the setup.</p>
+          <p>I built a four-machine Ubuntu cluster to run electromagnetic simulations for my robot joint motors. The machines also host development tools and monitoring services. A simulation can keep a CPU busy for hours without showing up in the Docker Swarm service list.</p>
+          <p>I built Relay, a Windows desktop app that shows where work is running and decides where to send the next job. It reads CPU load, available memory and disk space from Prometheus. It also checks node availability and the shared filesystem before assigning work.</p>
         </div>
         <p class="meta"><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study ↗</a></p>
 
         <div class="plates" id="project-images">
         <figure class="plate">
-          <img src="../assets/work/home-linux-server/01.png" width="1320" height="833" style="width: min(100%, 53.88rem)" alt="The four machines, their Swarm roles, what each one runs, and how they connect over Tailscale." loading="lazy" decoding="async" />
-          <figcaption>The four machines, their Swarm roles, what each one runs, and how they connect over Tailscale.</figcaption>
+          <img src="../assets/work/home-linux-server/01.png" width="1320" height="872" style="width: min(100%, 51.47rem)" alt="Four proposed jobs. Relay routes one to ASUS and one to Inspiron. The 755 is busy, the 780 is reserved for archives and the Windows laptop is in use." loading="lazy" decoding="async" />
+          <figcaption>A placement preview using live measurements on December 15, 2026. The ASUS and Inspiron could each take one job. Two jobs would wait. This preview launched no work.</figcaption>
         </figure>
         </div>
+
+        <section class="project-section" id="load-balancing" aria-labelledby="load-balancing-heading">
+        <h2 class="sub" id="load-balancing-heading">Load balancing</h2>
+        <div class="prose">
+          <p>Relay stores the queue in SQLite on my laptop. It checks jobs in priority order, subtracts resources already committed to running jobs and compares the remaining capacity across machines. A missing or stale sample takes a Linux host out of consideration.</p>
+          <p>I caught an execution problem with a one-line test. Swarm reported a single requested completion, but several tasks printed the same line. Relay now starts a named Docker container directly on the selected host with restarts disabled. The repeat test printed once and exited with code zero. If the connection drops during launch, Relay checks for the container before I decide whether to retry.</p>
+          <p>My Windows laptop can take one restartable Python job after 15 idle minutes on AC power. If I start typing, move the mouse or unplug it, Relay stops the process tree and puts the job back in the queue. The next attempt starts from the beginning.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="network-archive" aria-labelledby="network-archive-heading">
+        <h2 class="sub" id="network-archive-heading">Network archive</h2>
+        <div class="prose">
+          <p>The Inspiron exports working files over NFS. Every Linux machine sees the same files, so adding up the free space reported by those mounts would count the same disk four times.</p>
+          <p>I turned the OptiPlex 780 into a network archive with Samba and verified transferred files with SHA-256 checksums. It still participates in the Swarm manager quorum and runs monitoring services. Relay leaves it out of the batch pool.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/home-linux-server/02.png" width="1320" height="650" style="width: min(100%, 69.05rem)" alt="Inspiron had 149 GiB available out of 466 GiB. The OptiPlex 780 had 819 GiB available out of 915 GiB." loading="lazy" decoding="async" />
+          <figcaption>Available space on the two host filesystems on December 15, 2026. The archive is a single copy, so irreplaceable files still need a second copy.</figcaption>
+        </figure>
+        </div>
+        </section>
 
         <section class="project-section" id="machines" aria-labelledby="machines-heading">
         <h2 class="sub" id="machines-heading">Machines</h2>
         <div class="prose">
-          <p>The machines are old and uneven, so the work is split by speed. A Core 2 Duo takes about 4 to 5 times as long per FEMM solve as the Inspiron.</p>
+          <p>A Core 2 Duo takes about four to five times as long per FEMM solve as the Inspiron. The machine’s Swarm role and its eligibility for new batch jobs are separate decisions.</p>
         </div>
         <div class="spec-wrap">
           <table class="spec">
-            <thead><tr><th>Machine</th><th>CPU</th><th>RAM</th><th>Swarm role</th><th>FEMM workers</th></tr></thead>
+            <thead><tr><th>Machine</th><th>CPU</th><th>RAM</th><th>Role</th></tr></thead>
             <tbody>
-            <tr><td>inspiron</td><td>i7-11390H, 4 cores / 8 threads</td><td>14 GB</td><td>leader, NFS server, monitoring</td><td>5</td></tr>
-            <tr><td>optiplex755</td><td>Core 2 Duo E4600, 2 cores</td><td>3 GB</td><td>manager</td><td>2</td></tr>
-            <tr><td>optiplex780</td><td>Core 2 Duo E7500, 2 cores</td><td>3 GB</td><td>manager</td><td>2</td></tr>
-            <tr><td>asus</td><td>i3-4030U, 2 cores / 4 threads</td><td>3 GB</td><td>worker</td><td>1</td></tr>
+            <tr><td>Inspiron 14</td><td>i7-11390H, 4 cores / 8 threads</td><td>14 GB</td><td>Swarm leader, NFS, compute</td></tr>
+            <tr><td>OptiPlex 755</td><td>Core 2 Duo E4600, 2 cores</td><td>3 GB</td><td>Manager, compute</td></tr>
+            <tr><td>OptiPlex 780</td><td>Core 2 Duo E7500, 2 cores</td><td>3 GB</td><td>Manager, archive</td></tr>
+            <tr><td>ASUS</td><td>i3-4030U, 2 cores / 4 threads</td><td>3 GB</td><td>Worker, compute</td></tr>
+            <tr><td>Windows laptop</td><td>20 logical processors</td><td>32 GB</td><td>Relay, idle Python jobs</td></tr>
             </tbody>
           </table>
         </div>
@@ -86,7 +115,7 @@
         <section class="project-section" id="batch-simulation" aria-labelledby="batch-simulation-heading">
         <h2 class="sub" id="batch-simulation-heading">Batch simulation</h2>
         <div class="prose">
-          <p>FEMM 4.2 is a Windows program, so each node runs it under Wine inside a Docker container. Jobs sit in a queue on the shared NFS folder. A worker claims a job by creating its directory, which is atomic on NFS, so no scheduler service is needed. A claim left by a dead worker is picked up again after a timeout.</p>
+          <p>The original motor sweep used its own queue on NFS. FEMM 4.2 is a Windows program, so the Linux workers ran it under Wine in Docker containers. Each worker claimed a case by creating its directory, an atomic operation on NFS. A timeout let another worker recover a case if the first one died.</p>
           <p>Before a node&#x27;s results count, each of its workers re-solves a reference design and has to match the Inspiron&#x27;s torque and flux to 1 part in 10,000. In November 2026 all three nodes matched exactly, and ten workers shared the axial-flux sweep of the motor study. Elmer runs the 3D solves on the Inspiron.</p>
         </div>
         </section>
