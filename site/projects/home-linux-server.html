@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home Linux server — Darsh Patel</title>
-    <meta name="description" content="I built a four-machine Ubuntu cluster to run electromagnetic simulations for my robot joint motors. The machines also host development tools and monitoring services. A simulation can keep a CPU busy for hours without showing up in the Docker Swarm service list." />
+    <meta name="description" content="I built a home Linux cluster to run electromagnetic simulations for my robot joint motors. It now has four Linux compute hosts, a fifth Linux machine dedicated to storage, and a Windows laptop that dispatches work." />
     <meta property="og:title" content="Home Linux server — Darsh Patel" />
-    <meta property="og:description" content="I built a four-machine Ubuntu cluster to run electromagnetic simulations for my robot joint motors. The machines also host development tools and monitoring services. A simulation can keep a CPU busy for hours without showing up in the Docker Swarm service list." />
+    <meta property="og:description" content="I built a home Linux cluster to run electromagnetic simulations for my robot joint motors. It now has four Linux compute hosts, a fifth Linux machine dedicated to storage, and a Windows laptop that dispatches work." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://darshpatel.xyz/projects/home-linux-server" />
     <link rel="canonical" href="home-linux-server.html" />
@@ -33,6 +33,7 @@
 <li><a href="home-linux-server.html#project-images">Images</a></li>
 <li><a href="home-linux-server.html#load-balancing">Load balancing</a></li>
 <li><a href="home-linux-server.html#network-archive">Network archive</a></li>
+<li><a href="home-linux-server.html#backup-and-recovery">Backup and recovery</a></li>
 <li><a href="home-linux-server.html#machines">Machines</a></li>
 <li><a href="home-linux-server.html#batch-simulation">Batch simulation</a></li>
 <li><a href="home-linux-server.html#monitoring">Monitoring</a></li></ul>
@@ -44,27 +45,32 @@
 
       <main id="content" class="project">
         <h1 id="overview">Home Linux server</h1>
-        <p class="meta">Personal · Ubuntu, Docker, Python, Tailscale, Prometheus <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span></p>
+        <p class="meta">Personal · Ubuntu, Docker, Python, Prometheus, Restic <span class="ai-badge" title="Done with help from AI tools">AI-assisted</span></p>
         <details class="page-contents">
           <summary>On this page</summary>
           <nav aria-label="On this page"><ol><li><a href="home-linux-server.html#overview">Overview</a></li>
 <li><a href="home-linux-server.html#project-images">Images</a></li>
 <li><a href="home-linux-server.html#load-balancing">Load balancing</a></li>
 <li><a href="home-linux-server.html#network-archive">Network archive</a></li>
+<li><a href="home-linux-server.html#backup-and-recovery">Backup and recovery</a></li>
 <li><a href="home-linux-server.html#machines">Machines</a></li>
 <li><a href="home-linux-server.html#batch-simulation">Batch simulation</a></li>
 <li><a href="home-linux-server.html#monitoring">Monitoring</a></li>
 <li><a href="home-linux-server.html#related-work">Related work</a></li></ol></nav>
         </details>
         <div class="prose">
-          <p>I built a four-machine Ubuntu cluster to run electromagnetic simulations for my robot joint motors. The machines also host development tools and monitoring services. A simulation can keep a CPU busy for hours without showing up in the Docker Swarm service list.</p>
-          <p>I built Relay, a Windows desktop app that shows where work is running and decides where to send the next job. It reads CPU load, available memory and disk space from Prometheus. It also checks node availability and the shared filesystem before assigning work.</p>
+          <p>I built a home Linux cluster to run electromagnetic simulations for my robot joint motors. It now has four Linux compute hosts, a fifth Linux machine dedicated to storage, and a Windows laptop that dispatches work.</p>
+          <p>Relay, my Windows desktop app, queues jobs, shows where they run and explains why a job is waiting. I added the ThinkPad as a compute worker and separated project storage, family storage and backups so each can be managed independently.</p>
         </div>
         <p class="meta"><a href="rare-earth-free-joint-motors.html">Rare-earth-free joint motors: feasibility study ↗</a></p>
 
         <div class="plates" id="project-images">
         <figure class="plate">
-          <img src="../assets/work/home-linux-server/01.png" width="1320" height="872" style="width: min(100%, 51.47rem)" alt="Four proposed jobs. Relay routes one to ASUS and one to Inspiron. The 755 is busy, the 780 is reserved for archives and the Windows laptop is in use." loading="lazy" decoding="async" />
+          <img src="../assets/work/home-linux-server/01.png" width="1320" height="1008" style="width: min(100%, 44.52rem)" alt="A Windows laptop runs Relay. Relay sends jobs to Inspiron, ThinkPad, ASUS and OptiPlex 755. Inspiron supplies NFS working files. OptiPlex 780 provides the archive, Family Drive and the external disk." loading="lazy" decoding="async" />
+          <figcaption>Cluster architecture, December 2026. Relay dispatches to four Linux compute hosts and can run one lightweight job locally. The Inspiron serves the compute pool’s shared files and the OptiPlex 780 serves the archive.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/home-linux-server/02.png" width="1320" height="872" style="width: min(100%, 51.47rem)" alt="Four proposed jobs. Relay routes one to ASUS and one to Inspiron. The 755 is busy, the 780 is reserved for archives and the Windows laptop is in use." loading="lazy" decoding="async" />
           <figcaption>A placement preview using live measurements on December 15, 2026. The ASUS and Inspiron could each take one job. Two jobs would wait. This preview launched no work.</figcaption>
         </figure>
         </div>
@@ -72,7 +78,8 @@
         <section class="project-section" id="load-balancing" aria-labelledby="load-balancing-heading">
         <h2 class="sub" id="load-balancing-heading">Load balancing</h2>
         <div class="prose">
-          <p>Relay stores the queue in SQLite on my laptop. It checks jobs in priority order, subtracts resources already committed to running jobs and compares the remaining capacity across machines. A missing or stale sample takes a Linux host out of consideration.</p>
+          <p>Relay stores the queue in SQLite on my laptop. It checks jobs in priority order against CPU, available memory, disk space and shared filesystem access. Jobs pinned to a Docker image also need an eligible host with that exact image. Stale or missing host readings prevent new placements.</p>
+          <p>When the ThinkPad joined, I verified that it could run the same pinned solver image as the existing workers. I expanded the eligibility of 22 waiting jobs, and Relay assigned three to the ThinkPad immediately. The ASUS has about 3.2 GiB of usable RAM, so it handles lighter jobs even though its software matches the other workers.</p>
           <p>I caught an execution problem with a one-line test. Swarm reported a single requested completion, but several tasks printed the same line. Relay now starts a named Docker container directly on the selected host with restarts disabled. The repeat test printed once and exited with code zero. If the connection drops during launch, Relay checks for the container before I decide whether to retry.</p>
           <p>My Windows laptop can take one restartable Python job after 15 idle minutes on AC power. If I start typing, move the mouse or unplug it, Relay stops the process tree and puts the job back in the queue. The next attempt starts from the beginning.</p>
         </div>
@@ -81,14 +88,23 @@
         <section class="project-section" id="network-archive" aria-labelledby="network-archive-heading">
         <h2 class="sub" id="network-archive-heading">Network archive</h2>
         <div class="prose">
-          <p>The Inspiron exports working files over NFS. Every Linux machine sees the same files, so adding up the free space reported by those mounts would count the same disk four times.</p>
-          <p>I turned the OptiPlex 780 into a network archive with Samba and verified transferred files with SHA-256 checksums. It still participates in the Swarm manager quorum and runs monitoring services. Relay leaves it out of the batch pool.</p>
+          <p>The Inspiron exports shared project files and job outputs over NFS. Workers that mount the share see the same filesystem, so their free-space readings refer to the same disk.</p>
+          <p>The OptiPlex 780 serves the archive over SMB and still participates in the Swarm manager quorum. Relay reserves it for storage. It also runs an authenticated Family Drive web app with one private folder per account and a shared area that includes writable folders on a 2 TB USB hard drive.</p>
+        </div>
+        </section>
+
+        <section class="project-section" id="backup-and-recovery" aria-labelledby="backup-and-recovery-heading">
+        <h2 class="sub" id="backup-and-recovery-heading">Backup and recovery</h2>
+        <div class="prose">
+          <p>Encrypted Restic backups run on a daily schedule. Inspiron and ASUS each hold a complete backup of the internal archive, private folders and the Family Drive account database. The OptiPlex 755 and ThinkPad split a separate selection of up to 220 GB of photos, documents and videos from the external disk.</p>
+          <p>The compute nodes reserve about 359 GB across all four repositories. Most USB files fall outside the selection and have no cluster backup. The backup service reads the same USB volumes that Family Drive can edit, using read-only mounts.</p>
+          <p>I verified sample restores and ran repository checks on all four initial backups. Relay’s Storage tab shows which volumes are shared, how much space each repository uses and when each backup last completed.</p>
         </div>
 
         <div class="plates">
         <figure class="plate">
-          <img src="../assets/work/home-linux-server/02.png" width="1320" height="650" style="width: min(100%, 69.05rem)" alt="Inspiron had 149 GiB available out of 466 GiB. The OptiPlex 780 had 819 GiB available out of 915 GiB." loading="lazy" decoding="async" />
-          <figcaption>Available space on the two host filesystems on December 15, 2026. The archive is a single copy, so irreplaceable files still need a second copy.</figcaption>
+          <img src="../assets/work/home-linux-server/03.png" width="1320" height="697" style="width: min(100%, 64.39rem)" alt="Restic sends the internal archive, private folders and account database to Inspiron and ASUS. It splits up to 220 GB of selected external-drive files between OptiPlex 755 and ThinkPad." loading="lazy" decoding="async" />
+          <figcaption>The internal archive has two complete copies. The external disk has a selective backup split across two repositories.</figcaption>
         </figure>
         </div>
         </section>
@@ -102,11 +118,12 @@
           <table class="spec">
             <thead><tr><th>Machine</th><th>CPU</th><th>RAM</th><th>Role</th></tr></thead>
             <tbody>
-            <tr><td>Inspiron 14</td><td>i7-11390H, 4 cores / 8 threads</td><td>14 GB</td><td>Swarm leader, NFS, compute</td></tr>
-            <tr><td>OptiPlex 755</td><td>Core 2 Duo E4600, 2 cores</td><td>3 GB</td><td>Manager, compute</td></tr>
-            <tr><td>OptiPlex 780</td><td>Core 2 Duo E7500, 2 cores</td><td>3 GB</td><td>Manager, archive</td></tr>
-            <tr><td>ASUS</td><td>i3-4030U, 2 cores / 4 threads</td><td>3 GB</td><td>Worker, compute</td></tr>
-            <tr><td>Windows laptop</td><td>20 logical processors</td><td>32 GB</td><td>Relay, idle Python jobs</td></tr>
+            <tr><td>Inspiron 14</td><td>i7-11390H, 4 cores / 8 threads</td><td>14.9 GiB</td><td>Swarm leader, NFS, compute, backup</td></tr>
+            <tr><td>ThinkPad</td><td>8 logical processors</td><td>14.9 GiB</td><td>Worker, compute, backup</td></tr>
+            <tr><td>ASUS</td><td>i3-4030U, 2 cores / 4 threads</td><td>3.2 GiB</td><td>Worker, light compute, backup</td></tr>
+            <tr><td>OptiPlex 755</td><td>Core 2 Duo E4600, 2 cores</td><td>3.4 GiB</td><td>Manager, light compute, backup</td></tr>
+            <tr><td>OptiPlex 780</td><td>Core 2 Duo E7500, 2 cores</td><td>3.3 GiB</td><td>Manager, archive and Family Drive</td></tr>
+            <tr><td>Windows laptop</td><td>20 logical processors</td><td>31.4 GiB</td><td>Relay dispatcher, idle Python jobs</td></tr>
             </tbody>
           </table>
         </div>
@@ -123,7 +140,7 @@
         <section class="project-section" id="monitoring" aria-labelledby="monitoring-heading">
         <h2 class="sub" id="monitoring-heading">Monitoring</h2>
         <div class="prose">
-          <p>node-exporter and cAdvisor report machine and container metrics to Prometheus. Grafana Alloy ships every container log and the system journal from all four nodes to Loki, which keeps 14 days. Batch workers push their progress (busy, units done, units failed, time of last success) to a Prometheus Pushgateway. Grafana shows all of it.</p>
+          <p>node-exporter and cAdvisor send host and container metrics to Prometheus on the original fleet. Relay reads the ThinkPad’s measurements directly. The original monitoring stack also uses Grafana Alloy and Loki for logs, and a Prometheus Pushgateway for simulation progress.</p>
           <p>Alert rules cover a node going down, low disk or memory, a container restarting in a loop, a worker that is busy but has finished nothing for two hours, repeated job failures, and Wine crash storms in the logs. The alerts are not pushed to a phone. The AI agents that run the jobs read them with a small cluster-health command, which prints alerts, node load and worker progress and returns an exit code by severity.</p>
           <p>Setting this up found three problems that had gone unnoticed. An old worker on the ASUS had been crashing in a loop under Wine for two days. The ASUS had moved to a new DHCP address, so Prometheus had silently stopped reading it; it now uses the fixed Tailscale addresses. And the ASUS had dropped out of the Swarm overlay network until Docker was restarted.</p>
         </div>
