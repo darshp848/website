@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Semi-humanoid robot — Darsh Patel</title>
+    <meta name="description" content="A robot for indoor use: two arms on a wheeled base, with a lifting column that raises the upper body by 577 mm. Each arm has seven joints and a two-finger gripper. The head turns and nods." />
+    <meta property="og:title" content="Semi-humanoid robot — Darsh Patel" />
+    <meta property="og:description" content="A robot for indoor use: two arms on a wheeled base, with a lifting column that raises the upper body by 577 mm. Each arm has seven joints and a two-finger gripper. The head turns and nods." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://darshpatel.xyz/projects/semi-humanoid" />
+    <link rel="canonical" href="semi-humanoid.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="semi-humanoid.html#content">Skip to content</a>
+    <div class="shell">
+      <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-scrim" hidden></div>
+      <nav class="side-nav" id="side-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">All projects</a>
+        <p class="nav-label">On this page</p>
+        <ul><li><a href="semi-humanoid.html#overview">Overview</a></li>
+<li><a href="semi-humanoid.html#project-images">Images</a></li>
+<li><a href="semi-humanoid.html#base-and-lift">Base and lift</a></li>
+<li><a href="semi-humanoid.html#gripper">Gripper</a></li>
+<li><a href="semi-humanoid.html#rope-driven-arm-study">Rope-driven arm study</a></li></ul>
+        <p class="nav-label">Related work</p><ul><li><a href="humanoid-upper-body.html">Humanoid upper body</a></li></ul>
+      </nav>
+      <header class="crumb" id="top">
+        <a href="../index.html">← Darsh Patel</a>
+      </header>
+
+      <main id="content" class="project">
+        <h1 id="overview">Semi-humanoid robot</h1>
+        <p class="meta"><a href="https://somtech.mx/urc">SOMTECH</a> · Robot mechanical design · CadQuery · CAD stage <span class="ai-badge" title="Done mostly with AI tools">AI-driven</span></p>
+        <details class="page-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><ol><li><a href="semi-humanoid.html#overview">Overview</a></li>
+<li><a href="semi-humanoid.html#project-images">Images</a></li>
+<li><a href="semi-humanoid.html#base-and-lift">Base and lift</a></li>
+<li><a href="semi-humanoid.html#gripper">Gripper</a></li>
+<li><a href="semi-humanoid.html#rope-driven-arm-study">Rope-driven arm study</a></li>
+<li><a href="semi-humanoid.html#related-work">Related work</a></li></ol></nav>
+        </details>
+        <div class="prose">
+          <p>A robot for indoor use: two arms on a wheeled base, with a lifting column that raises the upper body by 577 mm. Each arm has seven joints and a two-finger gripper. The head turns and nods.</p>
+          <p>The arms are shaped for how each part is made: laser-cut plate, bent sheet, 3D-printed covers, bought bearings and RobStride motors, with no milled parts. The robot is designed in CAD and checked by calculation and simulation. Nothing is built or tested yet.</p>
+        </div>
+
+        <div class="plates" id="project-images">
+        <figure class="plate">
+          <img src="../assets/work/semi-humanoid/01.jpg" width="1320" height="947" style="width: min(100%, 47.39rem)" alt="The whole robot, front and rear. A lighter arm made from folded sheet shells is being drawn now. Its aim is to match the open-source OpenArm 2.0 in load with a longer reach." loading="lazy" decoding="async" />
+          <figcaption>The whole robot, front and rear. A lighter arm made from folded sheet shells is being drawn now. Its aim is to match the open-source OpenArm 2.0 in load with a longer reach.</figcaption>
+        </figure>
+        </div>
+
+        <section class="project-section" id="base-and-lift" aria-labelledby="base-and-lift-heading">
+        <h2 class="sub" id="base-and-lift-heading">Base and lift</h2>
+        <div class="prose">
+          <p>The base runs on two driven, steerable wheels and two free wheels, with a laser scanner at the front. The lift&#x27;s two brakes hold without power. There are two emergency stops: a button behind the shoulder and a handheld one.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/semi-humanoid/02.png" width="1320" height="665" style="width: min(100%, 67.49rem)" alt="The base with its floor plate and lids removed. Battery, converters, motor power board and safety relay sit in three sheet-metal pans hung under the plate, so the top stays flat and the weight stays low." loading="lazy" decoding="async" />
+          <figcaption>The base with its floor plate and lids removed. Battery, converters, motor power board and safety relay sit in three sheet-metal pans hung under the plate, so the top stays flat and the weight stays low.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="../assets/work/semi-humanoid/03.png" width="1221" height="1400" style="width: min(100%, 29.65rem)" alt="The lift cut open. A lead screw inside two nested square tubes raises the upper body, guided by rails." loading="lazy" decoding="async" />
+          <figcaption>The lift cut open. A lead screw inside two nested square tubes raises the upper body, guided by rails.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="gripper" aria-labelledby="gripper-heading">
+        <h2 class="sub" id="gripper-heading">Gripper</h2>
+        <div class="prose">
+          <p>Each arm ends in a two-finger gripper with a 3D-printed housing. A camera sits in its black nose.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/semi-humanoid/04.jpg" width="1320" height="525" style="width: min(100%, 85.49rem)" alt="The gripper open, half open and closed. It opens 90 mm and its fingers are 80 mm long." loading="lazy" decoding="async" />
+          <figcaption>The gripper open, half open and closed. It opens 90 mm and its fingers are 80 mm long.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="project-section" id="rope-driven-arm-study" aria-labelledby="rope-driven-arm-study-heading">
+        <h2 class="sub" id="rope-driven-arm-study-heading">Rope-driven arm study</h2>
+        <div class="prose">
+          <p>A second arm was studied in which ropes drive the elbow, forearm and wrist from motors in the upper arm, to keep weight near the shoulder. The study is paused.</p>
+        </div>
+
+        <div class="plates">
+        <figure class="plate">
+          <img src="../assets/work/semi-humanoid/05.jpg" width="754" height="684" style="width: min(100%, 37.48rem)" alt="The rope-driven arm with its elbow bent. The orange circles are motors in the upper arm. The grey shoulder and the gripper are plain stand-ins." loading="lazy" decoding="async" />
+          <figcaption>The rope-driven arm with its elbow bent. The orange circles are motors in the upper arm. The grey shoulder and the gripper are plain stand-ins.</figcaption>
+        </figure>
+        </div>
+        </section>
+
+        <section class="related-work" id="related-work" aria-labelledby="related-heading">
+          <h2 class="sub" id="related-heading">Related work</h2>
+          <ul><li><a href="humanoid-upper-body.html">Humanoid upper body</a><p>Two-armed mobile robot designs</p></li></ul>
+        </section>
+        <nav class="pager" aria-label="More projects">
+          <a href="breadboard-4sbb.html">← Breadboard four-switch buck-boost converter</a>
+          <a href="backplane-3.html">MIRAGE Backplane 3.0 →</a>
+        </nav>
+      </main>
+
+      <footer class="foot">
+        <span>Darsh Patel · <span data-year>2026</span></span>
+        <a href="semi-humanoid.html#top">top</a>
+      </footer>
+    </div>
+    <script src="../site.js"></script>
+  </body>
+</html>
